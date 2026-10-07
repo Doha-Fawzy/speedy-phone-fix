@@ -1,0 +1,35 @@
+@model SPEEDYPHONEFIX.v2.Domain.Entities.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div style="max-width: 800px; margin: 0 auto; padding: 2rem; font-family: sans-serif;">
+    <a asp-controller="Product" asp-action="Index" style="color: #2563eb; text-decoration: none; margin-bottom: 1rem; display: inline-block;">&larr; Back to Products</a>
+    
+    <h1 style="margin-top: 0;">@Model.Name</h1>
+    
+    <div style="margin-bottom: 2rem; color: #64748b;">
+        <span>Category: <strong>@(Model.SubCategory?.Category?.Name ?? "N/A")</strong></span> &bull; 
+        <span>SubCategory: <strong>@(Model.SubCategory?.Name ?? "N/A")</strong></span>
+    </div>
+    
+    <h2>Repair Prices</h2>
+    
+    @if (Model.RepairPrices != null && Model.RepairPrices.Any())
+    {
+        <ul style="list-style: none; padding: 0; margin: 0;">
+            @foreach (var repair in Model.RepairPrices)
+            {
+                <li style="display: flex; justify-content: space-between; padding: 1rem; border-bottom: 1px solid #e2e8f0;">
+                    <span style="font-weight: 500;">Repair #@repair.Id</span>
+                    <span style="font-weight: bold; color: #16a34a;">@repair.Price.ToString("C")</span>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p style="color: #64748b;">No repair prices available for this product.</p>
+    }
+</div>
