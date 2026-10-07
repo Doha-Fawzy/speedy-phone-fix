@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    @apply text-content bg-surface text-[17px] antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-primary tracking-tight;
+  }
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl mb-6; }
+  h2 { @apply text-3xl md:text-4xl mb-4; }
+  h3 { @apply text-xl md:text-2xl mb-3; }
+  p { @apply leading-relaxed mb-4; }
+  a { @apply transition-colors duration-200; }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .btn-primary {
+    @apply inline-block bg-primary text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-white hover:text-primary border-2 border-primary transition-all shadow-md;
+  }
+  .btn-accent {
+    @apply inline-block bg-accent text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-white hover:text-primary hover:border-primary border-2 border-accent transition-all shadow-md;
+  }
+  .card-interactive {
+    @apply bg-white rounded-xl shadow-sm border border-border p-6 transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+  .section-pad {
+    @apply py-20 lg:py-24;
+  }
+  .text-small {
+    @apply text-sm tracking-wide font-medium;
+  }
+  .text-eyebrow {
+    @apply text-accent font-bold tracking-widest uppercase text-xs mb-2 block;
+  }
+  .service-card {
+    @apply relative overflow-hidden rounded-xl bg-primary aspect-[4/3] cursor-pointer;
+  }
+  .service-card-img {
+    @apply w-full h-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-110 group-hover:opacity-100;
+  }
+  .service-card-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent flex items-end p-6;
+  }
+  .shadow-card {
+    @apply shadow-[0_8px_30px_rgb(0,0,0,0.04)];
+  }
+}
+
+@layer utilities {
+  .animate-marquee {
+    display: flex;
+    animation: marquee 30s linear infinite;
+  }
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+  .mask-image-fade {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
