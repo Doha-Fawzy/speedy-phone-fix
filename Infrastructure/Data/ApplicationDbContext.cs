@@ -14,6 +14,9 @@ namespace SPEEDYPHONEFIX.v2.Infrastructure.Data
         public DbSet<SubCategory> SubCategories { get; set; } = null!;
         public DbSet<Product> Products { get; set; } = null!;
         public DbSet<RepairPrice> RepairPrices { get; set; } = null!;
+        public DbSet<ContactMessage> ContactMessages { get; set; } = null!;
+        public DbSet<WeRepair> WeRepairs { get; set; } = null!;
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

@@ -1,51 +1,193 @@
 @model SPEEDYPHONEFIX.v2.Domain.Entities.Product
-@{ ViewData["Title"] = Model.Name; }
 
-<section class="section-pad bg-white">
-    <div class="container-custom max-w-[800px]">
-        
-        <a asp-controller="Product" asp-action="Index" class="text-primary hover:text-accent font-medium flex items-center gap-2 mb-8 transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
-            </svg>
-            Back to Products
-        </a>
-        
-        <span class="text-eyebrow">@(Model.SubCategory?.Category?.Name ?? "Category") / @(Model.SubCategory?.Name ?? "SubCategory")</span>
-        <h1>@Model.Name</h1>
-        
-        <div class="mt-12">
-            <h3 class="border-b border-border pb-4 mb-6">Repair Prices</h3>
-            
-            @if (Model.RepairPrices != null && Model.RepairPrices.Any())
+@{
+    ViewData["Title"] = $"Product Details - {Model?.Name}";
+}
+
+<div class="container mt-5">
+    <!-- Breadcrumb & Header -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Products</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model?.Name</li>
+        </ol>
+    </nav>
+
+    <!-- Product Header with Badges -->
+    <div class="mb-4">
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+            <h1>@Model?.Name</h1>
+            @if (Model?.IsActive ?? false)
             {
-                <div class="space-y-4">
-                    @foreach (var repair in Model.RepairPrices)
-                    {
-                        <div class="flex items-center justify-between p-6 bg-surface rounded-xl border border-border">
-                            <span class="font-medium text-content">Repair Service #@repair.Id</span>
-                            <span class="text-xl font-bold text-primary">@repair.Price.ToString("C")</span>
-                        </div>
-                    }
-                </div>
-                
-                <div class="mt-8 text-center sm:text-left">
-                    <a href="#" class="btn-primary inline-flex items-center gap-2">
-                        Book Repair Now
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                          <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-                        </svg>
-                    </a>
-                </div>
+                <span class="badge bg-success">Active</span>
             }
             else
             {
-                <div class="p-8 text-center bg-surface rounded-xl border border-border">
-                    <p class="text-muted mb-4">Pricing for this repair is currently being updated.</p>
-                    <a href="#" class="btn-secondary">Request a Quote</a>
+                <span class="badge bg-danger">Inactive</span>
+            }
+            @if (!string.IsNullOrEmpty(Model?.Category?.Name))
+            {
+                <span class="badge bg-info">@Model.Category.Name</span>
+            }
+            @if (!string.IsNullOrEmpty(Model?.SubCategory?.Name))
+            {
+                <span class="badge bg-secondary">@Model.SubCategory.Name</span>
+            }
+        </div>
+    </div>
+
+    <!-- Product Details Section (2-Column Grid) -->
+    <div class="row mb-5">
+        <!-- Left Column: Image & Price -->
+        <div class="col-lg-5 mb-4 mb-lg-0">
+            <!-- Product Image -->
+            <div class="mb-4">
+                @if (!string.IsNullOrEmpty(Model?.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" alt="@Model?.Name" class="img-fluid rounded shadow" style="max-height: 500px; object-fit: cover;">
+                }
+                else
+                {
+                    <div class="bg-light rounded shadow d-flex align-items-center justify-content-center" style="height: 500px; min-width: 100%;">
+                        <div class="text-center text-muted">
+                            <i class="fas fa-image fa-5x mb-3"></i>
+                            <p>No image available</p>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Base Price Badge -->
+            <div class="card border-0 shadow">
+                <div class="card-body text-center">
+                    <small class="text-muted d-block mb-2">Base Price</small>
+                    <h3 class="text-primary mb-0">
+                        @if (Model?.BasePrice > 0)
+                        {
+                            @($"${Model.BasePrice:F2}")
+                        }
+                        else
+                        {
+                            <span class="text-muted">Price Not Set</span>
+                        }
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Description & Details -->
+        <div class="col-lg-7">
+            <!-- Description -->
+            @if (!string.IsNullOrEmpty(Model?.Description))
+            {
+                <div class="mb-4">
+                    <h5 class="mb-3">Description</h5>
+                    <p class="text-muted">@Model.Description</p>
+                </div>
+            }
+
+            <!-- SEO Information -->
+            @if (!string.IsNullOrEmpty(Model?.SeoKeywords) || !string.IsNullOrEmpty(Model?.SeoDescription))
+            {
+                <div class="card mb-4">
+                    <div class="card-header bg-light">
+                        <h6 class="mb-0">SEO Information</h6>
+                    </div>
+                    <div class="card-body">
+                        @if (!string.IsNullOrEmpty(Model?.SeoKeywords))
+                        {
+                            <div class="mb-3">
+                                <strong>Keywords:</strong>
+                                <p class="text-muted mb-0">@Model.SeoKeywords</p>
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(Model?.SeoDescription))
+                        {
+                            <div>
+                                <strong>Meta Description:</strong>
+                                <p class="text-muted mb-0">@Model.SeoDescription</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+            <!-- Slug -->
+            @if (!string.IsNullOrEmpty(Model?.Slug))
+            {
+                <div class="alert alert-light" role="alert">
+                    <strong>URL Slug:</strong> <code>@Model.Slug</code>
                 </div>
             }
         </div>
-        
     </div>
-</section>
+
+    <!-- Repair Prices Section -->
+    <div class="mb-5">
+        <h4 class="mb-4">Repair Services & Prices</h4>
+
+        @if (Model?.RepairPrices != null && Model.RepairPrices.Any())
+        {
+            <!-- Table Layout -->
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Service/Repair Title</th>
+                            <th class="text-end">Price</th>
+                            <th class="text-center">Availability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var repair in Model.RepairPrices)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@repair.Title</strong>
+                                </td>
+                                <td class="text-end">
+                                    @if (repair.Price > 0)
+                                    {
+                                        <span class="badge bg-success">$@repair.Price.ToString("F2")</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">N/A</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    @if (!repair.OutOfStock)
+                                    {
+                                        <span class="badge bg-success">In Stock</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning">Out of Stock</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <!-- Empty State -->
+            <div class="alert alert-info" role="alert">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong>No repair prices available</strong> for this product model yet.
+            </div>
+        }
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="mb-5">
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back to Products
+        </a>
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">
+            <i class="fas fa-edit me-2"></i>Edit Product
+        </a>
+    </div>
+</div>

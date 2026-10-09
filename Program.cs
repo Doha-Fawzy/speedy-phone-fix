@@ -18,6 +18,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 // Register Application Services (Dependency Injection)
 builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IImageService, SPEEDYPHONEFIX.v2.Infrastructure.Services.LocalImageService>();
 
 var app = builder.Build();
 
