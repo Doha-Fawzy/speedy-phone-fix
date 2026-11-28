@@ -499,3 +499,9 @@ Screenshot 2026-10-20 155211_LI.jpg
 publish_staging/
 *.sql
 *.bacpac
+
+# --- Exclude Internal Reports & Docs (Keep main README.md) ---
+*.md
+!README.md
+DEVELOPMENT_REPORT*.txt
+student_discount_task_report.md
