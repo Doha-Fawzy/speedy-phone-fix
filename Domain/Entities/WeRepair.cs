@@ -12,18 +12,29 @@ namespace SPEEDYPHONEFIX.v2.Domain.Entities
         [Column("rep_id")]
         public int Id { get; set; }
 
-        // 2. [rep_title] [nvarchar](50)
+        // ==========================================
+        // Swedish Content (Primary Language)
+        // ==========================================
         [Column("rep_title")]
         [StringLength(50)]
         public string? Title { get; set; }
 
+        [Column("rep_desc")]
+        public string? Description { get; set; }
+
+        // ==========================================
+        // English Content (Translated Language)
+        // ==========================================
+        [Column("rep_title_en")]
+        [StringLength(50)]
+        public string? TitleEn { get; set; }
+
+        [Column("rep_desc_en")]
+        public string? DescriptionEn { get; set; }
+
         // 3. [rep_image] [nvarchar](max)
         [Column("rep_image")]
         public string? ImageUrl { get; set; }
-
-        // 4. [rep_desc] [nvarchar](max)
-        [Column("rep_desc")]
-        public string? Description { get; set; }
 
         // 5. [rep_seo_keywords] [nvarchar](max)
         [Column("rep_seo_keywords")]

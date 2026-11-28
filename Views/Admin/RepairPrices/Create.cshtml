@@ -1,0 +1,165 @@
+@model SPEEDYPHONEFIX.v2.Application.DTOs.Catalog.RepairPrice.RepairPriceCreateDto
+
+@{
+    ViewData["Title"] = "Admin - Add Repair Service";
+    var products = ViewBag.Products as IEnumerable<(long Id, string Name, string CategoryName)>;
+}
+
+<div class="container-custom py-8 max-w-3xl">
+    <!-- Breadcrumbs -->
+    <div class="flex items-center gap-2 text-xs text-muted mb-2">
+        <a href="/admin/repair-prices" class="hover:text-primary transition-colors">Repair Prices</a>
+        <span>/</span>
+        <span class="text-primary font-semibold">New Service</span>
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-primary mb-6">Add New Repair Service</h1>
+
+    <div class="bg-white rounded-2xl border border-border p-6 sm:p-8 shadow-sm">
+        <form action="/admin/repair-prices/create" method="post" enctype="multipart/form-data" class="space-y-6">
+            @Html.AntiForgeryToken()
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-rose-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                        <span class="font-semibold">@TempData["ErrorMessage"]</span>
+                    </div>
+                </div>
+            }
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+                    <div asp-validation-summary="All" class="list-disc pl-4 space-y-1"></div>
+                </div>
+            }
+
+            <!-- Target Product / Device Selection -->
+            <div>
+                <label asp-for="ProductId" class="block text-xs font-bold uppercase tracking-wider text-primary mb-2">
+                    Device / Product <span class="text-rose-500">*</span>
+                </label>
+                <select asp-for="ProductId" class="w-full bg-surface border border-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-accent focus:bg-white transition-all shadow-sm" required>
+                    <option value="">-- Select Target Device / Product --</option>
+                    @if (products != null)
+                    {
+                        foreach (var prod in products)
+                        {
+                            <!option value="@prod.Id" @(Model.ProductId == prod.Id ? "selected" : "")>
+                                @prod.Name (@prod.CategoryName)
+                            </!option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="ProductId" class="text-rose-500 text-xs mt-1 block"></span>
+            </div>
+
+            <!-- Service Title -->
+            <div>
+                <label asp-for="Title" class="block text-xs font-bold uppercase tracking-wider text-primary mb-2">
+                    Repair Service Title <span class="text-rose-500">*</span>
+                </label>
+                <input asp-for="Title" class="w-full bg-surface border border-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-accent focus:bg-white transition-all shadow-sm" placeholder="e.g. Original Screen Replacement, Battery Replacement, Back Glass Replacement" required />
+                <span asp-validation-for="Title" class="text-rose-500 text-xs mt-1 block"></span>
+            </div>
+
+            <!-- Price & Discount Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label asp-for="Price" class="block text-xs font-bold uppercase tracking-wider text-primary mb-2">
+                        ORIGINAL PRICE (KR) <span class="text-rose-500">*</span>
+                    </label>
+                    <input asp-for="Price" type="number" step="0.01" class="w-full bg-surface border border-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-accent focus:bg-white transition-all shadow-sm font-mono" placeholder="0.00" required />
+                    <span asp-validation-for="Price" class="text-rose-500 text-xs mt-1 block"></span>
+                </div>
+                <div>
+                    <label asp-for="Discount" class="block text-xs font-bold uppercase tracking-wider text-primary mb-2">
+                        DISCOUNT AMOUNT TO DEDUCT (KR) <span class="text-muted font-normal text-[11px]">(OPTIONAL)</span>
+                    </label>
+                    <input asp-for="Discount" type="number" step="0.01" class="w-full bg-surface border border-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-accent focus:bg-white transition-all shadow-sm font-mono" placeholder="0.00" />
+                    <span asp-validation-for="Discount" class="text-rose-500 text-xs mt-1 block"></span>
+                </div>
+            </div>
+
+            <!-- Brief Description -->
+            <div>
+                <label asp-for="Brief" class="block text-xs font-bold uppercase tracking-wider text-primary mb-2">
+                    Brief Service Description <span class="text-muted font-normal text-[11px]">(Optional)</span>
+                </label>
+                <textarea asp-for="Brief" rows="3" class="w-full bg-surface border border-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-accent focus:bg-white transition-all shadow-sm" placeholder="e.g. Premium quality original parts, 12 months warranty"></textarea>
+                <span asp-validation-for="Brief" class="text-rose-500 text-xs mt-1 block"></span>
+            </div>
+
+            <!-- Image Upload & Order Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="sm:col-span-2">
+                    <label asp-for="ImageFile" class="block text-xs font-bold uppercase tracking-wider text-primary mb-2">
+                        Service Image <span class="text-muted font-normal text-[11px]">(Upload Image File)</span>
+                    </label>
+                    <input asp-for="ImageFile" type="file" accept="image/*" class="w-full bg-surface border border-border rounded-xl px-4 py-2.5 text-xs text-muted focus:outline-none focus:border-accent focus:bg-white transition-all shadow-sm file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/20" />
+                    <input asp-for="ImageUrl" type="hidden" />
+                    <span asp-validation-for="ImageFile" class="text-rose-500 text-xs mt-1 block"></span>
+                </div>
+                <div>
+                    <label asp-for="Order" class="block text-xs font-bold uppercase tracking-wider text-primary mb-2">
+                        Display Order
+                    </label>
+                    <input asp-for="Order" type="number" class="w-full bg-surface border border-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-accent focus:bg-white transition-all shadow-sm" />
+                </div>
+            </div>
+
+            <!-- Checkboxes -->
+            <div class="flex items-center gap-6 pt-2">
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input asp-for="IsActive" type="checkbox" class="w-4 h-4 rounded text-accent focus:ring-accent border-border" />
+                    <span class="text-sm font-semibold text-primary">Active (Visible on product page)</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input asp-for="OutOfStock" type="checkbox" class="w-4 h-4 rounded text-rose-600 focus:ring-rose-500 border-border" />
+                    <span class="text-sm font-semibold text-muted">Temporarily Out of Stock</span>
+                </label>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="flex items-center justify-end gap-3 pt-6 border-t border-border">
+                <a href="/admin/repair-prices@(Model.ProductId > 0 ? $"?productId={Model.ProductId}" : "")" class="btn-secondary text-xs py-2.5 px-5 rounded-xl">
+                    Cancel
+                </a>
+                <button type="submit" class="btn-accent text-xs py-2.5 px-6 rounded-xl font-bold flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Save Service</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                var message = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["ErrorMessage"]?.ToString() ?? ""));
+                if (message) {
+                    if (typeof Swal !== "undefined") {
+                        Swal.fire({
+                            icon: "error",
+                            title: "Validation Error",
+                            text: message,
+                            confirmButtonColor: "#ef4444",
+                            confirmButtonText: "OK"
+                        });
+                    } else {
+                        alert(message);
+                    }
+                }
+            });
+        </script>
+    }
+}

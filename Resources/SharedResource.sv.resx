@@ -1,0 +1,624 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="OpeningHours" xml:space="preserve">
+    <value>Mån-Fre 10:00-20:00 Lör-Sön 10:00-18:00</value>
+  </data>
+  <data name="CallUs" xml:space="preserve">
+    <value>Ring oss:</value>
+  </data>
+  <data name="Repair" xml:space="preserve">
+    <value>REPARATION</value>
+  </data>
+  <data name="Business" xml:space="preserve">
+    <value>FÖRETAG</value>
+  </data>
+  <data name="AboutUs" xml:space="preserve">
+    <value>Om oss</value>
+  </data>
+  <data name="Franchise" xml:space="preserve">
+    <value>Franchise</value>
+  </data>
+  <data name="Blog" xml:space="preserve">
+    <value>Blogg</value>
+  </data>
+  <data name="Faqs" xml:space="preserve">
+    <value>Vanliga frågor</value>
+  </data>
+  <data name="CorporateEducation" xml:space="preserve">
+    <value>Företag &amp; Utbildning</value>
+  </data>
+  <data name="Campaigns" xml:space="preserve">
+    <value>KAMPANJER</value>
+  </data>
+  <data name="StudentDiscount" xml:space="preserve">
+    <value>STUDENTRABATT</value>
+  </data>
+  <data name="ContactUs" xml:space="preserve">
+    <value>KONTAKTA OSS</value>
+  </data>
+  <data name="SearchProduct" xml:space="preserve">
+    <value>Sök produkt</value>
+  </data>
+  <data name="PreFooterCtaText" xml:space="preserve">
+    <value>HAR DU FRÅGOR ELLER BEHÖVER HJÄLP? TVEKA INTE ATT KONTAKTA OSS. VI FINNS HÄR FÖR ATT HJÄLPA OCH SVARA PÅ DINA FRÅGOR.</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>FÖRETAG</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Hem</value>
+  </data>
+  <data name="Services" xml:space="preserve">
+    <value>Tjänster</value>
+  </data>
+  <data name="CorporateCustomerTraining" xml:space="preserve">
+    <value>Företagskund &amp; Utbildning</value>
+  </data>
+  <data name="CampaignsLink" xml:space="preserve">
+    <value>Kampanjer</value>
+  </data>
+  <data name="StudentDiscountLink" xml:space="preserve">
+    <value>Studentrabatt</value>
+  </data>
+  <data name="ContactUsLink" xml:space="preserve">
+    <value>Kontakta oss</value>
+  </data>
+  <data name="Faq" xml:space="preserve">
+    <value>Vanliga frågor</value>
+  </data>
+  <data name="FollowUs" xml:space="preserve">
+    <value>FÖLJ OSS</value>
+  </data>
+  <data name="AllRightsReserved" xml:space="preserve">
+    <value>Alla rättigheter förbehållna.</value>
+  </data>
+  <data name="Fast" xml:space="preserve">
+    <value>SNABB</value>
+  </data>
+  <data name="Reliable" xml:space="preserve">
+    <value>PÅLITLIG</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>LOKAL</value>
+  </data>
+  <data name="HeroTitle" xml:space="preserve">
+    <value>Mobil- &amp;&lt;br/&gt;Elektronik&lt;br/&gt;reparation i Lund</value>
+  </data>
+  <data name="HeroSubtitle" xml:space="preserve">
+    <value>30 minuters reparationer. Kvalitetsdelar. Studentrabatter.&lt;br/&gt;Vi lagar din enhet medan du väntar.</value>
+  </data>
+  <data name="BookARepair" xml:space="preserve">
+    <value>Boka en reparation</value>
+  </data>
+  <data name="OurServices" xml:space="preserve">
+    <value>Våra tjänster</value>
+  </data>
+  <data name="WeRepairAllTypesOfDevices" xml:space="preserve">
+    <value>VI REPARERAR ALLA TYPER AV ENHETER</value>
+  </data>
+  <data name="CategoryMobilePhones" xml:space="preserve">
+    <value>MOBILTELEFONER</value>
+  </data>
+  <data name="CategoryMacbook" xml:space="preserve">
+    <value>MACBOOK</value>
+  </data>
+  <data name="CategoryComputers" xml:space="preserve">
+    <value>DATORER</value>
+  </data>
+  <data name="CategoryTablets" xml:space="preserve">
+    <value>SURFPLATTOR</value>
+  </data>
+  <data name="CategoryImac" xml:space="preserve">
+    <value>IMAC</value>
+  </data>
+  <data name="CategoryGameConsoles" xml:space="preserve">
+    <value>SPELKONSOLLER</value>
+  </data>
+  <data name="SeeAllServices" xml:space="preserve">
+    <value>Se alla tjänster</value>
+  </data>
+  <data name="ServiceMacAndPcRepair" xml:space="preserve">
+    <value>Mac- och PC-reparation</value>
+  </data>
+  <data name="ServiceGameConsoleRepair" xml:space="preserve">
+    <value>Spelkonsolreparation</value>
+  </data>
+  <data name="ServiceWifiProblems" xml:space="preserve">
+    <value>WiFi-problem</value>
+  </data>
+  <data name="ServiceWaterDamage" xml:space="preserve">
+    <value>Vattenskada</value>
+  </data>
+  <data name="ServiceUnlocking" xml:space="preserve">
+    <value>Upplåsning</value>
+  </data>
+  <data name="ServiceScreenRepair" xml:space="preserve">
+    <value>Skärmreparation</value>
+  </data>
+  <data name="WhyChooseUs" xml:space="preserve">
+    <value>VARFÖR VÄLJA OSS?</value>
+  </data>
+  <data name="QualityGuarantee" xml:space="preserve">
+    <value>KVALITETSGARANTI</value>
+  </data>
+  <data name="QualityGuaranteeDesc" xml:space="preserve">
+    <value>Vi använder endast delar av hög kvalitet, vilket ger dig trygghet med en gedigen garanti på alla våra reparationer.</value>
+  </data>
+  <data name="ExpressService" xml:space="preserve">
+    <value>EXPRESS-SERVICE</value>
+  </data>
+  <data name="ExpressServiceDesc" xml:space="preserve">
+    <value>Tid är dyrbar. De allra flesta av våra reparationer utförs på plats under 30 minuter!</value>
+  </data>
+  <data name="CustomerService" xml:space="preserve">
+    <value>KUNDSERVICE</value>
+  </data>
+  <data name="CustomerServiceDesc" xml:space="preserve">
+    <value>Vänliga, professionella och här för att hjälpa dig. Vårt team ger förstklassig support före, under och efter reparationen.</value>
+  </data>
+  <data name="RepairServicesAndTips" xml:space="preserve">
+    <value>Reparationstjänster &amp; Tips</value>
+  </data>
+  <data name="SeeAllTips" xml:space="preserve">
+    <value>SE ALLA TIPS</value>
+  </data>
+  <data name="Tip1Title" xml:space="preserve">
+    <value>Sälj din iPhone enkelt på 1 minut - Snabb betalning &amp; gratis frakt</value>
+  </data>
+  <data name="Tip1Excerpt" xml:space="preserve">
+    <value>Dags att uppgradera? Lär dig hur du säkert rensar din data och får bäst värde för din begagnade enhet enkelt.</value>
+  </data>
+  <data name="Tip2Title" xml:space="preserve">
+    <value>Åtgärda iPhone som inte används: En omfattande guide</value>
+  </data>
+  <data name="Tip2Excerpt" xml:space="preserve">
+    <value>Är din telefon inaktiverad eller låst? Följ dessa viktiga steg utan att förlora din data och få den att fungera igen.</value>
+  </data>
+  <data name="Tip3Title" xml:space="preserve">
+    <value>Hur lång tid tar det att laga en telefon i Lund?</value>
+  </data>
+  <data name="Tip3Excerpt" xml:space="preserve">
+    <value>Du ska inte behöva vänta i flera dagar på en enkel skärmlagning. Ta reda på våra exakta ledtider för olika vanliga reparationer.</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>LÄS MER</value>
+  </data>
+  <data name="LookingForReviews" xml:space="preserve">
+    <value>LETER DU EFTER RECENSIONER?</value>
+  </data>
+  <data name="LeaveAReview" xml:space="preserve">
+    <value>Lämna en recension</value>
+  </data>
+  <data name="GoogleReviews" xml:space="preserve">
+    <value>Google-recensioner</value>
+  </data>
+  <data name="Trustpilot" xml:space="preserve">
+    <value>Trustpilot</value>
+  </data>
+  <data name="Facebook" xml:space="preserve">
+    <value>Facebook</value>
+  </data>
+  <data name="MoreReviews" xml:space="preserve">
+    <value>Mer...</value>
+  </data>
+  <data name="WeFixAllPopularBrands" xml:space="preserve">
+    <value>VI REPARERAR ALLA POPULÄRA MÄRKEN</value>
+  </data>
+  <!-- Phase 4: Category & Booking Funnel Keys (Swedish) -->
+  <!-- Step 1: Category Index -->
+  <data name="RepairCategories" xml:space="preserve"><value>Reparationskategorier</value></data>
+  <data name="ExploreOurCategories" xml:space="preserve"><value>Utforska våra kategorier</value></data>
+  <data name="SelectCategoryDesc" xml:space="preserve"><value>Välj din enhetskategori för att hitta snabba och pålitliga reparationslösningar.</value></data>
+  <data name="SubServicesAvailable" xml:space="preserve"><value>Underkategorier tillgängliga</value></data>
+  <data name="ViewServices" xml:space="preserve"><value>Visa tjänster</value></data>
+
+  <!-- Step 2: SubCategory SubCategories -->
+  <data name="BackToCategories" xml:space="preserve"><value>Tillbaka till kategorier</value></data>
+  <data name="RepairSubCategories" xml:space="preserve"><value>Reparationsmodeller</value></data>
+  <data name="SelectASubService" xml:space="preserve"><value>Välj en modell eller tjänst</value></data>
+  <data name="ChooseServiceDesc" xml:space="preserve"><value>Välj den specifika reparationsservice du behöver för din enhet.</value></data>
+  <data name="ViewRepairPrices" xml:space="preserve"><value>Visa reparationspriser</value></data>
+  <data name="NoSubCategoriesFound" xml:space="preserve"><value>Inga underkategorier hittades för denna kategori.</value></data>
+  <data name="ReturnToCategories" xml:space="preserve"><value>Återgå till kategorier</value></data>
+
+  <!-- Funnel Progress Steps & Model Repairs -->
+  <data name="Step1Brand" xml:space="preserve"><value>Steg 1 • Märke</value></data>
+  <data name="BrandFallback" xml:space="preserve"><value>Märke</value></data>
+  <data name="Step2Model" xml:space="preserve"><value>Steg 2 • Modell</value></data>
+  <data name="Step3Repair" xml:space="preserve"><value>Steg 3 • Reparation</value></data>
+  <data name="ServicesAndPrices" xml:space="preserve"><value>Tjänster &amp; Priser</value></data>
+  <data name="Step4Book" xml:space="preserve"><value>Steg 4 • Boka</value></data>
+  <data name="ScheduleRepair" xml:space="preserve"><value>Boka reparation</value></data>
+  <data name="BackTo" xml:space="preserve"><value>Tillbaka till</value></data>
+  <data name="ModelsFallback" xml:space="preserve"><value>Modeller</value></data>
+  <data name="GuaranteedDeviceRepairs" xml:space="preserve"><value>Garanterade enhetsreparationer</value></data>
+  <data name="RepairPricesUpper" xml:space="preserve"><value>REPARATIONSPRISER</value></data>
+  <data name="RepairsDescriptionPrefix" xml:space="preserve"><value>Tydliga och konkurrenskraftiga priser för</value></data>
+  <data name="RepairsDescriptionSuffix" xml:space="preserve"><value>. Högkvalitativa reservdelar med garanti och snabb service.</value></data>
+  <data name="OutOfStock" xml:space="preserve"><value>Slut i lager</value></data>
+  <data name="Save" xml:space="preserve"><value>Spara</value></data>
+  <data name="Available" xml:space="preserve"><value>Tillgänglig</value></data>
+  <data name="ProfessionalRepairFallback" xml:space="preserve"><value>Professionell reparation med garanterade delar</value></data>
+  <data name="DevicePrefix" xml:space="preserve"><value>Enhet:</value></data>
+  <data name="Price" xml:space="preserve"><value>Pris</value></data>
+  <data name="StartsAt" xml:space="preserve"><value>Från</value></data>
+  <data name="PriceOnRequest" xml:space="preserve"><value>Pris på förfrågan</value></data>
+  <data name="SelectService" xml:space="preserve"><value>Välj tjänst</value></data>
+  <data name="NoRepairPricesListedYet" xml:space="preserve"><value>Inga reparationspriser listade ännu</value></data>
+  <data name="NoRepairPricesDescPrefix" xml:space="preserve"><value>Priser för</value></data>
+  <data name="NoRepairPricesDescSuffix" xml:space="preserve"><value>uppdateras just nu. Kontakta gärna våra tekniker direkt i Lund för en kostnadsfri offert direkt.</value></data>
+  <data name="ChooseAnotherModel" xml:space="preserve"><value>Välj en annan modell</value></data>
+  <data name="CallNumber" xml:space="preserve"><value>Ring +46 070 0122 333</value></data>
+
+  <!-- Model Repairs Trust Badges -->
+  <data name="ExpressServiceTitle" xml:space="preserve"><value>Express-service</value></data>
+  <data name="ExpressServiceBadgeDesc" xml:space="preserve"><value>De flesta reparationer utförs på plats inom 45 minuter.</value></data>
+  <data name="GuaranteedPartsTitle" xml:space="preserve"><value>Garanterade delar</value></data>
+  <data name="GuaranteedPartsDesc" xml:space="preserve"><value>Upp till 12 månaders heltäckande garanti på delar och arbete.</value></data>
+  <data name="FixedFairPricesTitle" xml:space="preserve"><value>Fasta &amp; rättvisa priser</value></data>
+  <data name="FixedFairPricesDesc" xml:space="preserve"><value>Tydliga priser utan dolda avgifter. Alla priser inkluderar moms och montering.</value></data>
+  <data name="VisitLundShopTitle" xml:space="preserve"><value>Besök butiken i Lund</value></data>
+  <data name="VisitLundShopDesc" xml:space="preserve"><value>Kom in på drop-in utan tidsbokning eller ring oss på +46 070 0122 333.</value></data>
+
+  <!-- Product Details & Booking Step 4 -->
+  <data name="DeviceCategoryFallback" xml:space="preserve"><value>Enhetskategori</value></data>
+  <data name="DeviceModelFallback" xml:space="preserve"><value>Enhetsmodell</value></data>
+  <data name="RepairServiceTitle" xml:space="preserve"><value>Reparationstjänst</value></data>
+  <data name="ConfirmAndSchedule" xml:space="preserve"><value>Bekräfta &amp; Boka tid</value></data>
+  <data name="RepairsWord" xml:space="preserve"><value>reparationer</value></data>
+  <data name="GenuineReplacementPart" xml:space="preserve"><value>Originalersättningsdel</value></data>
+  <data name="SpeedyPhoneFixCertified" xml:space="preserve"><value>SpeedyPhoneFix-certifierad</value></data>
+  <data name="OemGradeTestedComponent" xml:space="preserve"><value>Testad komponent av OEM-kvalitet</value></data>
+  <data name="AvailableToday" xml:space="preserve"><value>Tillgänglig idag</value></data>
+  <data name="HundredPercentGuaranteed" xml:space="preserve"><value>100% Garanti</value></data>
+  <data name="ExpressDropIn" xml:space="preserve"><value>Express Drop-in</value></data>
+  <data name="TotalServicePrice" xml:space="preserve"><value>Totalt reparationspris</value></data>
+  <data name="IncludesVatNotice" xml:space="preserve"><value>Inkluderar reservdelar, arbete och svensk moms</value></data>
+  <data name="Takes30To45Mins" xml:space="preserve"><value>Tar ca 30-45 minuter</value></data>
+  <data name="IncludedWithService" xml:space="preserve"><value>Ingår i denna reparation:</value></data>
+  <data name="OriginalQualityParts" xml:space="preserve"><value>Originaldelar av högsta kvalitet</value></data>
+  <data name="TwelveMonthsWarranty" xml:space="preserve"><value>12 månaders garanti</value></data>
+  <data name="Fast30MinuteService" xml:space="preserve"><value>Snabb 30-minuters service</value></data>
+  <data name="BookAnAppointment" xml:space="preserve"><value>BOKA EN TID</value></data>
+  <data name="TemporarilyOutOfStock" xml:space="preserve"><value>TILLFÄLLIGT SLUT I LAGER</value></data>
+  <data name="ServiceDetailsNotFound" xml:space="preserve"><value>Tjänsteinformation hittades inte</value></data>
+  <data name="ServiceDetailsNotFoundDesc" xml:space="preserve"><value>Den efterfrågade reparationstjänsten eller enheten kunde inte hittas. Vänligen välj bland våra tillgängliga modeller.</value></data>
+
+  <!-- Product Index & RepairPrice Views -->
+  <data name="ExpertServices" xml:space="preserve"><value>Experttjänster</value></data>
+  <data name="ExploreOurProducts" xml:space="preserve"><value>Utforska våra produkter</value></data>
+  <data name="ExploreOurProductsDesc" xml:space="preserve"><value>Upptäck förstklassiga reparationstjänster skräddarsydda för dina enheter.</value></data>
+  <data name="RepairCategory" xml:space="preserve"><value>Reparationskategori</value></data>
+  <data name="ViewDetails" xml:space="preserve"><value>Visa detaljer</value></data>
+  <data name="TransparentPricing" xml:space="preserve"><value>Tydlig prissättning</value></data>
+  <data name="DeviceRepairPrices" xml:space="preserve"><value>Reparationspriser för enheter</value></data>
+  <data name="DeviceRepairPricesDesc" xml:space="preserve"><value>Se våra konkurrenskraftiga priser för olika enhetsreparationer och tjänster.</value></data>
+  <data name="DeviceProductCol" xml:space="preserve"><value>Enhet / Produkt</value></data>
+  <data name="StatusCol" xml:space="preserve"><value>Status</value></data>
+  <data name="ActionCol" xml:space="preserve"><value>Åtgärd</value></data>
+  <data name="ViewProduct" xml:space="preserve"><value>Visa produkt</value></data>
+  <data name="NoRepairPricingInfo" xml:space="preserve"><value>Ingen information om reparationspriser tillgänglig för tillfället.</value></data>
+  <data name="ReturnToHome" xml:space="preserve"><value>Återgå till start</value></data>
+  <!-- Phase 5: Business - About Us -->
+  <data name="AboutUsPageTitle" xml:space="preserve"><value>Om oss - SpeedyPhoneFix</value></data>
+  <data name="ReliableService" xml:space="preserve"><value>Pålitlig service</value></data>
+  <data name="CertifiedTechnicians" xml:space="preserve"><value>Certifierade tekniker</value></data>
+  <data name="WhatWeCanDo" xml:space="preserve"><value>VAD VI KAN GÖRA</value></data>
+  <data name="AboutUsWelcome" xml:space="preserve"><value>Välkommen till vår serviceavdelning! Vi är specialiserade på reparation av mobiltelefoner, iPads och Mac-enheter. Lita på vår erfarenhet för att återställa din enhet till optimalt skick.</value></data>
+  <data name="AboutUsKnowledgeTitle" xml:space="preserve"><value>Vi lagar allt, vår kunskap är vår framgång.</value></data>
+  <data name="AboutUsKnowledgeDesc" xml:space="preserve"><value>Vi erbjuder professionella reparationer med originaldelar från Apple där så är tillämpligt, samt reservdelar av högsta kvalitet från andra märken. – det är vårt motto. Med butiker i flera städer runt om i Sverige lagar vi iPhone, Samsung, HTC, Huawei, Nokia, MacBook och många andra märken. Dina mobila enheter har blivit oumbärliga i vardagen. Du kan vara trygg, Speedy Phone Fix löser dina problem.</value></data>
+  <data name="ManyMore" xml:space="preserve"><value>+ Många fler</value></data>
+  <data name="WeSaveYourSmartphone" xml:space="preserve"><value>Vi räddar din smartphone</value></data>
+  <data name="WeSaveYourSmartphoneDesc" xml:space="preserve"><value>Vi har sett allt! Från överkörda telefoner till bärbara datorer i vatten. Vi har verktygen och kunskapen för att laga allt. Det är vårt motto och anledningen till vår framgång. Vår breda kunskap. Vi gör inte bara skärm- och batteribyten – vi utför allt från enkla skärmbyten till avancerad lödning på kretskort för att rädda din enhet, och är alltid nyfikna på ny teknik.</value></data>
+  <data name="AdvancedCircuitBoardSoldering" xml:space="preserve"><value>Avancerad kretskortslödning</value></data>
+  <data name="WaterDamageRecovery" xml:space="preserve"><value>Återställning av fuktskador</value></data>
+  <data name="ScreenAndBatteryReplacements" xml:space="preserve"><value>Skärm- &amp; batteribyten</value></data>
+  <data name="ForefrontTechnology" xml:space="preserve"><value>Ledande teknologi och verktyg</value></data>
+  <data name="LongTermRelationshipsTitle" xml:space="preserve"><value>Speedy Phone Fix tror på långsiktiga relationer.</value></data>
+  <data name="SatisfiedRepeatCustomer" xml:space="preserve"><value>En nöjd kund är en återkommande kund.</value></data>
+  <data name="YearsOfExperience" xml:space="preserve"><value>års erfarenhet</value></data>
+  <data name="ScreenReplacementsStat" xml:space="preserve"><value>st skärmbyten</value></data>
+  <data name="RepairedUnitsStat" xml:space="preserve"><value>reparerade enheter</value></data>
+  <data name="SatisfiedCustomersStat" xml:space="preserve"><value>nöjda kunder</value></data>
+
+  <!-- Phase 5: Business - Corporate & Education -->
+  <data name="CorporatePageTitle" xml:space="preserve"><value>Företag &amp; Utbildning - SpeedyPhoneFix</value></data>
+  <data name="BusinessSolutionsAndTraining" xml:space="preserve"><value>FÖRETAGSLÖSNINGAR OCH UTBILDNING</value></data>
+  <data name="OneStopShopSolution" xml:space="preserve"><value>Vi är en helhetslösning för företag, myndigheter och skolor – oavsett storlek.</value></data>
+  <data name="WeFixEverythingAndMore" xml:space="preserve"><value>VI LAGAR ALLT OCH LITE TILL</value></data>
+  <data name="CorporateIntroText" xml:space="preserve"><value>Vi har sett allt. Från överkörda smartphones till bärbara datorer i snödrivor. Oavsett om du har fuktskador, fysiska skador eller mjukvaruproblem har vi kunskapen att lösa problemet. Alla våra tekniker är utbildade. Vi byter inte bara trasiga skärmar – vi lagar allt. Vi utför även kretskortslödning för att rädda din trasiga enhet. Kontakta oss i formuläret nedan för att få veta mer!</value></data>
+  <data name="GetDiscountOnRepairs" xml:space="preserve"><value>FÅ RABATT PÅ REPARATIONER</value></data>
+  <data name="DiscountOnRepairsDesc" xml:space="preserve"><value>Om ni har flera enheter som behöver repareras samtidigt kan vi erbjuda upp till 30 % rabatt på alla typer av arbeten.</value></data>
+  <data name="FreeTroubleshootingTitle" xml:space="preserve"><value>KOSTNADSFRI FELSÖKNING FÖR FÖRETAG</value></data>
+  <data name="FreeTroubleshootingDesc" xml:space="preserve"><value>Som företagskund hos Speedy Phone Fix får du fri felsökning, oavsett enhet. Kontakta oss för mer information.</value></data>
+  <data name="TrainingTitle" xml:space="preserve"><value>UTBILDNING</value></data>
+  <data name="TrainingDesc" xml:space="preserve"><value>Speedy Phone Fix erbjuder utbildningar för både myndigheter och skolor. Vi har flera års erfarenhet.</value></data>
+  <data name="NoMonthlyFeeTitle" xml:space="preserve"><value>INGEN MÅNADSAVGIFT</value></data>
+  <data name="NoMonthlyFeeDesc" xml:space="preserve"><value>Som företagskund betalar du inga månadsavgifter. Du använder våra tjänster när du behöver dem och betalar därefter.</value></data>
+  <data name="NationwideChainTitle" xml:space="preserve"><value>RIKSTÄCKANDE KEDJA</value></data>
+  <data name="NationwideChainDesc" xml:space="preserve"><value>Som en av Nordens snabbast växande reparationskedjor har vi alltid en butik nära dig.</value></data>
+  <data name="HighQualityControlTitle" xml:space="preserve"><value>HÖG KVALITETSKONTROLL</value></data>
+  <data name="HighQualityControlDesc" xml:space="preserve"><value>Vårt rykte är viktigt, så vi säkerställer alltid högsta kvalitet. För din trygghet erbjuder vi 180 dagars garanti.</value></data>
+
+  <!-- Phase 5: Business - FAQs -->
+  <data name="FaqsPageTitle" xml:space="preserve"><value>Vanliga frågor &amp; svar - SpeedyPhoneFix</value></data>
+  <data name="FaqsPageHeading" xml:space="preserve"><value>Vanliga frågor &amp; svar</value></data>
+  <data name="GeneralQuestionsCat" xml:space="preserve"><value>Allmänna frågor</value></data>
+  <data name="FaqQWhatPhones" xml:space="preserve"><value>Vilka telefoner lagar ni?</value></data>
+  <data name="FaqAWhatPhones" xml:space="preserve"><value>Vi lagar de flesta märken på marknaden. De vanligaste är iPhone, Samsung, iPad, HTC, Huawei, Sony Xperia och Nokia.</value></data>
+  <data name="FaqQWhySamsungExpensive" xml:space="preserve"><value>Varför är Samsung så dyra att reparera?</value></data>
+  <data name="FaqAWhySamsungExpensive" xml:space="preserve"><value>Vänligen kontakta vårt supportteam eller besök vår butik för detaljerad prisinformation.</value></data>
+  <data name="FaqQSelfRepair" xml:space="preserve"><value>Jag försökte laga min telefon själv, kan jag fortfarande lämna in den till er?</value></data>
+  <data name="FaqASelfRepair" xml:space="preserve"><value>Ja, ta med din enhet till vår butik så våra tekniker kan undersöka skicket och hjälpa dig vidare.</value></data>
+  <data name="SubmitMyDeviceCat" xml:space="preserve"><value>Skicka in min enhet</value></data>
+  <data name="FaqQCanISendIn" xml:space="preserve"><value>Kan jag skicka in min enhet?</value></data>
+  <data name="FaqACanISendIn" xml:space="preserve"><value>Absolut, under menyn ”skicka in” kan du förbetala din reparation och få ett av Sveriges lägsta priser. Frakt ingår alltid!</value></data>
+  <data name="FaqQHowToSendIn" xml:space="preserve"><value>Hur skickar jag in min enhet?</value></data>
+  <data name="FaqAHowToSendIn" xml:space="preserve"><value>Packa den väl och följ instruktionerna på fraktsedeln efter genomförd bokning.</value></data>
+  <data name="FaqQDeviceInsured" xml:space="preserve"><value>Är min enhet försäkrad?</value></data>
+  <data name="FaqADeviceInsured" xml:space="preserve"><value>Vänligen kontakta vår support för fullständiga detaljer om enhetsförsäkring under transport.</value></data>
+  <data name="FaqQNeedSimCard" xml:space="preserve"><value>Behöver ni mitt SIM-kort?</value></data>
+  <data name="FaqANeedSimCard" xml:space="preserve"><value>Nej, vänligen ta ur ditt SIM-kort och minneskort innan du lämnar in enheten.</value></data>
+  <data name="WaterDamageQuestionsCat" xml:space="preserve"><value>Frågor om fuktskador</value></data>
+  <data name="FaqQPhoneInWater" xml:space="preserve"><value>Vad ska jag göra om min telefon hamnat i vatten?</value></data>
+  <data name="FaqAPhoneInWater" xml:space="preserve"><value>Stäng av din enhet om den fortfarande är igång. Ju mer ström som passerar telefonens kretsar, desto större är risken för kortslutning. Lämna in den direkt till en av våra butiker så lagar vi den åt dig.</value></data>
+  <data name="FaqQWaterSpeakerOnly" xml:space="preserve"><value>Min telefon blev fuktskadad men verkar fungera normalt förutom högtalaren?</value></data>
+  <data name="FaqAWaterSpeakerOnly" xml:space="preserve"><value>Fuktskador kan leda till fördröjd korrosion över tid. Vi rekommenderar starkt en fullständig diagnos.</value></data>
+  <data name="FaqQHowLongWaterRepair" xml:space="preserve"><value>Hur lång tid tar en fuktskaderadiagnos?</value></data>
+  <data name="FaqAHowLongWaterRepair" xml:space="preserve"><value>Det beror på skadans omfattning. Normalt behöver vi 24–48 timmar för noggrann felsökning och ultraljudsrengöring.</value></data>
+  <data name="ScreenReplacementQuestionsCat" xml:space="preserve"><value>Frågor om skärmbyten</value></data>
+  <data name="FaqQTouchStopped" xml:space="preserve"><value>Jag har tappat min telefon och touchen har slutat fungera. Hjälper det att byta skärm?</value></data>
+  <data name="FaqATouchStopped" xml:space="preserve"><value>Ja, ett komplett skärmbyte åtgärdar både glaset, displayen och touchfunktionen.</value></data>
+  <data name="FaqQNeedScreenReplacement" xml:space="preserve"><value>Hur vet jag om jag behöver byta skärm?</value></data>
+  <data name="FaqANeedScreenReplacement" xml:space="preserve"><value>Om glaset är sprucket, displayen har ränder/svarta fläckar eller touchen inte reagerar behövs ett skärmbyte.</value></data>
+  <data name="FaqQGlassBrokenPieces" xml:space="preserve"><value>Mitt skärmglas är krossat och småbitar lossnar. Kommer telefonen fungera efter skärmbytet?</value></data>
+  <data name="FaqAGlassBrokenPieces" xml:space="preserve"><value>Ja, våra högkvalitativa skärmbyten återställer telefonens funktion och utseende fullständigt.</value></data>
+  <data name="StillHaveQuestions" xml:space="preserve"><value>Har du fler frågor?</value></data>
+  <data name="StillHaveQuestionsDesc" xml:space="preserve"><value>Hittar du inte svaret du söker? Kontakta vårt expertteam i Lund så hjälper vi dig gärna.</value></data>
+
+  <!-- Phase 5: Business - Franchise -->
+  <data name="FranchisePageTitle" xml:space="preserve"><value>Franchise - SpeedyPhoneFix</value></data>
+  <data name="FranchiseNetwork" xml:space="preserve"><value>Franchisenätverk</value></data>
+  <data name="JoinSwedensTopChain" xml:space="preserve"><value>Bli en del av Sveriges främsta kedja</value></data>
+  <data name="BecomeFranchiseeHeading" xml:space="preserve"><value>BLI FRANCHISETAGARE HOS SPEEDY PHONE FIX</value></data>
+  <data name="BecomeFranchiseeDesc" xml:space="preserve"><value>Varför ska du bli franchisetagare hos oss? För att vi har byggt ett varumärke med 97 % kundnöjdhet som du kan lita på. Men också för att mobila enheter som smartphones och surfplattor är en självklar del av vardagen. Över 80 % av Sveriges befolkning har en smartphone idag, och över 40 % har någon gång behövt reparera den.</value></data>
+  <data name="OpportunityAndAdvantages" xml:space="preserve"><value>MÖJLIGHETER &amp; FÖRDELAR</value></data>
+  <data name="MoreReasonsHeading" xml:space="preserve"><value>FLER ANLEDNINGAR ATT BLI FRANCHISETAGARE</value></data>
+  <data name="EstablishedSince2014" xml:space="preserve"><value>Etablerade sedan 2014</value></data>
+  <data name="LowStartupCost" xml:space="preserve"><value>Låg startkostnad – från 150 000 kr</value></data>
+  <data name="Over7Stores" xml:space="preserve"><value>Över 7 butiker i Sverige</value></data>
+  <data name="ProfessionalTrainingCourses" xml:space="preserve"><value>Professionella utbildningar</value></data>
+  <data name="ThousandRepairsPerMonth" xml:space="preserve"><value>1000+ reparationer varje månad</value></data>
+  <data name="MarketDifferentiation" xml:space="preserve"><value>MARKNADSDIFFERENTIERING</value></data>
+  <data name="HowDoWeDifferHeading" xml:space="preserve"><value>HUR SKILJER VI OSS FRÅN ANDRA?</value></data>
+  <data name="HowDoWeDifferDesc" xml:space="preserve"><value>I Sverige finns flera butiker och kedjor som arbetar med mobilreparationer med en årlig omsättning på över 480 miljoner. Många fokuserar enbart på enkla skärm- och batteribyten. Speedy Phone Fix vet att den bästa marknadsföringen är nöjda kunders referenser. Därför utbildar vi proffs som kan laga allt! Vår breda kunskap är anledningen till vår framgång.</value></data>
+  <data name="IndustryStat" xml:space="preserve"><value>480M+ SEK Bransch</value></data>
+  <data name="CustomerReferences" xml:space="preserve"><value>Kundreferenser</value></data>
+  <data name="FixEverythingPhilosophy" xml:space="preserve"><value>Vi lagar allt-filosofi</value></data>
+  <data name="FranchiseCandidateProfile" xml:space="preserve"><value>PROFIL FÖR FRANCHISEKANDIDATER</value></data>
+  <data name="WhoDoWeWantHeading" xml:space="preserve"><value>VEM SÖKER VI SOM SPEEDY PHONE FIX-ÄGARE?</value></data>
+  <data name="FranchiseStartingCapital" xml:space="preserve"><value>150 000 kr i startkapital</value></data>
+  <data name="PassionForTechnology" xml:space="preserve"><value>Passion för teknik</value></data>
+  <data name="PositiveAttitude" xml:space="preserve"><value>Positiv inställning och hög arbetsmoral</value></data>
+  <data name="GoodServiceSkills" xml:space="preserve"><value>God servicekänsla och vilja att hjälpa människor</value></data>
+  <data name="EntrepreneurSpirit" xml:space="preserve"><value>Entreprenör som ser möjligheter</value></data>
+  <data name="CultureFit" xml:space="preserve"><value>Någon som vill vara del av Speedy Phone Fix härliga företagskultur!</value></data>
+  <data name="ApplyForFranchise" xml:space="preserve"><value>Ansök om Franchise</value></data>
+
+  <!-- Phase 5: Blog Views -->
+  <data name="BlogPageTitle" xml:space="preserve"><value>Vår Blogg &amp; Guider</value></data>
+  <data name="BlogMetaDesc" xml:space="preserve"><value>Läs de senaste nyheterna, guiderna och experttipsen om mobilreparation och skärmbyten från Speedy Phone Fix i Sverige.</value></data>
+  <data name="BlogHeroSubtitle" xml:space="preserve"><value>Upptäck experttips, felsökningsguider och nyheter från våra certifierade tekniker på Speedy Phone Fix.</value></data>
+  <data name="NoArticlesYet" xml:space="preserve"><value>Inga artiklar publicerade ännu</value></data>
+  <data name="NoArticlesYetDesc" xml:space="preserve"><value>Nya artiklar kommer inom kort. Håll utkik!</value></data>
+  <data name="GeneralCategory" xml:space="preserve"><value>Allmänt</value></data>
+  <data name="ReadFullArticle" xml:space="preserve"><value>Läs hela artikeln</value></data>
+  <data name="EditorialStaff" xml:space="preserve"><value>Speedy Phone Fix Redaktion</value></data>
+  <data name="NeedFastHelpTitle" xml:space="preserve"><value>Behöver du snabb hjälp med din telefon?</value></data>
+  <data name="NeedFastHelpDesc" xml:space="preserve"><value>Vi lagar din iPhone, Samsung eller iPad snabbt och tryggt med marknadens bästa garanti i Lund.</value></data>
+  <data name="ViewRepairPricesBtn" xml:space="preserve"><value>Se Reparationspriser</value></data>
+
+  <!-- Phase 5: Student Discount View -->
+  <data name="StudentDiscountPageTitle" xml:space="preserve"><value>Studentrabatt | SpeedyPhoneFix Lund</value></data>
+  <data name="StudentDiscountMetaDesc" xml:space="preserve"><value>Är du student i Lund? Visa ditt studentkort och ta del av din exklusiva rabatt på alla mobilreparationer hos SpeedyPhoneFix. Snabb och professionell service i centrala Lund.</value></data>
+  <data name="StudentDiscountBadge" xml:space="preserve"><value>STUDENTRABATT</value></data>
+  <data name="ExclusiveDiscountForStudents" xml:space="preserve"><value>Exklusiv reparationsrabatt för studenter</value></data>
+  <data name="ExclusiveDiscountSubtitle" xml:space="preserve"><value>Ta med din enhet till vår butik i Lund, visa upp giltigt studentkort och ta del av din exklusiva reparationsrabatt — ingen kupong krävs.</value></data>
+  <data name="NoCouponNeeded" xml:space="preserve"><value>Ingen kupong behövs</value></data>
+  <data name="SameDayRepairs" xml:space="preserve"><value>Reparation samma dag</value></data>
+  <data name="ValidStudentCardOnly" xml:space="preserve"><value>Giltigt studentkort räcker</value></data>
+  <data name="HowItWorks" xml:space="preserve"><value>HUR DET FUNGERAR</value></data>
+  <data name="ThreeSimpleSteps" xml:space="preserve"><value>3 Enkla Steg</value></data>
+  <data name="Step1BringPhone" xml:space="preserve"><value>Ta med din telefon</value></data>
+  <data name="Step1BringPhoneDesc" xml:space="preserve"><value>Kom in till vår butik i Lund — drop-in på de flesta reparationer.</value></data>
+  <data name="Step2ShowCard" xml:space="preserve"><value>Visa studentkortet</value></data>
+  <data name="Step2ShowCardDesc" xml:space="preserve"><value>Visa upp ett giltigt student-ID från valfritt svenskt universitet eller högskola.</value></data>
+  <data name="Step3PickUp" xml:space="preserve"><value>Hämta som ny</value></data>
+  <data name="Step3PickUpDesc" xml:space="preserve"><value>Få enheten lagad snabbt och få din rabatt direkt i kassan.</value></data>
+  <data name="RepairYourPhoneNow" xml:space="preserve"><value>LAGA DIN TELEFON NU</value></data>
+  <data name="LundStore" xml:space="preserve"><value>Butiken i Lund</value></data>
+  <data name="ComingSoonDiscounts" xml:space="preserve"><value>Kommer snart</value></data>
+  <data name="ComingSoonDiscountsDesc" xml:space="preserve"><value>Rabattdetaljer publiceras inom kort. Välkommen åter!</value></data>
+
+  <!-- Phase 5: Campaign View -->
+  <data name="CampaignPageTitle" xml:space="preserve"><value>Aktuella Kampanjer - SpeedyPhoneFix</value></data>
+  <data name="CampaignsUpper" xml:space="preserve"><value>KAMPANJER</value></data>
+  <data name="NoActiveCampaigns" xml:space="preserve"><value>Inga aktiva kampanjer just nu</value></data>
+  <data name="NoActiveCampaignsDesc" xml:space="preserve"><value>Vi uppdaterar våra erbjudanden regelbundet. Kontakta oss gärna för prisuppgift eller se våra ordinarie priser.</value></data>
+  <data name="OurRepairs" xml:space="preserve"><value>Våra reparationer</value></data>
+
+  <!-- Phase 5: Booking & Contact Us View -->
+  <data name="GeneralInquiryContactUs" xml:space="preserve"><value>Allmän förfrågan / Kontakta oss</value></data>
+  <data name="BookRepairTitle" xml:space="preserve"><value>Boka din reparation i Lund</value></data>
+  <data name="ContactUsPageDesc" xml:space="preserve"><value>Har du frågor, behöver offert eller vill komma i kontakt med oss? Skicka ditt meddelande nedan eller besök vår butik på Klostergatan 9 i centrala Lund. Vi svarar alltid så snabbt vi kan.</value></data>
+  <data name="BookingPageDesc" xml:space="preserve"><value>Välkommen till SpeedyPhoneFix. Boka din tid smidigt online eller kom direkt på drop-in. Du betalar alltid först när reparationen är klar och godkänd.</value></data>
+  <data name="BackToServiceDesc" xml:space="preserve"><value>Tillbaka till tjänstebeskrivning</value></data>
+  <data name="FindUs" xml:space="preserve"><value>Hitta till oss</value></data>
+  <data name="OurStoreInLund" xml:space="preserve"><value>Vår butik i Lund</value></data>
+  <data name="VisitingAddress" xml:space="preserve"><value>Besöksadress</value></data>
+  <data name="AddressDesc" xml:space="preserve"><value>Centralt beläget i Lund, 2 minuters promenad från Lund C</value></data>
+  <data name="OpeningHoursTitle" xml:space="preserve"><value>Öppettider</value></data>
+  <data name="MonFriHours" xml:space="preserve"><value>Måndag – Fredag:</value></data>
+  <data name="SatSunHours" xml:space="preserve"><value>Lördag – Söndag:</value></data>
+  <data name="Phone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="DirectLine" xml:space="preserve"><value>Direkt</value></data>
+  <data name="Email" xml:space="preserve"><value>E-post</value></data>
+  <data name="EmailReplyDesc" xml:space="preserve"><value>Vi svarar vanligtvis inom några timmar</value></data>
+  <data name="StoreServiceAndDropin" xml:space="preserve"><value>Butiksservice &amp; Drop-in:</value></data>
+  <data name="DropInEveryDay" xml:space="preserve"><value>Drop-in alla dagar</value></data>
+  <data name="DropInEveryDayDesc" xml:space="preserve"><value>Kom förbi när det passar dig, ingen förbokning behövs.</value></data>
+  <data name="FastRepairsOnSite" xml:space="preserve"><value>Snabba reparationer på plats</value></data>
+  <data name="FastRepairsOnSiteDesc" xml:space="preserve"><value>De flesta skärm- och batteribyten utförs på ca 30 minuter.</value></data>
+  <data name="BookingSummary" xml:space="preserve"><value>Bokningsöversikt</value></data>
+  <data name="SelectedRepair" xml:space="preserve"><value>Vald reparation</value></data>
+  <data name="EstimatedPrice" xml:space="preserve"><value>Uppskattat pris:</value></data>
+  <data name="IncludesVatAndLabor" xml:space="preserve"><value>Inkl. moms och arbete</value></data>
+  <data name="RepairDurationPerk" xml:space="preserve"><value>Reparationstid: Oftast klar inom 30–60 min</value></data>
+  <data name="WarrantyPerk" xml:space="preserve"><value>Garanti: Upp till 12 månaders garanti</value></data>
+  <data name="PaymentPerk" xml:space="preserve"><value>Betalning: Betala på plats efter reparation</value></data>
+  <data name="StoreDropInHeading" xml:space="preserve"><value>Inlämning i butik:</value></data>
+  <data name="SendInquiryHeading" xml:space="preserve"><value>Skicka förfrågan</value></data>
+  <data name="SendInquiryDescGeneral" xml:space="preserve"><value>Fyll i uppgifterna nedan för att skicka ditt meddelande. Vi återkommer med svar inom kort.</value></data>
+  <data name="SendInquiryDescBooking" xml:space="preserve"><value>Fyll i uppgifterna nedan för att boka din tid eller skicka ett meddelande. Vi svarar vanligtvis inom kort.</value></data>
+  <data name="CheckRequiredFields" xml:space="preserve"><value>Vänligen kontrollera obligatoriska fält.</value></data>
+  <data name="FormNameLabel" xml:space="preserve"><value>Namn</value></data>
+  <data name="FormNamePlaceholder" xml:space="preserve"><value>Ditt för- och efternamn</value></data>
+  <data name="FormEmailLabel" xml:space="preserve"><value>E-post</value></data>
+  <data name="FormEmailPlaceholder" xml:space="preserve"><value>din.epost@exempel.se</value></data>
+  <data name="FormPhoneLabel" xml:space="preserve"><value>Telefon</value></data>
+  <data name="FormPhonePlaceholder" xml:space="preserve"><value>070 0122 333</value></data>
+  <data name="FormSubjectLabel" xml:space="preserve"><value>Ämne</value></data>
+  <data name="Optional" xml:space="preserve"><value>(Valfritt)</value></data>
+  <data name="FormSubjectPlaceholder" xml:space="preserve"><value>Ämne för din förfrågan</value></data>
+  <data name="FormMessageLabel" xml:space="preserve"><value>Meddelande</value></data>
+  <data name="FormMessagePlaceholder" xml:space="preserve"><value>Beskriv vad du behöver hjälp med eller önskemål om tidpunkt...</value></data>
+  <data name="SendMessageBtn" xml:space="preserve"><value>SKICKA MEDDELANDE</value></data>
+  <data name="SendMessageBookingBtn" xml:space="preserve"><value>SKICKA MEDDELANDE / BOKA NU</value></data>
+  <data name="NoAdvancePayment" xml:space="preserve"><value>Ingen förskottsbetalning krävs. Betalning sker i butik efter genomförd reparation.</value></data>
+  <data name="ThankYouForMessage" xml:space="preserve"><value>Tack för ditt meddelande</value></data>
+  <data name="MessageReceived" xml:space="preserve"><value>Meddelande mottaget!</value></data>
+  <data name="BookingReceived" xml:space="preserve"><value>Bokning mottagen!</value></data>
+  <data name="MessageReceivedDesc" xml:space="preserve"><value>Ditt meddelande har tagits emot och sparats. Vi besvarar din förfrågan så snart som möjligt.</value></data>
+  <data name="BookingReceivedDesc" xml:space="preserve"><value>Ditt meddelande har skickats och sparats i vårt system. Vi kontaktar dig inom kort eller så är du varmt välkommen till vår butik på Klostergatan 9 i Lund.</value></data>
+  <data name="LocationLabel" xml:space="preserve"><value>Plats:</value></data>
+  <data name="PhoneLabel" xml:space="preserve"><value>Telefon:</value></data>
+  <data name="ServiceLabel" xml:space="preserve"><value>Tjänst:</value></data>
+  <data name="WarrantyLabel" xml:space="preserve"><value>Garanti:</value></data>
+  <data name="StartPageBtn" xml:space="preserve"><value>Startsidan</value></data>
+  <data name="OurServicesBtn" xml:space="preserve"><value>Våra tjänster</value></data>
+  <data name="SendingStatus" xml:space="preserve"><value>Skickar...</value></data>
+  <data name="SelectBrand" xml:space="preserve"><value>Välj Märke</value></data>
+  <data name="BookAndConfirm" xml:space="preserve"><value>Boka &amp; Bekräfta</value></data>
+  <data name="DeviceFallback" xml:space="preserve"><value>Enhet</value></data>
+  <data name="RequiredFieldsError" xml:space="preserve"><value>Vänligen fyll i alla obligatoriska fält (Namn, E-post, Telefon och Meddelande).</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Ett fel uppstod vid sparandet. Försök igen.</value></data>
+  <data name="ConnectionError" xml:space="preserve"><value>Kunde inte kommunicera med servern. Vänligen ring oss direkt på +46 (0)46 260 90 05.</value></data>
+  <data name="CookieConsentText" xml:space="preserve"><value>Vi använder cookies för att förbättra din upplevelse på vår webbplats och för webbanalys. Genom att fortsätta använda webbplatsen godkänner du vår cookiepolicy.</value></data>
+  <data name="OnlyNecessary" xml:space="preserve"><value>Endast nödvändiga</value></data>
+  <data name="AcceptCookies" xml:space="preserve"><value>Acceptera</value></data>
+  <data name="All" xml:space="preserve"><value>Alla</value></data>
+  <data name="Other" xml:space="preserve"><value>Övriga</value></data>
+  <data name="YourContactAndBookingDetails" xml:space="preserve"><value>Dina kontakt- och bokningsuppgifter</value></data>
+  <data name="RepairPrefix" xml:space="preserve"><value>Reparation:</value></data>
+  <data name="SelectRepairType" xml:space="preserve"><value>Välj reparationstyp</value></data>
+  <data name="GenericRepairFallback" xml:space="preserve"><value>Professionell reparation med garanti och kvalitetsdelar</value></data>
+  <data name="ViewAllRepairs" xml:space="preserve"><value>Visa alla reparationer för {0}</value></data>
+  <data name="CustomRepairQuote" xml:space="preserve"><value>Begär en anpassad offert</value></data>
+  <data name="NoRepairsAvailable" xml:space="preserve"><value>Inga specifika reparationspriser listade för denna modell ännu. Kontakta oss för en kostnadsfri offert.</value></data>
+
+  <!-- Centralized Repair Titles (SV) -->
+  <data name="RepairTitle_OtherInquiries" xml:space="preserve"><value>För övriga frågor</value></data>
+  <data name="RepairTitle_BackGlass" xml:space="preserve"><value>Baksida glasbyte</value></data>
+  <data name="RepairTitle_Battery" xml:space="preserve"><value>Batteribyte</value></data>
+  <data name="RepairTitle_ScreenOriginal" xml:space="preserve"><value>Skärmbyte Original</value></data>
+  <data name="RepairTitle_Camera" xml:space="preserve"><value>Kamerabyte</value></data>
+  <data name="RepairTitle_Speaker" xml:space="preserve"><value>Byte av högtalare</value></data>
+  <data name="RepairTitle_ChargingPort" xml:space="preserve"><value>Byte av laddkontakt</value></data>
+  <data name="RepairTitle_CameraLens" xml:space="preserve"><value>Kameralins glasbyte</value></data>
+  <data name="RepairTitle_ScreenReplacement" xml:space="preserve"><value>Skärmbyte Ersättning</value></data>
+  <data name="RepairTitle_IpadGlassTouch" xml:space="preserve"><value>iPad Glas / Touch byte</value></data>
+  <data name="RepairTitle_IpadBattery" xml:space="preserve"><value>iPad Batteribyte</value></data>
+  <data name="RepairTitle_IpadFullScreen" xml:space="preserve"><value>iPad Skärm (LCD &amp; Glas) byte</value></data>
+  <data name="RepairTitle_PremiumOled" xml:space="preserve"><value>Premium OLED-Skärm</value></data>
+  <data name="RepairTitle_IphoneChargingPort" xml:space="preserve"><value>iPhone Laddkontakt byte</value></data>
+  <data name="RepairTitle_BatteryOriginal" xml:space="preserve"><value>Batteribyte Original</value></data>
+  <data name="RepairTitle_LcdScreenOriginal" xml:space="preserve"><value>LCD Skärmbyte Original</value></data>
+  <data name="RepairTitle_IpadChargingPort" xml:space="preserve"><value>iPad Laddkontakt byte</value></data>
+
+  <!-- Centralized Repair Subtitles (SV) -->
+  <data name="RepairDesc_OtherInquiries" xml:space="preserve"><value>Felsökning, diagnos och allmänna frågor om din enhet.</value></data>
+  <data name="RepairDesc_BackGlass" xml:space="preserve"><value>Byt ut sprucket bakglas med perfekt passform och finish.</value></data>
+  <data name="RepairDesc_Battery" xml:space="preserve"><value>Återställ optimal batteritid och slipp oväntade avstängningar.</value></data>
+  <data name="RepairDesc_ScreenOriginal" xml:space="preserve"><value>Originaldisplay med fabriksfärger och exakt touchrespons.</value></data>
+  <data name="RepairDesc_Camera" xml:space="preserve"><value>Åtgärda suddiga bilder, fokusproblem eller trasig kamerasensor.</value></data>
+  <data name="RepairDesc_Speaker" xml:space="preserve"><value>Lös lågt ljud, sprakande högtalare eller tyst samtalsljud.</value></data>
+  <data name="RepairDesc_ChargingPort" xml:space="preserve"><value>Åtgärda glappkontakt och problem med att ladda enheten.</value></data>
+  <data name="RepairDesc_CameraLens" xml:space="preserve"><value>Byt sprucket kameralinsglas för att skydda kamerasensorn.</value></data>
+  <data name="RepairDesc_ScreenReplacement" xml:space="preserve"><value>Prisvärt, kvalitetstestat skärmbyte med full garanti.</value></data>
+  <data name="RepairDesc_IpadGlassTouch" xml:space="preserve"><value>Nytt yttre touchglas med responsiv och smidig känsla.</value></data>
+  <data name="RepairDesc_IpadBattery" xml:space="preserve"><value>Nytt batteri med hög kapacitet för problemfri användning hela dagen.</value></data>
+  <data name="RepairDesc_IpadFullScreen" xml:space="preserve"><value>Komplett skärmpaket med både LCD och touchglas monterat.</value></data>
+  <data name="RepairDesc_PremiumOled" xml:space="preserve"><value>Premium OLED-panel med djup svärta och fantastisk kontrast.</value></data>
+  <data name="RepairDesc_IphoneChargingPort" xml:space="preserve"><value>Lös laddningsglapp och mikrofonproblem på din iPhone.</value></data>
+  <data name="RepairDesc_BatteryOriginal" xml:space="preserve"><value>Originalbatteri från OEM-tillverkare för maximal batterihälsa.</value></data>
+  <data name="RepairDesc_LcdScreenOriginal" xml:space="preserve"><value>Fabriksoriginal LCD-skärm med äkta färgåtergivning och skärpa.</value></data>
+  <data name="RepairDesc_IpadChargingPort" xml:space="preserve"><value>Pålitligt byte av laddporten så din iPad laddar stabilt igen.</value></data>
+</root>

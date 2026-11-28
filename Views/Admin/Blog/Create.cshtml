@@ -1,0 +1,534 @@
+@model SPEEDYPHONEFIX.v2.Domain.Entities.BlogPost
+
+@{
+    ViewData["Title"] = "Create New Article - Blog CMS";
+    var categories = ViewBag.Categories as IEnumerable<SPEEDYPHONEFIX.v2.Domain.Entities.BlogCategory> ?? new List<SPEEDYPHONEFIX.v2.Domain.Entities.BlogCategory>();
+}
+
+<div class="container-custom py-8 max-w-5xl">
+    <!-- Breadcrumb & Header -->
+    <div class="flex items-center justify-between mb-8">
+        <div>
+            <div class="flex items-center gap-2 text-xs text-muted mb-1">
+                <a href="/admin/products" class="hover:text-primary transition-colors">Admin</a>
+                <span>/</span>
+                <a href="/admin/blog" class="hover:text-primary transition-colors">Blog CMS</a>
+                <span>/</span>
+                <span class="text-primary font-semibold">Create Article</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">Create Bilingual Article</h1>
+        </div>
+        <a href="/admin/blog" class="btn-secondary text-xs py-2 px-4 rounded-xl">Back</a>
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm">
+            <div asp-validation-summary="All" class="text-rose-700"></div>
+        </div>
+    }
+
+    <form action="/admin/blog/create" method="post" enctype="multipart/form-data" class="space-y-8" id="blogForm">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="GeneratedImageUrl" id="GeneratedImageUrl" />
+
+        <!-- Global Settings Section -->
+        <div class="bg-white rounded-2xl border border-border p-6 shadow-sm space-y-6">
+            <h2 class="text-base font-bold text-primary flex items-center gap-2">
+                <svg class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Basic Information
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Category *</label>
+                    <select asp-for="CategoryId" class="w-full text-sm border border-border rounded-xl p-3 bg-surface focus:outline-none focus:border-accent">
+                        @foreach (var cat in categories)
+                        {
+                            <option value="@cat.Id">@cat.NameSv (@cat.NameEn)</option>
+                        }
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-rose-500 text-xs mt-1 block"></span>
+                </div>
+                <div id="featuredImageUploadContainer">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Featured Image</label>
+                    <input type="file" name="featuredImageFile" id="featuredImageFileInput" accept="image/*" class="w-full text-xs text-muted file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-surface file:text-primary hover:file:bg-primary hover:file:text-white transition-all cursor-pointer" />
+                </div>
+                <div class="flex items-center h-full pt-6">
+                    <label class="flex items-center gap-3 cursor-pointer select-none">
+                        <input type="checkbox" asp-for="IsPublished" class="w-5 h-5 rounded border-border text-accent focus:ring-accent" />
+                        <span class="text-sm font-semibold text-primary">Publish immediately</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bilingual Tabs Container -->
+        <div class="bg-white rounded-2xl border border-border shadow-sm overflow-hidden">
+            <!-- Tab Headers -->
+            <div class="flex border-b border-border bg-surface px-6 pt-3 gap-2">
+                <button type="button" id="tab-btn-sv" onclick="switchTab('sv')" class="py-3 px-6 text-sm font-bold border-b-2 border-accent text-primary flex items-center gap-2 transition-all">
+                    <span>🇸🇪 Swedish (Primary)</span>
+                </button>
+                <button type="button" id="tab-btn-en" onclick="switchTab('en')" class="py-3 px-6 text-sm font-bold border-b-2 border-transparent text-muted hover:text-primary flex items-center gap-2 transition-all">
+                    <span>🇬🇧 English (Translated)</span>
+                </button>
+            </div>
+
+            <div class="p-6">
+                <!-- ========================================== -->
+                <!-- Tab 1: Swedish Content                     -->
+                <!-- ========================================== -->
+                <div id="tab-content-sv" class="space-y-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-amber-50/60 border border-amber-200/80 p-4 rounded-xl">
+                        <div>
+                            <span class="text-xs font-bold text-amber-900 block">AI Content Assistant</span>
+                            <span class="text-xs text-amber-700">Generate a complete Swedish article with title, HTML content, and SEO tags.</span>
+                        </div>
+                        <button type="button" onclick="openAiModal()" class="bg-gradient-to-r from-accent to-amber-500 hover:from-accent-hover hover:to-amber-600 text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow-sm flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap">
+                            <span>✨ Create with AI</span>
+                        </button>
+                    </div>
+
+                    <!-- AI Generated Image Preview Container -->
+                    <div id="aiImagePreviewContainer" class="hidden p-3 bg-white rounded-xl border border-amber-200 shadow-sm flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <img id="aiImagePreview" src="" alt="AI Generated Image" class="w-16 h-16 object-cover rounded-lg border border-border shadow-xs flex-shrink-0" />
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">
+                                        ✨ DALL-E Generated
+                                    </span>
+                                    <span class="text-xs font-semibold text-primary">Featured Image Assigned</span>
+                                </div>
+                                <p class="text-[11px] text-muted mt-0.5 font-mono truncate max-w-xs sm:max-w-md" id="aiImagePathText"></p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="cancelAiImage()" class="text-rose-500 hover:text-rose-700 text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-rose-50 transition-colors flex items-center gap-1 cursor-pointer">
+                            <span>Remove</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Title (Swedish) *</label>
+                            <input type="text" asp-for="TitleSv" id="TitleSv" required placeholder="e.g. Byta skärm iPhone 14 Pro i Göteborg" class="w-full text-sm border border-border rounded-xl p-3 focus:outline-none focus:border-accent" oninput="autoGenerateSlug('TitleSv', 'SlugSv')" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">URL Slug (Swedish) *</label>
+                            <input type="text" asp-for="SlugSv" id="SlugSv" required placeholder="byta-skarm-iphone-14-pro" class="w-full text-sm font-mono border border-border rounded-xl p-3 focus:outline-none focus:border-accent" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Content (Swedish) *</label>
+                        <textarea asp-for="ContentSv" id="ContentSv" class="hidden"></textarea>
+                        <div class="rounded-xl border border-border overflow-hidden bg-white shadow-sm">
+                            <div id="quill-editor-sv" style="min-height: 280px;" class="text-sm"></div>
+                        </div>
+                        <span asp-validation-for="ContentSv" class="text-rose-500 text-xs mt-1 block"></span>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Excerpt (Summary)</label>
+                        <textarea asp-for="ExcerptSv" id="ExcerptSv" rows="3" placeholder="Brief excerpt for article listings..." class="w-full text-sm border border-border rounded-xl p-3 focus:outline-none focus:border-accent"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-border">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Meta Title (SEO)</label>
+                            <input type="text" asp-for="MetaTitleSv" id="MetaTitleSv" maxlength="160" placeholder="Max 160 characters..." class="w-full text-sm border border-border rounded-xl p-3 focus:outline-none focus:border-accent" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Meta Description (SEO)</label>
+                            <input type="text" asp-for="MetaDescriptionSv" id="MetaDescriptionSv" maxlength="250" placeholder="Max 250 characters..." class="w-full text-sm border border-border rounded-xl p-3 focus:outline-none focus:border-accent" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- Tab 2: English Content                     -->
+                <!-- ========================================== -->
+                <div id="tab-content-en" class="space-y-6 hidden">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-blue-50/60 border border-blue-200/80 p-4 rounded-xl">
+                        <div>
+                            <span class="text-xs font-bold text-blue-900 block">AI Translation Assistant</span>
+                            <span class="text-xs text-blue-700">Automatically translate the Swedish article to English with customized slug and SEO metadata.</span>
+                        </div>
+                        <button type="button" onclick="translateAiContent()" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow-sm flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap">
+                            <span>✨ Translate to English</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Title (English) *</label>
+                            <input type="text" asp-for="TitleEn" id="TitleEn" required placeholder="e.g. iPhone 14 Pro Screen Replacement in Gothenburg" class="w-full text-sm border border-border rounded-xl p-3 focus:outline-none focus:border-accent" oninput="autoGenerateSlug('TitleEn', 'SlugEn')" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">URL Slug (English) *</label>
+                            <input type="text" asp-for="SlugEn" id="SlugEn" required placeholder="iphone-14-pro-screen-replacement" class="w-full text-sm font-mono border border-border rounded-xl p-3 focus:outline-none focus:border-accent" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Content (English)</label>
+                        <textarea asp-for="ContentEn" id="ContentEn" class="hidden"></textarea>
+                        <div class="rounded-xl border border-border overflow-hidden bg-white shadow-sm">
+                            <div id="quill-editor-en" style="min-height: 280px;" class="text-sm"></div>
+                        </div>
+                        <span asp-validation-for="ContentEn" class="text-rose-500 text-xs mt-1 block"></span>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Excerpt (Summary)</label>
+                        <textarea asp-for="ExcerptEn" id="ExcerptEn" rows="3" placeholder="Brief summary for listings..." class="w-full text-sm border border-border rounded-xl p-3 focus:outline-none focus:border-accent"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-border">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Meta Title (SEO)</label>
+                            <input type="text" asp-for="MetaTitleEn" id="MetaTitleEn" maxlength="160" placeholder="Max 160 characters..." class="w-full text-sm border border-border rounded-xl p-3 focus:outline-none focus:border-accent" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Meta Description (SEO)</label>
+                            <input type="text" asp-for="MetaDescriptionEn" id="MetaDescriptionEn" maxlength="250" placeholder="Max 250 characters..." class="w-full text-sm border border-border rounded-xl p-3 focus:outline-none focus:border-accent" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="flex items-center justify-end gap-3 pt-4">
+            <a href="/admin/blog" class="btn-secondary text-xs py-3 px-6 rounded-xl">Cancel</a>
+            <button type="submit" class="btn-accent text-xs py-3 px-8 rounded-xl font-bold shadow-md hover:shadow-lg transition-all">
+                Save Article
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- ========================================== -->
+<!-- Modal: AI Article Generator Prompt         -->
+<!-- ========================================== -->
+<div id="aiModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-border space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-border">
+            <div class="flex items-center gap-2">
+                <span class="text-xl">✨</span>
+                <h3 class="font-extrabold text-primary text-base">Generate Swedish Article with OpenAI</h3>
+            </div>
+            <button type="button" onclick="closeAiModal()" class="text-muted hover:text-primary text-xl font-bold">&times;</button>
+        </div>
+        <p class="text-xs text-muted leading-relaxed">
+            Enter the topic and relevant keywords. OpenAI will generate a complete SEO-optimized article for Speedy Phone Fix.
+        </p>
+        <div class="space-y-3">
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Topic / Subject Line *</label>
+                <input type="text" id="aiTopic" placeholder="e.g. Byta skärm på iPhone 13 i Göteborg" class="w-full text-sm border border-border rounded-xl p-3 focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Keywords (comma-separated)</label>
+                <input type="text" id="aiKeywords" placeholder="iphone skärmbyte, göteborg, mobilreparation, garanti" class="w-full text-sm border border-border rounded-xl p-3 focus:outline-none focus:border-accent" />
+            </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-border">
+            <button type="button" onclick="closeAiModal()" class="btn-secondary text-xs py-2.5 px-4 rounded-xl">Close</button>
+            <button type="button" id="aiGenerateSubmitBtn" onclick="submitAiGeneration()" class="btn-accent text-xs py-2.5 px-5 rounded-xl font-bold flex items-center gap-2">
+                <span>Generate Article</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Spinner Overlay -->
+<div id="loadingOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-60 flex flex-col items-center justify-center text-white p-4">
+    <div class="animate-spin rounded-full h-14 w-14 border-4 border-white/20 border-t-accent mb-4"></div>
+    <div id="loadingText" class="text-base font-bold tracking-wide">OpenAI is working...</div>
+    <p class="text-xs text-white/70 mt-1">This may take up to 15 seconds.</p>
+</div>
+
+<!-- ========================================== -->
+<!-- JavaScript (Tabs + AJAX AI Integration)    -->
+<!-- ========================================== -->
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+<script>
+    let quillSv, quillEn;
+
+    function switchTab(lang) {
+        const btnSv = document.getElementById('tab-btn-sv');
+        const btnEn = document.getElementById('tab-btn-en');
+        const contentSv = document.getElementById('tab-content-sv');
+        const contentEn = document.getElementById('tab-content-en');
+
+        if (lang === 'sv') {
+            btnSv.className = "py-3 px-6 text-sm font-bold border-b-2 border-accent text-primary flex items-center gap-2 transition-all";
+            btnEn.className = "py-3 px-6 text-sm font-bold border-b-2 border-transparent text-muted hover:text-primary flex items-center gap-2 transition-all";
+            contentSv.classList.remove('hidden');
+            contentEn.classList.add('hidden');
+        } else {
+            btnEn.className = "py-3 px-6 text-sm font-bold border-b-2 border-accent text-primary flex items-center gap-2 transition-all";
+            btnSv.className = "py-3 px-6 text-sm font-bold border-b-2 border-transparent text-muted hover:text-primary flex items-center gap-2 transition-all";
+            contentEn.classList.remove('hidden');
+            contentSv.classList.add('hidden');
+        }
+    }
+
+    function autoGenerateSlug(sourceId, targetId) {
+        const source = document.getElementById(sourceId);
+        const target = document.getElementById(targetId);
+        if (!source || !target) return;
+        if (target.dataset.manual === "true") return;
+
+        target.value = source.value
+            .toLowerCase()
+            .trim()
+            .replace(/[åä]/g, 'a')
+            .replace(/[ö]/g, 'o')
+            .replace(/[^a-z0-9 -]/g, '')
+            .replace(/\s+/g, '-')
+            .replace(/-+/g, '-');
+    }
+
+    function openAiModal() {
+        document.getElementById('aiModal').classList.remove('hidden');
+        document.getElementById('aiTopic').focus();
+    }
+
+    function closeAiModal() {
+        document.getElementById('aiModal').classList.add('hidden');
+    }
+
+    function showLoading(text) {
+        document.getElementById('loadingText').innerText = text;
+        document.getElementById('loadingOverlay').classList.remove('hidden');
+    }
+
+    function hideLoading() {
+        document.getElementById('loadingOverlay').classList.add('hidden');
+    }
+
+    async function submitAiGeneration() {
+        const topic = document.getElementById('aiTopic').value.trim();
+        const keywords = document.getElementById('aiKeywords').value.trim();
+
+        if (!topic) {
+            alert('Please enter a topic for the article.');
+            return;
+        }
+
+        closeAiModal();
+        showLoading('OpenAI is generating your Swedish article...');
+
+        try {
+            const response = await fetch('/admin/blog/generate-sv', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ topic: topic, keywords: keywords })
+            });
+
+            const result = await response.json();
+            console.log("AI Generation Response:", result);
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'Could not generate article.');
+            }
+
+            const data = result.data;
+            document.getElementById('TitleSv').value = data.title || '';
+            document.getElementById('SlugSv').value = data.slug || '';
+            document.getElementById('ContentSv').value = data.content || '';
+            if (quillSv) {
+                quillSv.root.innerHTML = data.content || '';
+            }
+            document.getElementById('ExcerptSv').value = data.excerpt || '';
+            document.getElementById('MetaTitleSv').value = data.metaTitle || '';
+            document.getElementById('MetaDescriptionSv').value = data.metaDescription || '';
+
+            // Debugging check for Image Generation failure
+            if (result.imageError) {
+                alert("Text generated successfully, but Image Generation failed: " + result.imageError);
+            }
+
+            // Handle AI Generated Featured Image
+            const imageUrl = result.imageUrl || (data && data.imageUrl);
+            if (imageUrl) {
+                // a) Set the value of the hidden input GeneratedImageUrl
+                const hiddenInput = document.getElementById('GeneratedImageUrl');
+                if (hiddenInput) {
+                    hiddenInput.value = imageUrl;
+                }
+
+                // b) Hide the manual file upload field container
+                const uploadContainer = document.getElementById('featuredImageUploadContainer');
+                if (uploadContainer) {
+                    uploadContainer.classList.add('hidden');
+                }
+
+                // c) Render preview of the generated image below the AI button
+                const previewContainer = document.getElementById('aiImagePreviewContainer');
+                const previewImg = document.getElementById('aiImagePreview');
+                const pathText = document.getElementById('aiImagePathText');
+                if (previewContainer && previewImg) {
+                    previewImg.src = imageUrl;
+                    if (pathText) pathText.innerText = imageUrl;
+                    previewContainer.classList.remove('hidden');
+                }
+            }
+
+            switchTab('sv');
+            if (!result.imageError) {
+                alert('Article and featured image generated successfully!');
+            }
+        } catch (err) {
+            console.error(err);
+            alert('Error generating article: ' + err.message);
+        } finally {
+            hideLoading();
+        }
+    }
+
+    function cancelAiImage() {
+        const hiddenInput = document.getElementById('GeneratedImageUrl');
+        if (hiddenInput) hiddenInput.value = '';
+
+        const previewContainer = document.getElementById('aiImagePreviewContainer');
+        if (previewContainer) previewContainer.classList.add('hidden');
+
+        const uploadContainer = document.getElementById('featuredImageUploadContainer');
+        if (uploadContainer) uploadContainer.classList.remove('hidden');
+    }
+
+    async function translateAiContent() {
+        const titleSv = document.getElementById('TitleSv').value.trim();
+        const contentSv = (quillSv && quillSv.getText().trim().length > 0) 
+            ? quillSv.root.innerHTML 
+            : document.getElementById('ContentSv').value.trim();
+        const excerptSv = document.getElementById('ExcerptSv').value.trim();
+        const metaTitleSv = document.getElementById('MetaTitleSv').value.trim();
+        const metaDescSv = document.getElementById('MetaDescriptionSv').value.trim();
+
+        if (!titleSv || !contentSv) {
+            alert('Please fill in the Swedish title and content first before translating.');
+            switchTab('sv');
+            return;
+        }
+
+        showLoading('OpenAI is translating the article to English...');
+
+        try {
+            const response = await fetch('/admin/blog/translate-en', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    titleSv: titleSv,
+                    contentSv: contentSv,
+                    excerptSv: excerptSv,
+                    metaTitleSv: metaTitleSv,
+                    metaDescSv: metaDescSv
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'Could not translate article.');
+            }
+
+            const data = result.data;
+            document.getElementById('TitleEn').value = data.title || '';
+            document.getElementById('SlugEn').value = data.slug || '';
+            document.getElementById('ContentEn').value = data.content || '';
+            if (quillEn) {
+                quillEn.root.innerHTML = data.content || '';
+            }
+            document.getElementById('ExcerptEn').value = data.excerpt || '';
+            document.getElementById('MetaTitleEn').value = data.metaTitle || '';
+            document.getElementById('MetaDescriptionEn').value = data.metaDescription || '';
+
+            switchTab('en');
+            alert('Article translated successfully!');
+        } catch (err) {
+            console.error(err);
+            alert('Error translating article: ' + err.message);
+        } finally {
+            hideLoading();
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const toolbarOptions = [
+            [{ 'header': [1, 2, 3, 4, false] }],
+            ['bold', 'italic', 'underline', 'strike'],
+            [{ 'color': [] }, { 'background': [] }],
+            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+            ['link', 'clean']
+        ];
+
+        // 1. Initialize Swedish Quill
+        quillSv = new Quill('#quill-editor-sv', {
+            theme: 'snow',
+            placeholder: 'Write article content in Swedish...',
+            modules: { toolbar: toolbarOptions }
+        });
+
+        // 2. Initialize English Quill
+        quillEn = new Quill('#quill-editor-en', {
+            theme: 'snow',
+            placeholder: 'Write article content in English...',
+            modules: { toolbar: toolbarOptions }
+        });
+
+        const contentInputSv = document.getElementById('ContentSv');
+        const contentInputEn = document.getElementById('ContentEn');
+        const form = document.getElementById('blogForm');
+
+        // Pre-load if form was submitted with validation errors or existing data
+        if (contentInputSv && contentInputSv.value) {
+            quillSv.root.innerHTML = contentInputSv.value;
+        }
+        if (contentInputEn && contentInputEn.value) {
+            quillEn.root.innerHTML = contentInputEn.value;
+        }
+
+        // Sync on typing
+        quillSv.on('text-change', function() {
+            const text = quillSv.getText().trim();
+            contentInputSv.value = text.length > 0 ? quillSv.root.innerHTML : '';
+        });
+
+        quillEn.on('text-change', function() {
+            const text = quillEn.getText().trim();
+            contentInputEn.value = text.length > 0 ? quillEn.root.innerHTML : '';
+        });
+
+        // Synchronize right before form submit
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const textSv = quillSv.getText().trim();
+                contentInputSv.value = textSv.length > 0 ? quillSv.root.innerHTML : '';
+
+                const textEn = quillEn.getText().trim();
+                contentInputEn.value = textEn.length > 0 ? quillEn.root.innerHTML : '';
+
+                if (!contentInputSv.value.trim()) {
+                    e.preventDefault();
+                    switchTab('sv');
+                    alert('Please enter Swedish article content before saving.');
+                }
+            });
+        }
+    });
+</script>
+}

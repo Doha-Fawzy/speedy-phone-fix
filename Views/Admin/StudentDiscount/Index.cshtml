@@ -1,0 +1,190 @@
+@model IEnumerable<SPEEDYPHONEFIX.v2.Domain.Entities.StudentRabatt>
+
+@{
+    ViewData["Title"] = "Admin - Student Discounts";
+}
+
+<div class="container-custom py-8">
+    <!-- Top Action Bar -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div>
+            <div class="flex items-center gap-2 text-xs text-muted mb-1">
+                <a href="/admin/dashboard" class="hover:text-primary transition-colors">Admin Dashboard</a>
+                <span>/</span>
+                <span class="text-primary font-semibold">Student Discounts</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">Student Discounts Management</h1>
+            <p class="text-xs sm:text-sm text-muted">Manage student rebate notices, markdown content, promotional graphics, and display order</p>
+        </div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+            <a href="/student-discount" target="_blank" class="btn-secondary text-xs py-2.5 px-4 rounded-xl flex items-center gap-2">
+                <svg class="w-4 h-4 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+                <span>View Public Page</span>
+            </a>
+            <a href="/admin/student-discount/create" class="btn-accent text-xs py-2.5 px-4 rounded-xl flex items-center gap-2 font-bold shadow-sm">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Add Discount Card</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Alert Notifications -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>@TempData["SuccessMessage"]</span>
+            </div>
+            <button type="button" onclick="this.parentElement.remove()" class="text-emerald-500 hover:text-emerald-700 font-bold">&times;</button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-rose-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <span>@TempData["ErrorMessage"]</span>
+            </div>
+            <button type="button" onclick="this.parentElement.remove()" class="text-rose-500 hover:text-rose-700 font-bold">&times;</button>
+        </div>
+    }
+
+    <!-- Modern Data Table Card -->
+    <div class="bg-white rounded-2xl border border-border shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-content">
+                <thead class="bg-surface text-xs font-bold uppercase tracking-wider text-muted border-b border-border">
+                    <tr>
+                        <th class="py-3.5 px-4 sm:px-6">Image</th>
+                        <th class="py-3.5 px-4 sm:px-6">Content Preview (HTML)</th>
+                        <th class="py-3.5 px-4 sm:px-6 text-center">Order</th>
+                        <th class="py-3.5 px-4 sm:px-6 text-center">Status</th>
+                        <th class="py-3.5 px-4 sm:px-6 text-center">Created Date</th>
+                        <th class="py-3.5 px-4 sm:px-6 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr class="hover:bg-gray-50/80 transition-colors">
+                                <!-- Image Column -->
+                                <td class="py-3.5 px-4 sm:px-6">
+                                    @if (!string.IsNullOrWhiteSpace(item.Image))
+                                    {
+                                        <img src="@item.Image.ToImageUrl()" alt="Discount image #@item.Id" class="w-14 h-14 object-cover rounded-xl border border-border bg-surface p-0.5 shadow-sm" />
+                                    }
+                                    else
+                                    {
+                                        <div class="w-14 h-14 rounded-xl bg-surface border border-border flex items-center justify-center text-muted">
+                                            <svg class="w-7 h-7 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                            </svg>
+                                        </div>
+                                    }
+                                </td>
+
+                                <!-- Content Column -->
+                                <td class="py-3.5 px-4 sm:px-6 max-w-md">
+                                    <span class="text-xs font-bold text-accent mb-1 block">Card #@item.Id</span>
+                                    <div class="text-xs text-content line-clamp-2 bg-slate-50 border border-slate-200/60 p-2 rounded-lg mb-1.5 text-slate-700">
+                                        @Html.Raw(string.IsNullOrWhiteSpace(item.ContentSv) ? "No content" : item.ContentSv)
+                                    </div>
+                                    <div class="flex items-center gap-1.5 text-[10px]">
+                                        <span class="px-2 py-0.5 rounded font-bold bg-blue-50 text-blue-700 border border-blue-200">🇸🇪 SV Complete</span>
+                                        @if (!string.IsNullOrWhiteSpace(item.ContentEn))
+                                        {
+                                            <span class="px-2 py-0.5 rounded font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">🇬🇧 EN Complete</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="px-2 py-0.5 rounded text-slate-400 bg-slate-100 border border-slate-200">🇬🇧 Not translated</span>
+                                        }
+                                    </div>
+                                </td>
+
+                                <!-- Order Column -->
+                                <td class="py-3.5 px-4 sm:px-6 text-center font-bold text-xs text-primary">
+                                    <span class="inline-block px-2.5 py-1 bg-surface rounded-lg border border-border">
+                                        @item.RabattOrder
+                                    </span>
+                                </td>
+
+                                <!-- Status Column -->
+                                <td class="py-3.5 px-4 sm:px-6 text-center">
+                                    @if (item.IsActive)
+                                    {
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                            Active
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                            Hidden
+                                        </span>
+                                    }
+                                </td>
+
+                                <!-- Created Date -->
+                                <td class="py-3.5 px-4 sm:px-6 text-center text-xs text-muted">
+                                    @item.CreationDate.ToString("yyyy-MM-dd HH:mm")
+                                </td>
+
+                                <!-- Actions -->
+                                <td class="py-3.5 px-4 sm:px-6 text-right">
+                                    <div class="flex items-center justify-end gap-2">
+                                        <a href="/admin/student-discount/edit/@item.Id" class="p-2 rounded-lg bg-surface border border-border text-primary hover:text-accent hover:border-accent transition-colors shadow-sm" title="Edit Discount">
+                                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                            </svg>
+                                        </a>
+
+                                        <form action="/admin/student-discount/delete/@item.Id" method="post" onsubmit="return confirm('Are you sure you want to delete this student discount entry?');" class="inline-block m-0">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="p-2 rounded-lg bg-surface border border-border text-rose-500 hover:text-rose-700 hover:bg-rose-50 hover:border-rose-200 transition-colors shadow-sm" title="Delete Discount">
+                                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                </svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="py-12 text-center text-muted">
+                                <svg class="w-12 h-12 mx-auto mb-3 opacity-30 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                </svg>
+                                <p class="text-sm font-semibold text-primary mb-1">No Student Discounts Found</p>
+                                <p class="text-xs text-muted mb-4">Click below to create your first student rebate card.</p>
+                                <a href="/admin/student-discount/create" class="btn-accent text-xs py-2 px-4 rounded-xl inline-flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                    </svg>
+                                    <span>Add Discount Card</span>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

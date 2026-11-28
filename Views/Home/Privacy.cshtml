@@ -1,6 +1,56 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
+@{
+    var lang = ViewData["CurrentLang"] as string ?? "sv";
+    var isSv = lang == "sv";
+    ViewData["Title"] = isSv ? "Integritetspolicy & Cookies" : "Privacy Policy & Cookies";
+    ViewData["SeoSection"] = "home";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="bg-surface py-12 md:py-20 min-h-screen">
+    <div class="container-custom max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-border">
+        
+        <div class="flex justify-end mb-8">
+            <a href="/privacy?lang=@(isSv ? "en" : "sv")" class="text-xs font-bold text-primary hover:text-accent transition-colors bg-surface px-4 py-2 rounded-full border border-border">
+                @(isSv ? "Read in English 🇬🇧" : "Läs på svenska 🇸🇪")
+            </a>
+        </div>
+
+        <h1 class="text-3xl md:text-4xl font-extrabold text-primary mb-8 border-b border-border pb-4">@ViewData["Title"]</h1>
+
+        <div class="prose prose-slate prose-lg max-w-none text-muted">
+            @if (isSv)
+            {
+                <h3 class="text-xl font-bold text-primary mt-6 mb-3">1. Vilken information samlar vi in?</h3>
+                <p class="mb-4">När du använder våra tjänster (t.ex. vid bokning av reparation) kan vi komma att samla in namn, telefonnummer och e-postadress för att kunna kommunicera med dig gällande din enhet.</p>
+
+                <h3 class="text-xl font-bold text-primary mt-6 mb-3">2. Hur använder vi dina uppgifter?</h3>
+                <p class="mb-4">Vi använder enbart dina uppgifter för att hantera dina serviceärenden, kontakta dig vid behov, och för att uppfylla bokföringslagar.</p>
+
+                <h3 class="text-xl font-bold text-primary mt-6 mb-3">3. Användning av Cookies</h3>
+                <p class="mb-4">Vår webbplats använder cookies för att förbättra funktionaliteten och samla in anonymiserad besöksstatistik. En cookie är en liten textfil som sparas i din webbläsare. Du kan när som helst stänga av cookies i din webbläsares inställningar.</p>
+
+                <h3 class="text-xl font-bold text-primary mt-6 mb-3">4. Tredjepartstjänster</h3>
+                <p class="mb-4">Vi delar inte dina personuppgifter med tredje part i marknadsföringssyfte. Viss teknisk data kan dock delas med analysverktyg i anonymiserad form.</p>
+
+                <h3 class="text-xl font-bold text-primary mt-6 mb-3">5. Dina rättigheter</h3>
+                <p class="mb-4">Enligt GDPR har du rätt att begära ett utdrag av de uppgifter vi har om dig, samt begära att dessa rättas eller raderas. Kontakta oss för att utöva dina rättigheter.</p>
+            }
+            else
+            {
+                <h3 class="text-xl font-bold text-primary mt-6 mb-3">1. What information do we collect?</h3>
+                <p class="mb-4">When you use our services (e.g., booking a repair), we may collect your name, phone number, and email address to communicate with you regarding your device.</p>
+
+                <h3 class="text-xl font-bold text-primary mt-6 mb-3">2. How do we use your data?</h3>
+                <p class="mb-4">We use your data solely to manage your service requests, contact you when necessary, and comply with accounting laws.</p>
+
+                <h3 class="text-xl font-bold text-primary mt-6 mb-3">3. Use of Cookies</h3>
+                <p class="mb-4">Our website uses cookies to improve functionality and collect anonymized visitor statistics. A cookie is a small text file saved in your browser. You can disable cookies in your browser settings at any time.</p>
+
+                <h3 class="text-xl font-bold text-primary mt-6 mb-3">4. Third-party services</h3>
+                <p class="mb-4">We do not share your personal data with third parties for marketing purposes. However, some technical data may be shared with analytics tools in an anonymized format.</p>
+
+                <h3 class="text-xl font-bold text-primary mt-6 mb-3">5. Your rights</h3>
+                <p class="mb-4">Under GDPR, you have the right to request an extract of the data we hold about you, and request that it be corrected or deleted. Contact us to exercise your rights.</p>
+            }
+        </div>
+    </div>
+</div>

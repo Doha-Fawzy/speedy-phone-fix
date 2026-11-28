@@ -1,12 +1,19 @@
 @model IEnumerable<SPEEDYPHONEFIX.v2.Domain.Entities.Product>
-@{ ViewData["Title"] = "Our Products"; }
+@using Microsoft.AspNetCore.Mvc.Localization
+@using SPEEDYPHONEFIX.v2
+@inject IHtmlLocalizer<SharedResource> Localizer
+
+@{ 
+    ViewData["Title"] = "Our Products"; 
+    ViewData["SeoSection"] = "tjanster";
+}
 
 <section class="bg-surface section-pad">
     <div class="container-custom">
         <div class="text-center mb-12">
-            <span class="text-eyebrow">Expert Services</span>
-            <h1>Explore Our Products</h1>
-            <p class="text-muted max-w-2xl mx-auto">Discover top-tier repair services tailored specifically for your devices.</p>
+            <span class="text-eyebrow">@Localizer["ExpertServices"]</span>
+            <h1>@Localizer["ExploreOurProducts"]</h1>
+            <p class="text-muted max-w-2xl mx-auto">@Localizer["ExploreOurProductsDesc"]</p>
         </div>
         
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -14,13 +21,13 @@
             {
                 <div class="card-interactive flex flex-col justify-between">
                     <div>
-                        <span class="text-small text-muted block mb-2">Repair Category</span>
+                        <span class="text-small text-muted block mb-2">@Localizer["RepairCategory"]</span>
                         <h3>@product.Name</h3>
                     </div>
                     
                     <div class="mt-6">
                         <a asp-controller="Product" asp-action="Details" asp-route-slug="@product.Slug" class="btn-primary w-full sm:w-auto">
-                            View Details
+                            @Localizer["ViewDetails"]
                         </a>
                     </div>
                 </div>

@@ -491,3 +491,11 @@ appsettings.*.json
 *.pfx
 secrets.json
 .env
+
+# --- Delivery Cleanup & Screenshots ---
+InkedInkedScreenshot 2026-10-20 155211_LI.jpg
+InkedScreenshot 2026-10-20 155211_LI.jpg
+Screenshot 2026-10-20 155211_LI.jpg
+publish_staging/
+*.sql
+*.bacpac

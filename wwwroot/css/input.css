@@ -21,6 +21,33 @@
   .container-custom {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
+  .nav-menu-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    column-gap: 1.25rem;
+  }
+  .nav-menu-links > li + li {
+    margin-left: 1.25rem;
+  }
+  @media (min-width: 1024px) {
+    .nav-menu-links {
+      gap: 1.75rem;
+      column-gap: 1.75rem;
+    }
+    .nav-menu-links > li + li {
+      margin-left: 1.75rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .nav-menu-links {
+      gap: 2.25rem;
+      column-gap: 2.25rem;
+    }
+    .nav-menu-links > li + li {
+      margin-left: 2.25rem;
+    }
+  }
   .btn-primary {
     @apply inline-block bg-primary text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-white hover:text-primary border-2 border-primary transition-all shadow-md;
   }

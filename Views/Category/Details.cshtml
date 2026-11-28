@@ -1,0 +1,197 @@
+@model SPEEDYPHONEFIX.v2.Application.DTOs.Category.CategoryDetailsViewModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@using SPEEDYPHONEFIX.v2
+@inject IHtmlLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = $"{Model.CategoryName} Models & Repairs - SpeedyPhoneFix";
+    ViewData["SeoSection"] = "tjanster";
+}
+
+<section class="bg-[#f8fafc] min-h-[80vh] py-10 sm:py-14">
+    <div class="container-custom">
+        <!-- Repair Stepper (Step 2: MODEL) -->
+        @await Html.PartialAsync("_RepairStepper", 2)
+
+        <!-- Section Title & Description -->
+        <div class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-[#0f2d52] tracking-tight uppercase mb-2">
+                @Model.CategoryName MODELS
+            </h1>
+            <p class="text-gray-500 text-sm md:text-base max-w-xl mx-auto">
+                Select your product model or filter by series to view available repair services and prices.
+            </p>
+        </div>
+
+        @if (Model.Products.Any())
+        {
+            <!-- 2. Horizontal Filter Buttons Row -->
+            <div class="flex items-center justify-between gap-4 mb-8">
+                <div class="flex items-center gap-2.5 flex-wrap max-w-full w-full" id="categoryFilterBar">
+                    <!-- First Button: "All" (Active by default) -->
+                    <button type="button"
+                            data-filter-target="all"
+                            class="filter-btn active bg-[#0f2d52] text-white rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 shadow-sm flex-shrink-0 cursor-pointer">
+                        @Localizer["All"]
+                    </button>
+
+                    <!-- Iteration over Subcategories for remaining filter buttons -->
+                    @if (Model.Subcategories != null && Model.Subcategories.Any())
+                    {
+                        @foreach (var subcat in Model.Subcategories)
+                        {
+                            <button type="button"
+                                    data-filter-target="@subcat.Id"
+                                    class="filter-btn bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 rounded-xl px-5 py-2.5 text-sm font-medium transition-all duration-200 flex-shrink-0 cursor-pointer">
+                                @Localizer[subcat.Name]
+                            </button>
+                        }
+                    }
+                </div>
+            </div>
+
+            <!-- 3. Product Cards Grid with data-subcategory-id wrapper -->
+            <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
+                @foreach (var product in Model.Products)
+                {
+                    <div class="product-card-container flex flex-col h-full" data-subcategory-id="@product.SubcategoryId">
+                        <a asp-controller="Product"
+                           asp-action="Details"
+                           asp-route-slug="@product.Slug"
+                           class="bg-white rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-lg transition-all p-3 sm:p-5 flex flex-col items-center justify-between text-center group cursor-pointer border border-transparent hover:border-gray-100 min-h-[13rem] sm:min-h-[16rem] h-full w-full">
+                            
+                            <!-- Product Image -->
+                            <div class="h-24 sm:h-36 w-full flex items-center justify-center p-2">
+                                @if (!string.IsNullOrEmpty(product.ImageUrl))
+                                {
+                                    <img src="@product.ImageUrl.ToImageUrl()" alt="@product.Name" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" />
+                                }
+                                else
+                                {
+                                    <div class="w-20 h-28 bg-[#f8fafc] rounded-xl border border-gray-100 flex items-center justify-center text-[#0f2d52] group-hover:scale-105 transition-transform">
+                                        <svg class="w-10 h-10 text-[#0f2d52]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+                                        </svg>
+                                    </div>
+                                }
+                            </div>
+
+                            <!-- Product Metadata -->
+                            <div class="w-full mt-auto">
+                                @if (!string.IsNullOrEmpty(product.SubCategoryName))
+                                {
+                                    <span class="text-[10px] text-gray-400 uppercase tracking-wider block font-semibold truncate mb-1">
+                                        @Localizer[product.SubCategoryName]
+                                    </span>
+                                }
+                                <span class="text-[11px] sm:text-sm font-bold uppercase tracking-wider text-[#0f2d52] group-hover:text-[#00b4d8] transition-colors block whitespace-normal break-words leading-tight sm:leading-snug" title="@product.Name">
+                                    @product.Name
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+
+            <!-- Empty Filter Alert -->
+            <div id="noMatchingProducts" class="hidden py-16 text-center bg-white rounded-2xl border border-gray-100 shadow-sm max-w-md mx-auto my-8">
+                <p class="text-gray-500 font-medium text-sm">No products found for this series.</p>
+            </div>
+        }
+        else
+        {
+            <div class="p-12 text-center bg-white rounded-2xl border border-border shadow-sm max-w-lg mx-auto">
+                <p class="text-gray-500 mb-4">No models or products available in this category yet.</p>
+                <a asp-controller="Category" asp-action="Index" class="btn-primary">Back to Categories</a>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- 4. Vanilla JavaScript Filtering & URL State Synchronization -->
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const filterButtons = document.querySelectorAll('#categoryFilterBar .filter-btn');
+            const productCards = document.querySelectorAll('.product-card-container');
+            const noMatchingAlert = document.getElementById('noMatchingProducts');
+
+            // Active vs Inactive class arrays
+            const activeClasses = ['active', 'bg-[#0f2d52]', 'text-white', 'shadow-sm', 'font-semibold'];
+            const inactiveClasses = ['bg-white', 'border', 'border-gray-200', 'text-gray-700', 'font-medium'];
+
+            function applyFilter(filterTarget, updateUrl = true) {
+                // 1. Update filter buttons active styling
+                filterButtons.forEach(btn => {
+                    const target = btn.getAttribute('data-filter-target');
+                    if (target === filterTarget) {
+                        btn.classList.remove(...inactiveClasses);
+                        btn.classList.add(...activeClasses);
+                    } else {
+                        btn.classList.remove(...activeClasses);
+                        btn.classList.add(...inactiveClasses);
+                    }
+                });
+
+                // 2. Filter product cards
+                let visibleCount = 0;
+                productCards.forEach(card => {
+                    const cardSubcatId = card.getAttribute('data-subcategory-id');
+
+                    if (filterTarget === 'all' || cardSubcatId === filterTarget) {
+                        card.style.display = '';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // 3. Toggle empty matching message
+                if (noMatchingAlert) {
+                    if (visibleCount === 0) {
+                        noMatchingAlert.classList.remove('hidden');
+                    } else {
+                        noMatchingAlert.classList.add('hidden');
+                    }
+                }
+
+                // 4. Update URL state silently without full page reload
+                if (updateUrl) {
+                    const url = new URL(window.location.href);
+                    if (filterTarget === 'all') {
+                        url.searchParams.delete('series');
+                    } else {
+                        url.searchParams.set('series', filterTarget);
+                    }
+                    window.history.replaceState({ series: filterTarget }, '', url.toString());
+                }
+            }
+
+            // Click event listeners for filter buttons
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const filterTarget = this.getAttribute('data-filter-target');
+                    applyFilter(filterTarget, true);
+                });
+            });
+
+            // Handle browser back/forward buttons navigation
+            window.addEventListener('popstate', function (event) {
+                const urlParams = new URLSearchParams(window.location.search);
+                const seriesParam = urlParams.get('series') || 'all';
+                applyFilter(seriesParam, false);
+            });
+
+            // Read URL parameters on page load and trigger filter if present
+            const initialParams = new URLSearchParams(window.location.search);
+            const initialSeries = initialParams.get('series');
+            if (initialSeries) {
+                const targetBtn = document.querySelector(`#categoryFilterBar .filter-btn[data-filter-target="${initialSeries}"]`);
+                if (targetBtn) {
+                    applyFilter(initialSeries, false);
+                }
+            }
+        });
+    </script>
+}
+

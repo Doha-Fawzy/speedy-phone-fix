@@ -1,12 +1,12 @@
 using System;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SPEEDYPHONEFIX.v2.Application.DTOs.Product;
 using SPEEDYPHONEFIX.v2.Application.Interfaces;
 
 namespace SPEEDYPHONEFIX.v2.Controllers
 {
-    [Route("Product")]
     public class ProductController : Controller
     {
         private readonly IProductService _productService;
@@ -17,21 +17,27 @@ namespace SPEEDYPHONEFIX.v2.Controllers
         }
 
         [HttpGet]
-        [HttpGet("Index")]
+        [Route("Product")]
+        [Route("Product/Index")]
+        [Route("products")]
         public async Task<IActionResult> Index()
         {
             var products = await _productService.GetActiveProductsWithPricesAsync();
             return View(products);
         }
 
-        [HttpGet("Create")]
+        [HttpGet]
+        [Route("Product/Create")]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View(new ProductCreateDto());
         }
 
-        [HttpPost("Create")]
-        // [ValidateAntiForgeryToken]
+        [HttpPost]
+        [Route("Product/Create")]
+        [Authorize(Roles = "Admin")]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(ProductCreateDto dto)
         {
             if (!ModelState.IsValid)
@@ -62,17 +68,25 @@ namespace SPEEDYPHONEFIX.v2.Controllers
             return View(dto);
         }
 
-        [HttpGet("{slug}")]
-        public async Task<IActionResult> Details(string slug)
+        [HttpGet]
+        [Route("products/{slug}")]
+        [Route("Product/{slug}")]
+        [Route("product/details/{slug}")]
+        public async Task<IActionResult> Details(string slug, [FromQuery] long? repairId)
         {
-            var product = await _productService.GetProductBySlugAsync(slug);
-
-            if (product == null)
+            if (string.IsNullOrWhiteSpace(slug))
             {
                 return NotFound();
             }
 
-            return View("Details", product);
+            var viewModel = await _productService.GetProductDetailsBySlugAsync(slug, repairId);
+
+            if (viewModel == null)
+            {
+                return NotFound();
+            }
+
+            return View(viewModel);
         }
     }
 }

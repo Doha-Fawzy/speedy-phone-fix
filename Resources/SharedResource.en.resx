@@ -1,0 +1,624 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="OpeningHours" xml:space="preserve">
+    <value>Mon-Fri 10:00-20:00 Sat-Sun 10:00-18:00</value>
+  </data>
+  <data name="CallUs" xml:space="preserve">
+    <value>Call us:</value>
+  </data>
+  <data name="Repair" xml:space="preserve">
+    <value>REPAIR</value>
+  </data>
+  <data name="Business" xml:space="preserve">
+    <value>BUSINESS</value>
+  </data>
+  <data name="AboutUs" xml:space="preserve">
+    <value>About us</value>
+  </data>
+  <data name="Franchise" xml:space="preserve">
+    <value>Franchise</value>
+  </data>
+  <data name="Blog" xml:space="preserve">
+    <value>Blog</value>
+  </data>
+  <data name="Faqs" xml:space="preserve">
+    <value>FAQs</value>
+  </data>
+  <data name="CorporateEducation" xml:space="preserve">
+    <value>Corporate &amp; Education</value>
+  </data>
+  <data name="Campaigns" xml:space="preserve">
+    <value>CAMPAIGNS</value>
+  </data>
+  <data name="StudentDiscount" xml:space="preserve">
+    <value>STUDENT DISCOUNT</value>
+  </data>
+  <data name="ContactUs" xml:space="preserve">
+    <value>CONTACT US</value>
+  </data>
+  <data name="SearchProduct" xml:space="preserve">
+    <value>Search Product</value>
+  </data>
+  <data name="PreFooterCtaText" xml:space="preserve">
+    <value>DO YOU HAVE QUESTIONS OR NEED HELP? DO NOT HESITATE TO REACH US. WE ARE HERE TO ASSIST AND RESPOND TO YOUR INQUIRIES.</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>COMPANY</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Services" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="CorporateCustomerTraining" xml:space="preserve">
+    <value>Corporate Customer &amp; Training</value>
+  </data>
+  <data name="CampaignsLink" xml:space="preserve">
+    <value>Campaigns</value>
+  </data>
+  <data name="StudentDiscountLink" xml:space="preserve">
+    <value>Student Discount</value>
+  </data>
+  <data name="ContactUsLink" xml:space="preserve">
+    <value>Contact Us</value>
+  </data>
+  <data name="Faq" xml:space="preserve">
+    <value>FAQ</value>
+  </data>
+  <data name="FollowUs" xml:space="preserve">
+    <value>FOLLOW US</value>
+  </data>
+  <data name="AllRightsReserved" xml:space="preserve">
+    <value>All rights reserved.</value>
+  </data>
+  <data name="Fast" xml:space="preserve">
+    <value>FAST</value>
+  </data>
+  <data name="Reliable" xml:space="preserve">
+    <value>RELIABLE</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>LOCAL</value>
+  </data>
+  <data name="HeroTitle" xml:space="preserve">
+    <value>Mobile &amp;&lt;br/&gt;Electronics&lt;br/&gt;Repair in Lund</value>
+  </data>
+  <data name="HeroSubtitle" xml:space="preserve">
+    <value>30-minute repairs. Quality parts. Student discounts.&lt;br/&gt;We fix your device while you wait.</value>
+  </data>
+  <data name="BookARepair" xml:space="preserve">
+    <value>Book a Repair</value>
+  </data>
+  <data name="OurServices" xml:space="preserve">
+    <value>Our Services</value>
+  </data>
+  <data name="WeRepairAllTypesOfDevices" xml:space="preserve">
+    <value>WE REPAIR ALL TYPES OF DEVICES</value>
+  </data>
+  <data name="CategoryMobilePhones" xml:space="preserve">
+    <value>MOBILE PHONES</value>
+  </data>
+  <data name="CategoryMacbook" xml:space="preserve">
+    <value>MACBOOK</value>
+  </data>
+  <data name="CategoryComputers" xml:space="preserve">
+    <value>COMPUTERS</value>
+  </data>
+  <data name="CategoryTablets" xml:space="preserve">
+    <value>TABLETS</value>
+  </data>
+  <data name="CategoryImac" xml:space="preserve">
+    <value>IMAC</value>
+  </data>
+  <data name="CategoryGameConsoles" xml:space="preserve">
+    <value>GAME CONSOLES</value>
+  </data>
+  <data name="SeeAllServices" xml:space="preserve">
+    <value>See All Services</value>
+  </data>
+  <data name="ServiceMacAndPcRepair" xml:space="preserve">
+    <value>Mac and PC repair</value>
+  </data>
+  <data name="ServiceGameConsoleRepair" xml:space="preserve">
+    <value>Game console repair</value>
+  </data>
+  <data name="ServiceWifiProblems" xml:space="preserve">
+    <value>WiFi problems</value>
+  </data>
+  <data name="ServiceWaterDamage" xml:space="preserve">
+    <value>Water damage</value>
+  </data>
+  <data name="ServiceUnlocking" xml:space="preserve">
+    <value>Unlocking</value>
+  </data>
+  <data name="ServiceScreenRepair" xml:space="preserve">
+    <value>Screen repair</value>
+  </data>
+  <data name="WhyChooseUs" xml:space="preserve">
+    <value>WHY CHOOSE US?</value>
+  </data>
+  <data name="QualityGuarantee" xml:space="preserve">
+    <value>QUALITY GUARANTEE</value>
+  </data>
+  <data name="QualityGuaranteeDesc" xml:space="preserve">
+    <value>We only use high-quality parts, giving you a peace of mind with a solid warranty on all our repairs.</value>
+  </data>
+  <data name="ExpressService" xml:space="preserve">
+    <value>EXPRESS SERVICE</value>
+  </data>
+  <data name="ExpressServiceDesc" xml:space="preserve">
+    <value>Time is precious. The majority of our repairs are completed on the spot in under 30 minutes!</value>
+  </data>
+  <data name="CustomerService" xml:space="preserve">
+    <value>CUSTOMER SERVICE</value>
+  </data>
+  <data name="CustomerServiceDesc" xml:space="preserve">
+    <value>Friendly, professional, and here to help. Our team provides top-notch support before, during, and after repair.</value>
+  </data>
+  <data name="RepairServicesAndTips" xml:space="preserve">
+    <value>Repair Services &amp; Tips</value>
+  </data>
+  <data name="SeeAllTips" xml:space="preserve">
+    <value>SEE ALL TIPS</value>
+  </data>
+  <data name="Tip1Title" xml:space="preserve">
+    <value>Easily Sell Your iPhone in 1 Minute - Fast Payment &amp; Free Shipping</value>
+  </data>
+  <data name="Tip1Excerpt" xml:space="preserve">
+    <value>Ready to upgrade? Learn how to safely clear your data and get the best value for your used device effortlessly.</value>
+  </data>
+  <data name="Tip2Title" xml:space="preserve">
+    <value>Fixing iPhone Not Used: A Comprehensive Guide</value>
+  </data>
+  <data name="Tip2Excerpt" xml:space="preserve">
+    <value>Is your phone disabled or locked out? Follow these essential steps without losing your data and get it working again.</value>
+  </data>
+  <data name="Tip3Title" xml:space="preserve">
+    <value>How Long Will It Take to Repair Phone in Lund?</value>
+  </data>
+  <data name="Tip3Excerpt" xml:space="preserve">
+    <value>You shouldn't have to wait days for a simple screen fix. Find out our exact turn-around times for various common repairs.</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>READ MORE</value>
+  </data>
+  <data name="LookingForReviews" xml:space="preserve">
+    <value>LOOKING FOR REVIEWS?</value>
+  </data>
+  <data name="LeaveAReview" xml:space="preserve">
+    <value>Leave a Review</value>
+  </data>
+  <data name="GoogleReviews" xml:space="preserve">
+    <value>Google Reviews</value>
+  </data>
+  <data name="Trustpilot" xml:space="preserve">
+    <value>Trustpilot</value>
+  </data>
+  <data name="Facebook" xml:space="preserve">
+    <value>Facebook</value>
+  </data>
+  <data name="MoreReviews" xml:space="preserve">
+    <value>More...</value>
+  </data>
+  <data name="WeFixAllPopularBrands" xml:space="preserve">
+    <value>WE FIX ALL THE POPULAR BRANDS</value>
+  </data>
+  <!-- Phase 4: Category & Booking Funnel Keys -->
+  <!-- Step 1: Category Index -->
+  <data name="RepairCategories" xml:space="preserve"><value>Repair Categories</value></data>
+  <data name="ExploreOurCategories" xml:space="preserve"><value>Explore Our Categories</value></data>
+  <data name="SelectCategoryDesc" xml:space="preserve"><value>Select your device category to find fast and reliable repair solutions.</value></data>
+  <data name="SubServicesAvailable" xml:space="preserve"><value>Sub-services Available</value></data>
+  <data name="ViewServices" xml:space="preserve"><value>View Services</value></data>
+
+  <!-- Step 2: SubCategory SubCategories -->
+  <data name="BackToCategories" xml:space="preserve"><value>Back to Categories</value></data>
+  <data name="RepairSubCategories" xml:space="preserve"><value>Repair Sub-Categories</value></data>
+  <data name="SelectASubService" xml:space="preserve"><value>Select a Sub-Service</value></data>
+  <data name="ChooseServiceDesc" xml:space="preserve"><value>Choose the specific repair service you need for your device.</value></data>
+  <data name="ViewRepairPrices" xml:space="preserve"><value>View Repair Prices</value></data>
+  <data name="NoSubCategoriesFound" xml:space="preserve"><value>No sub-categories found for this category.</value></data>
+  <data name="ReturnToCategories" xml:space="preserve"><value>Return to Categories</value></data>
+
+  <!-- Funnel Progress Steps & Model Repairs -->
+  <data name="Step1Brand" xml:space="preserve"><value>Step 1 • Brand</value></data>
+  <data name="BrandFallback" xml:space="preserve"><value>Brand</value></data>
+  <data name="Step2Model" xml:space="preserve"><value>Step 2 • Model</value></data>
+  <data name="Step3Repair" xml:space="preserve"><value>Step 3 • Repair</value></data>
+  <data name="ServicesAndPrices" xml:space="preserve"><value>Services &amp; Prices</value></data>
+  <data name="Step4Book" xml:space="preserve"><value>Step 4 • Book</value></data>
+  <data name="ScheduleRepair" xml:space="preserve"><value>Schedule Repair</value></data>
+  <data name="BackTo" xml:space="preserve"><value>Back to</value></data>
+  <data name="ModelsFallback" xml:space="preserve"><value>Models</value></data>
+  <data name="GuaranteedDeviceRepairs" xml:space="preserve"><value>Guaranteed Device Repairs</value></data>
+  <data name="RepairPricesUpper" xml:space="preserve"><value>REPAIR PRICES</value></data>
+  <data name="RepairsDescriptionPrefix" xml:space="preserve"><value>Transparent and competitive pricing for</value></data>
+  <data name="RepairsDescriptionSuffix" xml:space="preserve"><value>. High-grade replacement parts with warranty and fast turnaround.</value></data>
+  <data name="OutOfStock" xml:space="preserve"><value>Out of Stock</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Available" xml:space="preserve"><value>Available</value></data>
+  <data name="ProfessionalRepairFallback" xml:space="preserve"><value>Professional repair with guaranteed parts</value></data>
+  <data name="DevicePrefix" xml:space="preserve"><value>Device:</value></data>
+  <data name="Price" xml:space="preserve"><value>Price</value></data>
+  <data name="StartsAt" xml:space="preserve"><value>Starts at</value></data>
+  <data name="PriceOnRequest" xml:space="preserve"><value>Price on request</value></data>
+  <data name="SelectService" xml:space="preserve"><value>Select Service</value></data>
+  <data name="NoRepairPricesListedYet" xml:space="preserve"><value>No Repair Prices Listed Yet</value></data>
+  <data name="NoRepairPricesDescPrefix" xml:space="preserve"><value>Prices for</value></data>
+  <data name="NoRepairPricesDescSuffix" xml:space="preserve"><value>are currently being updated. Please contact our technicians directly in Lund for an instant free quote.</value></data>
+  <data name="ChooseAnotherModel" xml:space="preserve"><value>Choose Another Model</value></data>
+  <data name="CallNumber" xml:space="preserve"><value>Call +46 070 0122 333</value></data>
+
+  <!-- Model Repairs Trust Badges -->
+  <data name="ExpressServiceTitle" xml:space="preserve"><value>Express Service</value></data>
+  <data name="ExpressServiceBadgeDesc" xml:space="preserve"><value>Most repairs are completed on the spot in under 45 minutes.</value></data>
+  <data name="GuaranteedPartsTitle" xml:space="preserve"><value>Guaranteed Parts</value></data>
+  <data name="GuaranteedPartsDesc" xml:space="preserve"><value>Up to 12 months comprehensive warranty on parts &amp; labor.</value></data>
+  <data name="FixedFairPricesTitle" xml:space="preserve"><value>Fixed Fair Prices</value></data>
+  <data name="FixedFairPricesDesc" xml:space="preserve"><value>Clear pricing with no hidden fees. All prices include VAT &amp; fitting.</value></data>
+  <data name="VisitLundShopTitle" xml:space="preserve"><value>Visit Lund Shop</value></data>
+  <data name="VisitLundShopDesc" xml:space="preserve"><value>Drop in without appointment or call us at +46 070 0122 333.</value></data>
+
+  <!-- Product Details & Booking Step 4 -->
+  <data name="DeviceCategoryFallback" xml:space="preserve"><value>Device Category</value></data>
+  <data name="DeviceModelFallback" xml:space="preserve"><value>Device Model</value></data>
+  <data name="RepairServiceTitle" xml:space="preserve"><value>Repair Service</value></data>
+  <data name="ConfirmAndSchedule" xml:space="preserve"><value>Confirm &amp; Schedule</value></data>
+  <data name="RepairsWord" xml:space="preserve"><value>Repairs</value></data>
+  <data name="GenuineReplacementPart" xml:space="preserve"><value>Genuine Replacement Part</value></data>
+  <data name="SpeedyPhoneFixCertified" xml:space="preserve"><value>SpeedyPhoneFix Certified</value></data>
+  <data name="OemGradeTestedComponent" xml:space="preserve"><value>OEM Grade Tested Component</value></data>
+  <data name="AvailableToday" xml:space="preserve"><value>Available Today</value></data>
+  <data name="HundredPercentGuaranteed" xml:space="preserve"><value>100% Guaranteed</value></data>
+  <data name="ExpressDropIn" xml:space="preserve"><value>Express Drop-in</value></data>
+  <data name="TotalServicePrice" xml:space="preserve"><value>Total Service Price</value></data>
+  <data name="IncludesVatNotice" xml:space="preserve"><value>Includes parts, labor, and Swedish VAT</value></data>
+  <data name="Takes30To45Mins" xml:space="preserve"><value>Takes ~30-45 mins</value></data>
+  <data name="IncludedWithService" xml:space="preserve"><value>Included with this service:</value></data>
+  <data name="OriginalQualityParts" xml:space="preserve"><value>Original Quality Parts</value></data>
+  <data name="TwelveMonthsWarranty" xml:space="preserve"><value>12 Months Warranty</value></data>
+  <data name="Fast30MinuteService" xml:space="preserve"><value>Fast 30-Minute Service</value></data>
+  <data name="BookAnAppointment" xml:space="preserve"><value>BOOK AN APPOINTMENT</value></data>
+  <data name="TemporarilyOutOfStock" xml:space="preserve"><value>TEMPORARILY OUT OF STOCK</value></data>
+  <data name="ServiceDetailsNotFound" xml:space="preserve"><value>Service Details Not Found</value></data>
+  <data name="ServiceDetailsNotFoundDesc" xml:space="preserve"><value>The requested repair service or device could not be located. Please choose from our available models.</value></data>
+
+  <!-- Product Index & RepairPrice Views -->
+  <data name="ExpertServices" xml:space="preserve"><value>Expert Services</value></data>
+  <data name="ExploreOurProducts" xml:space="preserve"><value>Explore Our Products</value></data>
+  <data name="ExploreOurProductsDesc" xml:space="preserve"><value>Discover top-tier repair services tailored specifically for your devices.</value></data>
+  <data name="RepairCategory" xml:space="preserve"><value>Repair Category</value></data>
+  <data name="ViewDetails" xml:space="preserve"><value>View Details</value></data>
+  <data name="TransparentPricing" xml:space="preserve"><value>Transparent Pricing</value></data>
+  <data name="DeviceRepairPrices" xml:space="preserve"><value>Device Repair Prices</value></data>
+  <data name="DeviceRepairPricesDesc" xml:space="preserve"><value>Check out our competitive pricing for various device repairs and services.</value></data>
+  <data name="DeviceProductCol" xml:space="preserve"><value>Device / Product</value></data>
+  <data name="StatusCol" xml:space="preserve"><value>Status</value></data>
+  <data name="ActionCol" xml:space="preserve"><value>Action</value></data>
+  <data name="ViewProduct" xml:space="preserve"><value>View Product</value></data>
+  <data name="NoRepairPricingInfo" xml:space="preserve"><value>No repair pricing information available at the moment.</value></data>
+  <data name="ReturnToHome" xml:space="preserve"><value>Return to Home</value></data>
+  <!-- Phase 5: Business - About Us -->
+  <data name="AboutUsPageTitle" xml:space="preserve"><value>About Us - SpeedyPhoneFix</value></data>
+  <data name="ReliableService" xml:space="preserve"><value>Reliable Service</value></data>
+  <data name="CertifiedTechnicians" xml:space="preserve"><value>Certified Technicians</value></data>
+  <data name="WhatWeCanDo" xml:space="preserve"><value>WHAT WE CAN DO</value></data>
+  <data name="AboutUsWelcome" xml:space="preserve"><value>Welcome to our service section! We specialize in repairing mobile phones, iPads and Mac devices. Trust our experience to restore your device to optimal condition.</value></data>
+  <data name="AboutUsKnowledgeTitle" xml:space="preserve"><value>We repair everything, our knowledge is our success.</value></data>
+  <data name="AboutUsKnowledgeDesc" xml:space="preserve"><value>We offer professional repairs with original Apple parts where applicable, as well as high-quality parts from other brands. - that's our motto. With stores in several cities around Sweden, we repair iPhone, Samsung, HTC, Huawei, Nokia, MacBook and many other brands. Your mobile devices such as iPhone, iPad and laptop have become essential. You use them at work, at school or to get some quiet time away from the kids. You can rest assured, Speedy Phone Fix will solve your problems.</value></data>
+  <data name="ManyMore" xml:space="preserve"><value>+ Many More</value></data>
+  <data name="WeSaveYourSmartphone" xml:space="preserve"><value>We save your smartphone</value></data>
+  <data name="WeSaveYourSmartphoneDesc" xml:space="preserve"><value>We've seen it all! From phones that have been run over to laptops that have ended up in the water. We have the tools and knowledge to fix everything. That's our motto and the reason for our success. Our broad knowledge. We don't just do screen and battery replacements - we do everything from simple screen replacements down to soldering on circuit boards. Everything to save the life of your mobile device, and always curious about new technology - that's why we're also at the forefront.</value></data>
+  <data name="AdvancedCircuitBoardSoldering" xml:space="preserve"><value>Advanced Circuit Board Soldering</value></data>
+  <data name="WaterDamageRecovery" xml:space="preserve"><value>Water Damage Recovery</value></data>
+  <data name="ScreenAndBatteryReplacements" xml:space="preserve"><value>Screen &amp; Battery Replacements</value></data>
+  <data name="ForefrontTechnology" xml:space="preserve"><value>Forefront Technology &amp; Tools</value></data>
+  <data name="LongTermRelationshipsTitle" xml:space="preserve"><value>Speedy Phone Fix believes in long-term relationships.</value></data>
+  <data name="SatisfiedRepeatCustomer" xml:space="preserve"><value>A satisfied customer is a repeat customer.</value></data>
+  <data name="YearsOfExperience" xml:space="preserve"><value>years of experience</value></data>
+  <data name="ScreenReplacementsStat" xml:space="preserve"><value>pc screen replacements</value></data>
+  <data name="RepairedUnitsStat" xml:space="preserve"><value>repaired units</value></data>
+  <data name="SatisfiedCustomersStat" xml:space="preserve"><value>satisfied customers</value></data>
+
+  <!-- Phase 5: Business - Corporate & Education -->
+  <data name="CorporatePageTitle" xml:space="preserve"><value>Corporate &amp; Education - SpeedyPhoneFix</value></data>
+  <data name="BusinessSolutionsAndTraining" xml:space="preserve"><value>BUSINESS SOLUTIONS AND TRAINING</value></data>
+  <data name="OneStopShopSolution" xml:space="preserve"><value>We are a one-stop-shop solution for companies, governments and schools – regardless of size.</value></data>
+  <data name="WeFixEverythingAndMore" xml:space="preserve"><value>WE FIX EVERYTHING AND MORE</value></data>
+  <data name="CorporateIntroText" xml:space="preserve"><value>We've seen it all. From run over smartphones to laptops in snowdrifts. Whether you have moisture damage, physical damage, or a software issue, we have the knowledge to solve your problem. All of our technicians are trained. We don't just repair broken screens, we fix everything. We even go as far as soldering circuit boards, all to save your broken device. Contact us in the form below to find out more!</value></data>
+  <data name="GetDiscountOnRepairs" xml:space="preserve"><value>GET A DISCOUNT ON REPAIRS</value></data>
+  <data name="DiscountOnRepairsDesc" xml:space="preserve"><value>If you have multiple devices that need to be repaired at the same time, we can offer up to a 30% discount on all types of work.</value></data>
+  <data name="FreeTroubleshootingTitle" xml:space="preserve"><value>FREE TROUBLESHOOTING FOR BUSINESSES</value></data>
+  <data name="FreeTroubleshootingDesc" xml:space="preserve"><value>As a corporate customer of Speedy Phone Fix, you get free troubleshooting, regardless of device. Contact us for more information.</value></data>
+  <data name="TrainingTitle" xml:space="preserve"><value>TRAINING</value></data>
+  <data name="TrainingDesc" xml:space="preserve"><value>Speedy Phone Fix offers training opportunities for both government agencies and schools. We have several years of experience.</value></data>
+  <data name="NoMonthlyFeeTitle" xml:space="preserve"><value>NO MONTHLY FEE</value></data>
+  <data name="NoMonthlyFeeDesc" xml:space="preserve"><value>As a business customer, you don't pay any monthly fees. You use our services when you need them and pay accordingly.</value></data>
+  <data name="NationwideChainTitle" xml:space="preserve"><value>NATIONWIDE CHAIN</value></data>
+  <data name="NationwideChainDesc" xml:space="preserve"><value>As one of the fastest growing repair chains in the Nordic region, we always have a store near you.</value></data>
+  <data name="HighQualityControlTitle" xml:space="preserve"><value>HIGH QUALITY CONTROL</value></data>
+  <data name="HighQualityControlDesc" xml:space="preserve"><value>Our reputation is important, so we always make sure to maintain high quality. To assure you of this, we provide a 180-day guarantee.</value></data>
+
+  <!-- Phase 5: Business - FAQs -->
+  <data name="FaqsPageTitle" xml:space="preserve"><value>Frequently Asked Questions &amp; Answers - SpeedyPhoneFix</value></data>
+  <data name="FaqsPageHeading" xml:space="preserve"><value>Frequently asked questions &amp; answers</value></data>
+  <data name="GeneralQuestionsCat" xml:space="preserve"><value>General questions</value></data>
+  <data name="FaqQWhatPhones" xml:space="preserve"><value>What phones do you repair?</value></data>
+  <data name="FaqAWhatPhones" xml:space="preserve"><value>We repair most brands on the market. The most common are iPhone, Samsung, iPad, HTC, Huawei, Sony Xperia and Nokia.</value></data>
+  <data name="FaqQWhySamsungExpensive" xml:space="preserve"><value>Why are Samsungs so expensive to repair?</value></data>
+  <data name="FaqAWhySamsungExpensive" xml:space="preserve"><value>Please contact our support team or visit our store for detailed pricing information.</value></data>
+  <data name="FaqQSelfRepair" xml:space="preserve"><value>I tried to repair my phone myself, can I still return it to you?</value></data>
+  <data name="FaqASelfRepair" xml:space="preserve"><value>Yes, bring your device to our store so our technicians can evaluate the condition and assist you further.</value></data>
+  <data name="SubmitMyDeviceCat" xml:space="preserve"><value>Submit my device</value></data>
+  <data name="FaqQCanISendIn" xml:space="preserve"><value>Can I send in my device?</value></data>
+  <data name="FaqACanISendIn" xml:space="preserve"><value>Absolutely, under the “send in” menu you can pay for your repair in advance and also get one of Sweden's lowest prices. Shipping is always included!</value></data>
+  <data name="FaqQHowToSendIn" xml:space="preserve"><value>How do I send in my device?</value></data>
+  <data name="FaqAHowToSendIn" xml:space="preserve"><value>Pack it securely and follow the instructions provided on our shipping label after booking.</value></data>
+  <data name="FaqQDeviceInsured" xml:space="preserve"><value>Is my device insured?</value></data>
+  <data name="FaqADeviceInsured" xml:space="preserve"><value>Please contact our support team for full details on device insurance during transit.</value></data>
+  <data name="FaqQNeedSimCard" xml:space="preserve"><value>Do you need my SIM card?</value></data>
+  <data name="FaqANeedSimCard" xml:space="preserve"><value>No, please remove your SIM card and memory card before submitting your device.</value></data>
+  <data name="WaterDamageQuestionsCat" xml:space="preserve"><value>Questions about water damage</value></data>
+  <data name="FaqQPhoneInWater" xml:space="preserve"><value>What should I do if my phone falls into water?</value></data>
+  <data name="FaqAPhoneInWater" xml:space="preserve"><value>Turn off your device if it is still on. The more current that is sent through the phone's circuits, the greater the risk that the phone will stop working. Bring it in directly to one of our stores so we can repair it for you.</value></data>
+  <data name="FaqQWaterSpeakerOnly" xml:space="preserve"><value>My phone was water damaged but seems to be working normally except for the speaker?</value></data>
+  <data name="FaqAWaterSpeakerOnly" xml:space="preserve"><value>Water damage can cause delayed corrosion. We highly recommend a full diagnostic check.</value></data>
+  <data name="FaqQHowLongWaterRepair" xml:space="preserve"><value>How long does a water damage repair take?</value></data>
+  <data name="FaqAHowLongWaterRepair" xml:space="preserve"><value>It depends on the extent of the damage. We normally need 24-48 hours for a thorough diagnostic and cleaning.</value></data>
+  <data name="ScreenReplacementQuestionsCat" xml:space="preserve"><value>Questions about screen replacements</value></data>
+  <data name="FaqQTouchStopped" xml:space="preserve"><value>I have dropped my phone and the touch has stopped working. Will changing the screen help?</value></data>
+  <data name="FaqATouchStopped" xml:space="preserve"><value>Yes, a screen replacement will fix your problem.</value></data>
+  <data name="FaqQNeedScreenReplacement" xml:space="preserve"><value>How do I know if I need to replace the screen?</value></data>
+  <data name="FaqANeedScreenReplacement" xml:space="preserve"><value>If the glass is cracked, the display has lines/black spots, or the touch is unresponsive, a screen replacement is necessary.</value></data>
+  <data name="FaqQGlassBrokenPieces" xml:space="preserve"><value>My screen glass is broken and small pieces are falling off. Will my phone work after the screen replacement?</value></data>
+  <data name="FaqAGlassBrokenPieces" xml:space="preserve"><value>Yes, our high-quality screen replacements will restore your phone's functionality and appearance completely.</value></data>
+  <data name="StillHaveQuestions" xml:space="preserve"><value>Still have questions?</value></data>
+  <data name="StillHaveQuestionsDesc" xml:space="preserve"><value>Can't find the answer you're looking for? Reach out to our expert team in Lund and we'll gladly help you.</value></data>
+
+  <!-- Phase 5: Business - Franchise -->
+  <data name="FranchisePageTitle" xml:space="preserve"><value>Franchise - SpeedyPhoneFix</value></data>
+  <data name="FranchiseNetwork" xml:space="preserve"><value>Franchise Network</value></data>
+  <data name="JoinSwedensTopChain" xml:space="preserve"><value>Join Sweden's Top Chain</value></data>
+  <data name="BecomeFranchiseeHeading" xml:space="preserve"><value>BECOME A FRANCHISEE AT SPEEDY PHONE FIX</value></data>
+  <data name="BecomeFranchiseeDesc" xml:space="preserve"><value>Why should you become a franchisee with us? Because we have built a brand with 97% customer satisfaction that you can trust. But also because mobile devices such as smartphones and tablets are part of our everyday lives. Over 80% of Sweden's population has a smartphone or tablet today and takes them with them everywhere. In addition, over 40% of all smartphone users have at some point needed to repair their phone.</value></data>
+  <data name="OpportunityAndAdvantages" xml:space="preserve"><value>OPPORTUNITY &amp; ADVANTAGES</value></data>
+  <data name="MoreReasonsHeading" xml:space="preserve"><value>MORE REASONS TO BECOME A FRANCHISEE</value></data>
+  <data name="EstablishedSince2014" xml:space="preserve"><value>Established since 2014</value></data>
+  <data name="LowStartupCost" xml:space="preserve"><value>Low start-up cost - from 150,000 SEK</value></data>
+  <data name="Over7Stores" xml:space="preserve"><value>Over 7 stores in Sweden</value></data>
+  <data name="ProfessionalTrainingCourses" xml:space="preserve"><value>Professional training courses</value></data>
+  <data name="ThousandRepairsPerMonth" xml:space="preserve"><value>1000+ repairs per month</value></data>
+  <data name="MarketDifferentiation" xml:space="preserve"><value>MARKET DIFFERENTIATION</value></data>
+  <data name="HowDoWeDifferHeading" xml:space="preserve"><value>HOW DO WE DIFFER FROM OTHERS?</value></data>
+  <data name="HowDoWeDifferDesc" xml:space="preserve"><value>In Sweden there are several stores, but also chains that work with repairs of mobile devices. Together we have a turnover of over 480 million annually. Many of these focus on the simple thing of changing the screen/battery. Speedy Phone Fix knows that the best marketing we and you can get is references from our customers. That's why we train professionals who can fix everything! Our broad knowledge is the reason why we succeed so well.</value></data>
+  <data name="IndustryStat" xml:space="preserve"><value>480M+ SEK Industry</value></data>
+  <data name="CustomerReferences" xml:space="preserve"><value>Customer References</value></data>
+  <data name="FixEverythingPhilosophy" xml:space="preserve"><value>Fix Everything Philosophy</value></data>
+  <data name="FranchiseCandidateProfile" xml:space="preserve"><value>FRANCHISE CANDIDATE PROFILE</value></data>
+  <data name="WhoDoWeWantHeading" xml:space="preserve"><value>WHO DO WE WANT AS SPEEDY PHONE FIX OWNER?</value></data>
+  <data name="FranchiseStartingCapital" xml:space="preserve"><value>SEK 150,000 in starting capital</value></data>
+  <data name="PassionForTechnology" xml:space="preserve"><value>Passion for technology</value></data>
+  <data name="PositiveAttitude" xml:space="preserve"><value>Positive attitude and high work ethic</value></data>
+  <data name="GoodServiceSkills" xml:space="preserve"><value>Good service skills and willingness to help people</value></data>
+  <data name="EntrepreneurSpirit" xml:space="preserve"><value>Entrepreneur who sees opportunities</value></data>
+  <data name="CultureFit" xml:space="preserve"><value>Someone who wants to be part of Speedy Phone Fix's wonderful corporate culture!</value></data>
+  <data name="ApplyForFranchise" xml:space="preserve"><value>Apply for Franchise</value></data>
+
+  <!-- Phase 5: Blog Views -->
+  <data name="BlogPageTitle" xml:space="preserve"><value>Our Blog &amp; Guides</value></data>
+  <data name="BlogMetaDesc" xml:space="preserve"><value>Read the latest news, repair guides, and expert tips on phone repairs and screen replacements from Speedy Phone Fix.</value></data>
+  <data name="BlogHeroSubtitle" xml:space="preserve"><value>Discover expert repair tips, troubleshooting guides, and news from our certified technicians at Speedy Phone Fix.</value></data>
+  <data name="NoArticlesYet" xml:space="preserve"><value>No articles published yet</value></data>
+  <data name="NoArticlesYetDesc" xml:space="preserve"><value>New articles will be posted shortly. Stay tuned!</value></data>
+  <data name="GeneralCategory" xml:space="preserve"><value>General</value></data>
+  <data name="ReadFullArticle" xml:space="preserve"><value>Read full article</value></data>
+  <data name="EditorialStaff" xml:space="preserve"><value>Speedy Phone Fix Editorial</value></data>
+  <data name="NeedFastHelpTitle" xml:space="preserve"><value>Need fast help with your phone?</value></data>
+  <data name="NeedFastHelpDesc" xml:space="preserve"><value>We fix your iPhone, Samsung, or iPad quickly with top warranty and expert care in Lund.</value></data>
+  <data name="ViewRepairPricesBtn" xml:space="preserve"><value>View Repair Prices</value></data>
+
+  <!-- Phase 5: Student Discount View -->
+  <data name="StudentDiscountPageTitle" xml:space="preserve"><value>Student Discount | SpeedyPhoneFix Lund</value></data>
+  <data name="StudentDiscountMetaDesc" xml:space="preserve"><value>Are you a student in Lund? Show your student card and enjoy your exclusive repair discount on all phone repairs at SpeedyPhoneFix. Fast, professional service in central Lund.</value></data>
+  <data name="StudentDiscountBadge" xml:space="preserve"><value>STUDENT DISCOUNT</value></data>
+  <data name="ExclusiveDiscountForStudents" xml:space="preserve"><value>Exclusive Repair Discount for Students</value></data>
+  <data name="ExclusiveDiscountSubtitle" xml:space="preserve"><value>Simply bring your device to our store, show your valid student card, and enjoy your exclusive repair discount — no voucher needed.</value></data>
+  <data name="NoCouponNeeded" xml:space="preserve"><value>No coupon needed</value></data>
+  <data name="SameDayRepairs" xml:space="preserve"><value>Same-day repairs</value></data>
+  <data name="ValidStudentCardOnly" xml:space="preserve"><value>Valid student card only</value></data>
+  <data name="HowItWorks" xml:space="preserve"><value>HOW IT WORKS</value></data>
+  <data name="ThreeSimpleSteps" xml:space="preserve"><value>3 Simple Steps</value></data>
+  <data name="Step1BringPhone" xml:space="preserve"><value>Bring Your Phone</value></data>
+  <data name="Step1BringPhoneDesc" xml:space="preserve"><value>Walk in to our Lund store — no appointment needed for most repairs.</value></data>
+  <data name="Step2ShowCard" xml:space="preserve"><value>Show Your Student Card</value></data>
+  <data name="Step2ShowCardDesc" xml:space="preserve"><value>Present a valid student ID from any Swedish university or college.</value></data>
+  <data name="Step3PickUp" xml:space="preserve"><value>Pick Up Like New</value></data>
+  <data name="Step3PickUpDesc" xml:space="preserve"><value>Get your device repaired fast and enjoy your discount automatically at checkout.</value></data>
+  <data name="RepairYourPhoneNow" xml:space="preserve"><value>REPAIR YOUR PHONE NOW</value></data>
+  <data name="LundStore" xml:space="preserve"><value>Lund Store</value></data>
+  <data name="ComingSoonDiscounts" xml:space="preserve"><value>Coming Soon</value></data>
+  <data name="ComingSoonDiscountsDesc" xml:space="preserve"><value>Discount details will be published shortly. Check back soon!</value></data>
+
+  <!-- Phase 5: Campaign View -->
+  <data name="CampaignPageTitle" xml:space="preserve"><value>Current Campaigns - SpeedyPhoneFix</value></data>
+  <data name="CampaignsUpper" xml:space="preserve"><value>CAMPAIGNS</value></data>
+  <data name="NoActiveCampaigns" xml:space="preserve"><value>No active campaigns right now</value></data>
+  <data name="NoActiveCampaignsDesc" xml:space="preserve"><value>We update our offers regularly. Feel free to contact us for a quote or check our standard prices.</value></data>
+  <data name="OurRepairs" xml:space="preserve"><value>Our Repairs</value></data>
+
+  <!-- Phase 5: Booking & Contact Us View -->
+  <data name="GeneralInquiryContactUs" xml:space="preserve"><value>General Inquiry / Contact Us</value></data>
+  <data name="BookRepairTitle" xml:space="preserve"><value>Book your repair in Lund</value></data>
+  <data name="ContactUsPageDesc" xml:space="preserve"><value>Have questions, need a quote, or want to get in touch? Send your message below or visit our store at Klostergatan 9 in central Lund. We always answer as quickly as possible.</value></data>
+  <data name="BookingPageDesc" xml:space="preserve"><value>Welcome to SpeedyPhoneFix. Book your appointment online or come directly on drop-in. You always pay only after the repair is completed and approved.</value></data>
+  <data name="BackToServiceDesc" xml:space="preserve"><value>Back to service description</value></data>
+  <data name="FindUs" xml:space="preserve"><value>Find Us</value></data>
+  <data name="OurStoreInLund" xml:space="preserve"><value>Our store in Lund</value></data>
+  <data name="VisitingAddress" xml:space="preserve"><value>Visiting Address</value></data>
+  <data name="AddressDesc" xml:space="preserve"><value>Centrally located in Lund, 2 minutes walk from Lund C</value></data>
+  <data name="OpeningHoursTitle" xml:space="preserve"><value>Opening Hours</value></data>
+  <data name="MonFriHours" xml:space="preserve"><value>Monday – Friday:</value></data>
+  <data name="SatSunHours" xml:space="preserve"><value>Saturday – Sunday:</value></data>
+  <data name="Phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="DirectLine" xml:space="preserve"><value>Direct</value></data>
+  <data name="Email" xml:space="preserve"><value>Email</value></data>
+  <data name="EmailReplyDesc" xml:space="preserve"><value>We usually reply within a few hours</value></data>
+  <data name="StoreServiceAndDropin" xml:space="preserve"><value>Store service &amp; Drop-in:</value></data>
+  <data name="DropInEveryDay" xml:space="preserve"><value>Drop-in every day</value></data>
+  <data name="DropInEveryDayDesc" xml:space="preserve"><value>Drop by whenever it suits you, no pre-booking required.</value></data>
+  <data name="FastRepairsOnSite" xml:space="preserve"><value>Fast repairs on site</value></data>
+  <data name="FastRepairsOnSiteDesc" xml:space="preserve"><value>Most screen and battery replacements are completed in ~30 minutes.</value></data>
+  <data name="BookingSummary" xml:space="preserve"><value>Booking Summary</value></data>
+  <data name="SelectedRepair" xml:space="preserve"><value>Selected Repair</value></data>
+  <data name="EstimatedPrice" xml:space="preserve"><value>Estimated price:</value></data>
+  <data name="IncludesVatAndLabor" xml:space="preserve"><value>Includes VAT and labor</value></data>
+  <data name="RepairDurationPerk" xml:space="preserve"><value>Repair time: Usually done within 30–60 min</value></data>
+  <data name="WarrantyPerk" xml:space="preserve"><value>Warranty: Up to 12 months warranty</value></data>
+  <data name="PaymentPerk" xml:space="preserve"><value>Payment: Pay in store after repair</value></data>
+  <data name="StoreDropInHeading" xml:space="preserve"><value>Store Drop-in:</value></data>
+  <data name="SendInquiryHeading" xml:space="preserve"><value>Send Inquiry</value></data>
+  <data name="SendInquiryDescGeneral" xml:space="preserve"><value>Fill in the details below to send your message. We will get back to you shortly.</value></data>
+  <data name="SendInquiryDescBooking" xml:space="preserve"><value>Fill in the details below to book your appointment or send an inquiry. We usually answer shortly.</value></data>
+  <data name="CheckRequiredFields" xml:space="preserve"><value>Please check the required fields.</value></data>
+  <data name="FormNameLabel" xml:space="preserve"><value>Name</value></data>
+  <data name="FormNamePlaceholder" xml:space="preserve"><value>Your first and last name</value></data>
+  <data name="FormEmailLabel" xml:space="preserve"><value>Email</value></data>
+  <data name="FormEmailPlaceholder" xml:space="preserve"><value>your.email@example.com</value></data>
+  <data name="FormPhoneLabel" xml:space="preserve"><value>Phone</value></data>
+  <data name="FormPhonePlaceholder" xml:space="preserve"><value>070 0122 333</value></data>
+  <data name="FormSubjectLabel" xml:space="preserve"><value>Subject</value></data>
+  <data name="Optional" xml:space="preserve"><value>(Optional)</value></data>
+  <data name="FormSubjectPlaceholder" xml:space="preserve"><value>Subject of your inquiry</value></data>
+  <data name="FormMessageLabel" xml:space="preserve"><value>Message</value></data>
+  <data name="FormMessagePlaceholder" xml:space="preserve"><value>Describe what you need help with or preferred time...</value></data>
+  <data name="SendMessageBtn" xml:space="preserve"><value>SEND MESSAGE</value></data>
+  <data name="SendMessageBookingBtn" xml:space="preserve"><value>SEND MESSAGE / BOOK NOW</value></data>
+  <data name="NoAdvancePayment" xml:space="preserve"><value>No advance payment required. Payment is made in store after completed repair.</value></data>
+  <data name="ThankYouForMessage" xml:space="preserve"><value>Thank you for your message</value></data>
+  <data name="MessageReceived" xml:space="preserve"><value>Message received!</value></data>
+  <data name="BookingReceived" xml:space="preserve"><value>Booking received!</value></data>
+  <data name="MessageReceivedDesc" xml:space="preserve"><value>Your message has been received and saved. We will reply to your request as soon as possible.</value></data>
+  <data name="BookingReceivedDesc" xml:space="preserve"><value>Your booking has been submitted and saved in our system. We will contact you shortly or you are warmly welcome to visit our Lund store.</value></data>
+  <data name="LocationLabel" xml:space="preserve"><value>Location:</value></data>
+  <data name="PhoneLabel" xml:space="preserve"><value>Phone:</value></data>
+  <data name="ServiceLabel" xml:space="preserve"><value>Service:</value></data>
+  <data name="WarrantyLabel" xml:space="preserve"><value>Warranty:</value></data>
+  <data name="StartPageBtn" xml:space="preserve"><value>Home Page</value></data>
+  <data name="OurServicesBtn" xml:space="preserve"><value>Our Services</value></data>
+  <data name="SendingStatus" xml:space="preserve"><value>Sending...</value></data>
+  <data name="SelectBrand" xml:space="preserve"><value>Select Brand</value></data>
+  <data name="BookAndConfirm" xml:space="preserve"><value>Book &amp; Confirm</value></data>
+  <data name="DeviceFallback" xml:space="preserve"><value>Device</value></data>
+  <data name="RequiredFieldsError" xml:space="preserve"><value>Please fill in all required fields (Name, Email, Phone, and Message).</value></data>
+  <data name="SaveError" xml:space="preserve"><value>An error occurred while saving. Please try again.</value></data>
+  <data name="ConnectionError" xml:space="preserve"><value>Could not communicate with the server. Please call us directly at +46 (0)46 260 90 05.</value></data>
+  <data name="CookieConsentText" xml:space="preserve"><value>We use cookies to improve your experience on our website and for web analytics. By continuing to use the site, you agree to our cookie policy.</value></data>
+  <data name="OnlyNecessary" xml:space="preserve"><value>Only necessary</value></data>
+  <data name="AcceptCookies" xml:space="preserve"><value>Accept</value></data>
+  <data name="All" xml:space="preserve"><value>All</value></data>
+  <data name="Other" xml:space="preserve"><value>Other</value></data>
+  <data name="YourContactAndBookingDetails" xml:space="preserve"><value>Your Contact &amp; Booking Details</value></data>
+  <data name="RepairPrefix" xml:space="preserve"><value>Repair:</value></data>
+  <data name="SelectRepairType" xml:space="preserve"><value>Select Repair Service</value></data>
+  <data name="GenericRepairFallback" xml:space="preserve"><value>Professional repair with warranty and quality parts</value></data>
+  <data name="ViewAllRepairs" xml:space="preserve"><value>View all repairs for {0}</value></data>
+  <data name="CustomRepairQuote" xml:space="preserve"><value>Request a Custom Repair Quote</value></data>
+  <data name="NoRepairsAvailable" xml:space="preserve"><value>No specific repair prices listed for this model yet. Contact us for a free quote.</value></data>
+
+  <!-- Centralized Repair Titles (EN) -->
+  <data name="RepairTitle_OtherInquiries" xml:space="preserve"><value>Other Inquiries &amp; Diagnostics</value></data>
+  <data name="RepairTitle_BackGlass" xml:space="preserve"><value>Back Glass Replacement</value></data>
+  <data name="RepairTitle_Battery" xml:space="preserve"><value>Battery Replacement</value></data>
+  <data name="RepairTitle_ScreenOriginal" xml:space="preserve"><value>Original Screen Replacement</value></data>
+  <data name="RepairTitle_Camera" xml:space="preserve"><value>Camera Replacement</value></data>
+  <data name="RepairTitle_Speaker" xml:space="preserve"><value>Speaker Replacement</value></data>
+  <data name="RepairTitle_ChargingPort" xml:space="preserve"><value>Charging Port Replacement</value></data>
+  <data name="RepairTitle_CameraLens" xml:space="preserve"><value>Camera Lens Glass Replacement</value></data>
+  <data name="RepairTitle_ScreenReplacement" xml:space="preserve"><value>Replacement Screen</value></data>
+  <data name="RepairTitle_IpadGlassTouch" xml:space="preserve"><value>iPad Glass / Touch Replacement</value></data>
+  <data name="RepairTitle_IpadBattery" xml:space="preserve"><value>iPad Battery Replacement</value></data>
+  <data name="RepairTitle_IpadFullScreen" xml:space="preserve"><value>iPad LCD &amp; Glass Replacement</value></data>
+  <data name="RepairTitle_PremiumOled" xml:space="preserve"><value>Premium OLED Screen</value></data>
+  <data name="RepairTitle_IphoneChargingPort" xml:space="preserve"><value>iPhone Charging Port Replacement</value></data>
+  <data name="RepairTitle_BatteryOriginal" xml:space="preserve"><value>Original Battery Replacement</value></data>
+  <data name="RepairTitle_LcdScreenOriginal" xml:space="preserve"><value>Original LCD Screen Replacement</value></data>
+  <data name="RepairTitle_IpadChargingPort" xml:space="preserve"><value>iPad Charging Port Replacement</value></data>
+
+  <!-- Centralized Repair Subtitles (EN) -->
+  <data name="RepairDesc_OtherInquiries" xml:space="preserve"><value>Custom troubleshooting, diagnostics, and general device questions.</value></data>
+  <data name="RepairDesc_BackGlass" xml:space="preserve"><value>Replace cracked rear glass with a precision-fit original housing.</value></data>
+  <data name="RepairDesc_Battery" xml:space="preserve"><value>Restore peak battery life and avoid unexpected shutdowns.</value></data>
+  <data name="RepairDesc_ScreenOriginal" xml:space="preserve"><value>Genuine high-grade display assembly with vibrant colors and true touch.</value></data>
+  <data name="RepairDesc_Camera" xml:space="preserve"><value>Fix blurry photos, focus issues, or cracked camera sensors.</value></data>
+  <data name="RepairDesc_Speaker" xml:space="preserve"><value>Fix low volume, crackling sound, or silent call audio.</value></data>
+  <data name="RepairDesc_ChargingPort" xml:space="preserve"><value>Resolve loose charging cables and intermittent power connection.</value></data>
+  <data name="RepairDesc_CameraLens" xml:space="preserve"><value>Replace damaged camera glass to protect the underlying sensor.</value></data>
+  <data name="RepairDesc_ScreenReplacement" xml:space="preserve"><value>Affordable, tested quality display replacement with warranty.</value></data>
+  <data name="RepairDesc_IpadGlassTouch" xml:space="preserve"><value>New outer digitizer touch glass with smooth responsiveness.</value></data>
+  <data name="RepairDesc_IpadBattery" xml:space="preserve"><value>Long-lasting battery replacement for all-day iPad performance.</value></data>
+  <data name="RepairDesc_IpadFullScreen" xml:space="preserve"><value>Complete factory-grade display and digitizer glass assembly.</value></data>
+  <data name="RepairDesc_PremiumOled" xml:space="preserve"><value>Premium OLED panel delivering deep blacks and vivid contrasts.</value></data>
+  <data name="RepairDesc_IphoneChargingPort" xml:space="preserve"><value>Fix iPhone Lightning / USB-C charging and microphone connection.</value></data>
+  <data name="RepairDesc_BatteryOriginal" xml:space="preserve"><value>Genuine OEM battery replacement for original factory health.</value></data>
+  <data name="RepairDesc_LcdScreenOriginal" xml:space="preserve"><value>Factory-original LCD screen replacement with authentic color fidelity.</value></data>
+  <data name="RepairDesc_IpadChargingPort" xml:space="preserve"><value>Reliable charging port repair to restore steady power input.</value></data>
+</root>

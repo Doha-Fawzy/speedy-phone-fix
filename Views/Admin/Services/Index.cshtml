@@ -1,0 +1,200 @@
+@model IEnumerable<SPEEDYPHONEFIX.v2.Domain.Entities.Service>
+
+@{
+    ViewData["Title"] = "Admin - Services";
+}
+
+@functions {
+    string StripHtml(string? html)
+    {
+        if (string.IsNullOrWhiteSpace(html)) return string.Empty;
+        var formatted = System.Text.RegularExpressions.Regex.Replace(html, @"(?i)<\s*(br|p|div|li)[^>]*>", " ");
+        var stripped = System.Text.RegularExpressions.Regex.Replace(formatted, @"<[^>]+>", string.Empty);
+        var decoded = System.Net.WebUtility.HtmlDecode(stripped);
+        return System.Text.RegularExpressions.Regex.Replace(decoded, @"\s+", " ").Trim();
+    }
+}
+
+<div class="container-custom py-8">
+    <!-- Top Action Bar -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div>
+            <div class="flex items-center gap-2 text-xs text-muted mb-1">
+                <a href="/admin/products" class="hover:text-primary transition-colors">Admin Dashboard</a>
+                <span>/</span>
+                <span class="text-primary font-semibold">Services</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">Services Management</h1>
+            <p class="text-xs sm:text-sm text-muted">Manage repair services, descriptions, icons, and visibility</p>
+        </div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+            <a href="/#services" target="_blank" class="btn-secondary text-xs py-2.5 px-4 rounded-xl flex items-center gap-2">
+                <svg class="w-4 h-4 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+                <span>View Public Section</span>
+            </a>
+            <a href="/admin/services/create" class="btn-accent text-xs py-2.5 px-4 rounded-xl flex items-center gap-2 font-bold shadow-sm">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Add Service</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Alert Notifications -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>@TempData["SuccessMessage"]</span>
+            </div>
+            <button type="button" onclick="this.parentElement.remove()" class="text-emerald-500 hover:text-emerald-700 font-bold">&times;</button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-rose-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <span>@TempData["ErrorMessage"]</span>
+            </div>
+            <button type="button" onclick="this.parentElement.remove()" class="text-rose-500 hover:text-rose-700 font-bold">&times;</button>
+        </div>
+    }
+
+    <!-- Modern Data Table Card -->
+    <div class="bg-white rounded-2xl border border-border shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-content">
+                <thead class="bg-surface text-xs font-bold uppercase tracking-wider text-muted border-b border-border">
+                    <tr>
+                        <th class="py-3.5 px-4 sm:px-6">Image</th>
+                        <th class="py-3.5 px-4 sm:px-6">Title</th>
+                        <th class="py-3.5 px-4 sm:px-6">Content Preview & Localization</th>
+                        <th class="py-3.5 px-4 sm:px-6 text-center">Order</th>
+                        <th class="py-3.5 px-4 sm:px-6 text-center">Status</th>
+                        <th class="py-3.5 px-4 sm:px-6 text-center">Created</th>
+                        <th class="py-3.5 px-4 sm:px-6 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr class="hover:bg-gray-50/80 transition-colors">
+                                <td class="py-3.5 px-4 sm:px-6">
+                                    @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                                    {
+                                        <img src="@item.ImageUrl.ToImageUrl()" alt="@item.Title" class="w-12 h-12 object-cover rounded-xl border border-border bg-surface p-0.5" />
+                                    }
+                                    else
+                                    {
+                                        <div class="w-12 h-12 rounded-xl bg-surface border border-border flex items-center justify-center text-muted">
+                                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                            </svg>
+                                        </div>
+                                    }
+                                </td>
+                                <td class="py-3.5 px-4 sm:px-6">
+                                    <span class="font-bold text-primary block">@item.Title</span>
+                                    @if (!string.IsNullOrWhiteSpace(item.TitleEn))
+                                    {
+                                        <span class="text-xs text-muted block italic">EN: @item.TitleEn</span>
+                                    }
+                                    <span class="text-xs text-muted">ID: #@item.Id</span>
+                                </td>
+                                <td class="py-3.5 px-4 sm:px-6 max-w-sm">
+                                    <div class="text-xs text-content line-clamp-2 bg-slate-50 border border-slate-200/60 p-2 rounded-lg mb-1.5 text-slate-700">
+                                        @{
+                                            var cleanDesc = StripHtml(item.Description);
+                                        }
+                                        @(string.IsNullOrWhiteSpace(cleanDesc) ? "No description provided" : cleanDesc)
+                                    </div>
+                                    <div class="flex items-center gap-1.5 text-[10px]">
+                                        @if (!string.IsNullOrWhiteSpace(item.Title))
+                                        {
+                                            <span class="px-2 py-0.5 rounded font-bold bg-blue-50 text-blue-700 border border-blue-200">🇸🇪 SV Complete</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="px-2 py-0.5 rounded text-slate-400 bg-slate-100 border border-slate-200">🇸🇪 SV Missing</span>
+                                        }
+
+                                        @if (!string.IsNullOrWhiteSpace(item.DescriptionEn) || !string.IsNullOrWhiteSpace(item.TitleEn))
+                                        {
+                                            <span class="px-2 py-0.5 rounded font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">🇬🇧 EN Complete</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="px-2 py-0.5 rounded text-slate-400 bg-slate-100 border border-slate-200">🇬🇧 Not translated</span>
+                                        }
+                                    </div>
+                                </td>
+                                <td class="py-3.5 px-4 sm:px-6 text-center font-semibold text-xs">
+                                    <span class="inline-block px-2.5 py-1 bg-surface rounded-lg border border-border">
+                                        @item.Order
+                                    </span>
+                                </td>
+                                <td class="py-3.5 px-4 sm:px-6 text-center">
+                                    @if (item.IsActive)
+                                    {
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span>
+                                            Active
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mr-1.5"></span>
+                                            Inactive
+                                        </span>
+                                    }
+                                </td>
+                                <td class="py-3.5 px-4 sm:px-6 text-center text-xs text-muted">
+                                    @item.CreationDate.ToString("yyyy-MM-dd")
+                                </td>
+                                <td class="py-3.5 px-4 sm:px-6 text-right">
+                                    <div class="flex items-center justify-end gap-2">
+                                        <a href="/admin/services/edit/@item.Id" class="inline-flex items-center px-3 py-1.5 rounded-lg border border-border text-xs font-semibold text-primary hover:bg-surface hover:text-accent transition-colors" title="Edit Service">
+                                            Edit
+                                        </a>
+                                        <form action="/admin/services/delete/@item.Id" method="post" class="inline-block" onsubmit="return confirm('Are you sure you want to delete service \'@item.Title\'?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="inline-flex items-center px-3 py-1.5 rounded-lg border border-rose-200 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 transition-colors" title="Delete Service">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="py-12 text-center text-muted">
+                                <div class="flex flex-col items-center justify-center">
+                                    <svg class="w-12 h-12 text-muted/50 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                                    </svg>
+                                    <p class="font-medium text-base mb-1">No services found</p>
+                                    <p class="text-xs text-muted">Click "Add Service" above to create your first repair service.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

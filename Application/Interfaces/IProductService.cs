@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using SPEEDYPHONEFIX.v2.Application.DTOs.Product;
+using SPEEDYPHONEFIX.v2.Application.DTOs.Public;
+using SPEEDYPHONEFIX.v2.Application.DTOs.SubCategory;
 using SPEEDYPHONEFIX.v2.Domain.Entities;
 
 namespace SPEEDYPHONEFIX.v2.Application.Interfaces
@@ -41,5 +43,32 @@ namespace SPEEDYPHONEFIX.v2.Application.Interfaces
         /// <returns>The updated product entity with new image URL (if image was updated).</returns>
         /// <exception cref="InvalidOperationException">Thrown when product is not found or update fails.</exception>
         Task<Product> UpdateProductAsync(ProductUpdateDto dto);
+
+        /// <summary>
+        /// Retrieves all repair prices and category navigation info for a specific sub-category (device model) by its slug.
+        /// </summary>
+        /// <param name="subCategorySlug">The slug of the sub-category/model.</param>
+        /// <returns>A SubCategoryRepairsViewModel containing model details, category breadcrumbs, and repair price list, or null if not found.</returns>
+        Task<SubCategoryRepairsViewModel?> GetRepairsBySubCategorySlugAsync(string subCategorySlug);
+
+        /// <summary>
+        /// Retrieves product details and guarantee features by product URL slug and optional repair ID.
+        /// </summary>
+        /// <param name="productSlug">The URL slug of the product.</param>
+        /// <param name="repairId">Optional specific repair price ID selected by customer.</param>
+        /// <returns>The ProductDetailsViewModel or null if not found.</returns>
+        Task<ProductDetailsViewModel?> GetProductDetailsBySlugAsync(string productSlug, long? repairId = null);
+
+        // --- Admin Catalog Operations ---
+        Task<(IEnumerable<SPEEDYPHONEFIX.v2.Application.DTOs.Catalog.Product.ProductAdminListDto> Items, int TotalCount)> GetAdminProductsPagedAsync(int pageIndex, int pageSize, string? search, int? categoryId, int? subCategoryId);
+        Task<SPEEDYPHONEFIX.v2.Application.DTOs.Catalog.Product.ProductAdminUpdateDto?> GetProductForEditAsync(long id);
+        Task<long> CreateProductAdminAsync(SPEEDYPHONEFIX.v2.Application.DTOs.Catalog.Product.ProductAdminCreateDto dto);
+        Task<bool> UpdateProductAdminAsync(SPEEDYPHONEFIX.v2.Application.DTOs.Catalog.Product.ProductAdminUpdateDto dto);
+        Task<bool> DeleteProductAdminAsync(long id);
+
+        /// <summary>
+        /// Performs real-time search for products and categories.
+        /// </summary>
+        Task<List<ProductSearchDto>> SearchLiveAsync(string query, string lang);
     }
 }

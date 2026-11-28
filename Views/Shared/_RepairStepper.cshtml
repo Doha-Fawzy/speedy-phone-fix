@@ -1,0 +1,143 @@
+@model int
+@{
+    int currentStep = Model;
+    var categorySlug = (ViewData["CategorySlug"] ?? ViewBag?.CategorySlug) as string;
+    var productSlug = (ViewData["ProductSlug"] ?? ViewBag?.ProductSlug) as string;
+    var repairId = (ViewData["RepairId"] ?? ViewBag?.RepairId);
+}
+
+<div class="w-full max-w-xl mx-auto mb-10 pt-2 px-4">
+    <div class="flex items-start justify-between">
+        <!-- Step 1: BRAND -->
+        @if (currentStep > 1)
+        {
+            <a asp-controller="Category" asp-action="Index" class="flex flex-col items-center group cursor-pointer hover:opacity-85 transition-opacity">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors bg-[#e0f7fa] text-[#00b4d8] group-hover:ring-2 group-hover:ring-[#00b4d8]/40">
+                    <svg class="w-4 h-4 text-[#00b4d8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <span class="mt-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-center text-[#00b4d8] group-hover:underline">
+                    BRAND
+                </span>
+            </a>
+        }
+        else
+        {
+            <div class="flex flex-col items-center">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors
+                    @(currentStep == 1 ? "bg-[#0f2d52] text-white shadow-sm" : "bg-gray-100 text-gray-400 border border-gray-200")">
+                    <span>1</span>
+                </div>
+                <span class="mt-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-center
+                    @(currentStep == 1 ? "text-[#0f2d52]" : "text-gray-400 font-medium")">
+                    BRAND
+                </span>
+            </div>
+        }
+
+        <!-- Connector Line 1-2 -->
+        <div class="flex-1 h-[2px] mx-2 sm:mx-4 mt-4 -translate-y-1/2 transition-colors @(currentStep > 1 ? "bg-[#00b4d8]" : "bg-gray-200")"></div>
+
+        <!-- Step 2: MODEL -->
+        @if (currentStep > 2 && !string.IsNullOrWhiteSpace(categorySlug))
+        {
+            <a asp-controller="Category" asp-action="Details" asp-route-slug="@categorySlug" class="flex flex-col items-center group cursor-pointer hover:opacity-85 transition-opacity">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors bg-[#e0f7fa] text-[#00b4d8] group-hover:ring-2 group-hover:ring-[#00b4d8]/40">
+                    <svg class="w-4 h-4 text-[#00b4d8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <span class="mt-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-center text-[#00b4d8] group-hover:underline">
+                    MODEL
+                </span>
+            </a>
+        }
+        else
+        {
+            <div class="flex flex-col items-center">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors
+                    @(currentStep > 2 ? "bg-[#e0f7fa] text-[#00b4d8]" : currentStep == 2 ? "bg-[#0f2d52] text-white shadow-sm" : "bg-gray-100 text-gray-400 border border-gray-200")">
+                    @if (currentStep > 2)
+                    {
+                        <svg class="w-4 h-4 text-[#00b4d8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    }
+                    else
+                    {
+                        <span>2</span>
+                    }
+                </div>
+                <span class="mt-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-center
+                    @(currentStep > 2 ? "text-[#00b4d8]" : currentStep == 2 ? "text-[#0f2d52]" : "text-gray-400 font-medium")">
+                    MODEL
+                </span>
+            </div>
+        }
+
+        <!-- Connector Line 2-3 -->
+        <div class="flex-1 h-[2px] mx-2 sm:mx-4 mt-4 -translate-y-1/2 transition-colors @(currentStep > 2 ? "bg-[#00b4d8]" : "bg-gray-200")"></div>
+
+        <!-- Step 3: REPAIR -->
+        @if (currentStep > 3 && !string.IsNullOrWhiteSpace(productSlug))
+        {
+            <a asp-controller="Product" asp-action="Details" asp-route-slug="@productSlug" class="flex flex-col items-center group cursor-pointer hover:opacity-85 transition-opacity">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors bg-[#e0f7fa] text-[#00b4d8] group-hover:ring-2 group-hover:ring-[#00b4d8]/40">
+                    <svg class="w-4 h-4 text-[#00b4d8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <span class="mt-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-center text-[#00b4d8] group-hover:underline">
+                    REPAIR
+                </span>
+            </a>
+        }
+        else
+        {
+            <div class="flex flex-col items-center">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors
+                    @(currentStep > 3 ? "bg-[#e0f7fa] text-[#00b4d8]" : currentStep == 3 ? "bg-[#0f2d52] text-white shadow-sm" : "bg-gray-100 text-gray-400 border border-gray-200")">
+                    @if (currentStep > 3)
+                    {
+                        <svg class="w-4 h-4 text-[#00b4d8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    }
+                    else
+                    {
+                        <span>3</span>
+                    }
+                </div>
+                <span class="mt-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-center
+                    @(currentStep > 3 ? "text-[#00b4d8]" : currentStep == 3 ? "text-[#0f2d52]" : "text-gray-400 font-medium")">
+                    REPAIR
+                </span>
+            </div>
+        }
+
+        <!-- Connector Line 3-4 -->
+        <div class="flex-1 h-[2px] mx-2 sm:mx-4 mt-4 -translate-y-1/2 transition-colors @(currentStep > 3 ? "bg-[#00b4d8]" : "bg-gray-200")"></div>
+
+        <!-- Step 4: BOOK -->
+        <div class="flex flex-col items-center">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors
+                @(currentStep > 4 ? "bg-[#e0f7fa] text-[#00b4d8]" : currentStep == 4 ? "bg-[#0f2d52] text-white shadow-sm" : "bg-gray-100 text-gray-400 border border-gray-200")">
+                @if (currentStep > 4)
+                {
+                    <svg class="w-4 h-4 text-[#00b4d8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                }
+                else
+                {
+                    <span>4</span>
+                }
+            </div>
+            <span class="mt-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-center
+                @(currentStep > 4 ? "text-[#00b4d8]" : currentStep == 4 ? "text-[#0f2d52]" : "text-gray-400 font-medium")">
+                BOOK
+            </span>
+        </div>
+    </div>
+</div>

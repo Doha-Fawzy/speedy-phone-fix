@@ -1,0 +1,66 @@
+@model SPEEDYPHONEFIX.v2.Domain.Entities.SeoRecord
+
+@{
+    ViewData["Title"] = $"Admin - Delete SEO Section ({Model.SectionName})";
+}
+
+<div class="container-custom py-8 max-w-2xl">
+    <!-- Breadcrumbs -->
+    <div class="flex items-center gap-2 text-xs text-muted mb-2">
+        <a href="/admin/seo" class="hover:text-primary transition-colors">SEO Management</a>
+        <span>/</span>
+        <span class="text-rose-600 font-semibold">Delete Confirmation</span>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-rose-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex items-start gap-4 mb-6">
+            <div class="w-12 h-12 rounded-xl bg-rose-100 flex items-center justify-center text-rose-600 shrink-0">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-primary">Delete SEO Metadata Section?</h1>
+                <p class="text-xs sm:text-sm text-muted mt-1">Are you sure you want to delete the SEO configuration for section <span class="font-mono font-bold text-rose-600">"@Model.SectionName"</span>? The public page will fallback to default meta tags.</p>
+            </div>
+        </div>
+
+        <!-- Section Overview Card -->
+        <div class="bg-surface rounded-xl border border-border p-4 space-y-3 mb-6 text-xs">
+            <div class="flex justify-between pb-2 border-b border-border">
+                <span class="text-muted font-bold uppercase">Section Identifier:</span>
+                <span class="font-mono font-bold text-primary">@Model.SectionName</span>
+            </div>
+            <div class="flex justify-between pb-2 border-b border-border">
+                <span class="text-muted font-bold uppercase">Swedish Title:</span>
+                <span class="text-primary font-medium">@(!string.IsNullOrWhiteSpace(Model.TitleSv) ? Model.TitleSv : "—")</span>
+            </div>
+            <div class="flex justify-between pb-2 border-b border-border">
+                <span class="text-muted font-bold uppercase">English Title:</span>
+                <span class="text-primary font-medium">@(!string.IsNullOrWhiteSpace(Model.TitleEn) ? Model.TitleEn : "—")</span>
+            </div>
+            <div class="flex justify-between pb-2 border-b border-border">
+                <span class="text-muted font-bold uppercase">Swedish Keywords:</span>
+                <span class="font-mono text-slate-700">@(!string.IsNullOrWhiteSpace(Model.KeywordsSv) ? Model.KeywordsSv : "—")</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-muted font-bold uppercase">English Keywords:</span>
+                <span class="font-mono text-slate-700">@(!string.IsNullOrWhiteSpace(Model.KeywordsEn) ? Model.KeywordsEn : "—")</span>
+            </div>
+        </div>
+
+        <!-- Confirmation Form -->
+        <form action="/admin/seo/delete/@Model.Id" method="post" class="flex items-center justify-end gap-3 pt-4 border-t border-border">
+            @Html.AntiForgeryToken()
+            <a href="/admin/seo" class="px-5 py-2.5 rounded-xl border border-border text-xs font-bold text-muted hover:text-primary hover:bg-surface transition-all">
+                Cancel
+            </a>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span>Yes, Delete Record</span>
+            </button>
+        </form>
+    </div>
+</div>

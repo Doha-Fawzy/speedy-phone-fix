@@ -1,0 +1,382 @@
+@model IEnumerable<SPEEDYPHONEFIX.v2.Application.DTOs.StudentDiscount.StudentDiscountDto>
+@using Microsoft.AspNetCore.Mvc.Localization
+@using SPEEDYPHONEFIX.v2
+@inject IHtmlLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["StudentDiscountPageTitle"].Value;
+    ViewData["MetaDescription"] = Localizer["StudentDiscountMetaDesc"].Value;
+    ViewData["SeoSection"] = "studentrabatt";
+}
+
+<style>
+    /* ===== Hero ===== */
+    .sd-hero {
+        background: linear-gradient(135deg, #063B70 0%, #0a5099 60%, #08BFE8 100%);
+        position: relative;
+        overflow: hidden;
+    }
+    .sd-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .sd-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(8, 191, 232, 0.2);
+        border: 1px solid rgba(8, 191, 232, 0.5);
+        color: #08BFE8;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        padding: 6px 16px;
+        border-radius: 999px;
+        text-transform: uppercase;
+        backdrop-filter: blur(6px);
+    }
+    .sd-badge-dot {
+        width: 8px; height: 8px;
+        background: #08BFE8;
+        border-radius: 50%;
+        animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @@keyframes pulse-dot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+    .sd-hero-disc {
+        font-size: clamp(3rem, 8vw, 5.5rem);
+        font-weight: 900;
+        line-height: 1;
+        background: linear-gradient(90deg, #ffffff 0%, #08BFE8 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    /* ===== Layout ===== */
+    .sd-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    @@media (min-width: 1024px) {
+        .sd-grid { grid-template-columns: 2fr 1fr; }
+    }
+    /* ===== Content Card ===== */
+    .sd-card {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 4px 24px rgba(6, 59, 112, 0.08);
+        border: 1px solid #e8eef4;
+        padding: 2rem;
+    }
+    .sd-item-image {
+        width: 100%;
+        max-height: 340px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+    }
+    /* Rich HTML content normaliser */
+    .sd-html-body h1, .sd-html-body h2, .sd-html-body h3,
+    .sd-html-body h4, .sd-html-body h5, .sd-html-body h6 {
+        color: #063B70;
+        font-weight: 700;
+        margin-top: 1.4em;
+        margin-bottom: 0.5em;
+        line-height: 1.3;
+    }
+    .sd-html-body h1 { font-size: 1.6rem; }
+    .sd-html-body h2 { font-size: 1.35rem; }
+    .sd-html-body h3 { font-size: 1.15rem; }
+    .sd-html-body p  { margin-bottom: 0.9em; color: #374151; line-height: 1.75; }
+    .sd-html-body ul, .sd-html-body ol {
+        padding-left: 1.4em;
+        margin-bottom: 0.9em;
+    }
+    .sd-html-body li { margin-bottom: 0.35em; color: #374151; line-height: 1.7; }
+    .sd-html-body a  { color: #08BFE8; text-decoration: underline; }
+    .sd-html-body strong { color: #063B70; }
+    .sd-html-body blockquote {
+        border-left: 4px solid #08BFE8;
+        padding-left: 1em;
+        margin: 1em 0;
+        color: #6b7280;
+        font-style: italic;
+    }
+    /* ===== Divider ===== */
+    .sd-divider {
+        height: 2px;
+        background: linear-gradient(90deg, #08BFE8, transparent);
+        border: none;
+        margin: 1.5rem 0;
+    }
+    /* ===== Sticky Sidebar ===== */
+    .sd-sidebar-card {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 4px 24px rgba(6, 59, 112, 0.1);
+        border: 1px solid #e8eef4;
+        overflow: hidden;
+        position: sticky;
+        top: 100px;
+    }
+    .sd-sidebar-header {
+        background: linear-gradient(135deg, #063B70, #0a5099);
+        padding: 1.5rem;
+        color: white;
+        text-align: center;
+    }
+    .sd-sidebar-body { padding: 1.5rem; }
+    .sd-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+    .sd-step-num {
+        flex-shrink: 0;
+        width: 32px; height: 32px;
+        background: linear-gradient(135deg, #063B70, #08BFE8);
+        color: white;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 13px; font-weight: 700;
+    }
+    .sd-cta-btn {
+        display: block;
+        width: 100%;
+        background: linear-gradient(135deg, #063B70, #08BFE8);
+        color: #ffffff;
+        text-align: center;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        padding: 0.9rem 1.5rem;
+        border-radius: 10px;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        margin-top: 1.5rem;
+    }
+    .sd-cta-btn:hover {
+        background: linear-gradient(135deg, #08BFE8, #063B70);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(8,191,232,0.35);
+        color: #ffffff;
+        text-decoration: none;
+    }
+    .sd-branch-box {
+        margin-top: 1.5rem;
+        background: #f0f7ff;
+        border: 1px solid #d0e8f5;
+        border-radius: 10px;
+        padding: 1rem;
+    }
+    /* ===== Empty state ===== */
+    .sd-empty {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #9ca3af;
+    }
+    /* ===== Entrance animations ===== */
+    .sd-fade-up {
+        animation: sd-fadeUp 0.6s ease both;
+    }
+    @@keyframes sd-fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    .sd-fade-up:nth-child(1) { animation-delay: 0.05s; }
+    .sd-fade-up:nth-child(2) { animation-delay: 0.15s; }
+    .sd-fade-up:nth-child(3) { animation-delay: 0.25s; }
+</style>
+
+
+<!-- ════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════ -->
+<section class="sd-hero py-20" aria-label="Student discount hero">
+    <div class="container-custom relative z-10 text-center">
+
+        <div class="flex justify-center mb-6">
+            <!-- Badge: STUDENT DISCOUNT -->
+            <span class="sd-badge" id="sd-hero-badge">
+                <span class="sd-badge-dot"></span>
+                @Localizer["StudentDiscountBadge"]
+            </span>
+        </div>
+
+        <h1 class="text-white text-3xl md:text-5xl font-extrabold leading-tight mb-4 tracking-tight">
+            @Localizer["ExclusiveDiscountForStudents"]
+        </h1>
+
+        <!-- Subtitle: Simply bring your device to our store, show your valid student card, and enjoy your exclusive repair discount — no voucher needed. -->
+        <p class="text-white/75 text-base md:text-lg max-w-xl mx-auto mb-8 font-light">
+            @Localizer["ExclusiveDiscountSubtitle"]
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-8 text-white/90 text-sm font-medium">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5" style="color:#08BFE8;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                @Localizer["NoCouponNeeded"]
+            </div>
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5" style="color:#08BFE8;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                @Localizer["SameDayRepairs"]
+            </div>
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5" style="color:#08BFE8;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                </svg>
+                @Localizer["ValidStudentCardOnly"]
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     MAIN CONTENT AREA
+════════════════════════════════════════ -->
+<section class="py-14" style="background:#f8fafc;" aria-label="Student discount details">
+    <div class="container-custom">
+        <div class="sd-grid">
+
+            <!-- ── Left Column: Discount Content ── -->
+            <div>
+                @if (Model != null && Model.Any())
+                {
+                    int itemIndex = 0;
+                    foreach (var item in Model)
+                    {
+                        itemIndex++;
+                        <article class="sd-card sd-fade-up mb-6" id="sd-item-@item.Id" aria-label="Student discount entry @itemIndex">
+
+                            @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl.ToImageUrl()"
+                                     alt="Student discount image @itemIndex"
+                                     class="sd-item-image"
+                                     loading="lazy" />
+                            }
+
+                            @{
+                                var isSv = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("sv", StringComparison.OrdinalIgnoreCase);
+                                var localizedContent = isSv ? item.ContentSv : (!string.IsNullOrWhiteSpace(item.ContentEn) ? item.ContentEn : item.ContentSv);
+                            }
+                            <div class="sd-html-body">
+                                @Html.Raw(localizedContent ?? string.Empty)
+                            </div>
+
+                            @if (itemIndex < Model.Count())
+                            {
+                                <hr class="sd-divider" />
+                            }
+                        </article>
+                    }
+                }
+                else
+                {
+                    <div class="sd-card sd-empty" id="sd-no-discounts">
+                        <svg class="w-16 h-16 mx-auto mb-4 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                  d="M9 14l-4-4m0 0l4-4m-4 4h11a4 4 0 010 8H7"/>
+                        </svg>
+                        <p class="text-lg font-semibold mb-1">@Localizer["ComingSoonDiscounts"]</p>
+                        <p class="text-sm">@Localizer["ComingSoonDiscountsDesc"]</p>
+                    </div>
+                }
+            </div>
+
+            <!-- ── Right Column: Sticky How-To Card ── -->
+            <aside aria-label="How to claim student discount">
+                <div class="sd-sidebar-card" id="sd-how-to-card">
+
+                    <!-- Sidebar Header -->
+                    <div class="sd-sidebar-header">
+                        <div class="text-accent font-bold text-[11px] tracking-widest uppercase mb-2"
+                             style="color:#08BFE8;">
+                            @Localizer["HowItWorks"]
+                        </div>
+                        <h2 class="text-white text-xl font-extrabold">
+                            @Localizer["ThreeSimpleSteps"]
+                        </h2>
+                    </div>
+
+                    <!-- Steps -->
+                    <div class="sd-sidebar-body">
+                        <div class="sd-step" id="sd-step-1">
+                            <div class="sd-step-num">1</div>
+                            <div>
+                                <p class="font-semibold text-sm" style="color:#063B70;">@Localizer["Step1BringPhone"]</p>
+                                <p class="text-xs text-gray-500 mt-0.5">
+                                    @Localizer["Step1BringPhoneDesc"]
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="sd-step" id="sd-step-2">
+                            <div class="sd-step-num">2</div>
+                            <div>
+                                <p class="font-semibold text-sm" style="color:#063B70;">@Localizer["Step2ShowCard"]</p>
+                                <p class="text-xs text-gray-500 mt-0.5">
+                                    @Localizer["Step2ShowCardDesc"]
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="sd-step" id="sd-step-3">
+                            <div class="sd-step-num">3</div>
+                            <div>
+                                <p class="font-semibold text-sm" style="color:#063B70;">@Localizer["Step3PickUp"]</p>
+                                <p class="text-xs text-gray-500 mt-0.5">
+                                    @Localizer["Step3PickUpDesc"]
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- CTA Button -->
+                        <a asp-controller="Category" asp-action="Index"
+                           class="sd-cta-btn"
+                           id="sd-cta-repair-btn">
+                            &#128293; @Localizer["RepairYourPhoneNow"]
+                        </a>
+
+                        <!-- Branch Info -->
+                        <div class="sd-branch-box" id="sd-branch-info">
+                            <p class="text-xs font-bold uppercase tracking-wider mb-3"
+                               style="color:#063B70;">@Localizer["LundStore"]</p>
+                            <div class="flex items-start gap-2 text-sm text-gray-600 mb-2">
+                                <svg class="w-4 h-4 mt-0.5 flex-shrink-0" style="color:#08BFE8;"
+                                     fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                Klostergatan 9, 222 22 Lund
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <svg class="w-4 h-4 flex-shrink-0" style="color:#08BFE8;"
+                                     fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                                <a href="tel:+46700122333" class="hover:underline"
+                                   style="color:#063B70; font-weight:600;">
+                                    +46 070 0122 333
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>

@@ -1,211 +1,215 @@
+@model SPEEDYPHONEFIX.v2.Application.DTOs.Home.HomeViewModel
 @{
     ViewData["Title"] = "Home Page";
+    ViewData["SeoSection"] = "home";
 }
+@using Microsoft.AspNetCore.Mvc.Localization
+@using SPEEDYPHONEFIX.v2
+@inject IHtmlLocalizer<SharedResource> Localizer
 
 <!-- 1. Hero Section -->
-<section class="relative bg-primary pt-32 pb-40 flex items-center min-h-[650px] overflow-hidden">
+<section class="relative bg-[#063B70] py-28 sm:py-36 lg:py-44 flex items-center min-h-[680px] sm:min-h-[750px] lg:min-h-[820px] overflow-hidden" style="min-height: 80vh;">
     <div class="absolute inset-0 z-0">
-        <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Repair Background" class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-primary/70"></div>
+        <img src="~/images/hero-repair-bg.jpg" asp-append-version="true" alt="Repair Background" class="w-full h-full object-cover object-right sm:object-center" />
     </div>
     
-    <div class="container-custom relative z-10 w-full mt-10">
+    <div class="container-custom relative z-10 w-full py-8">
         <div class="max-w-2xl text-left">
-            <div class="text-accent font-bold tracking-[0.2em] uppercase text-[11px] mb-5 flex items-center gap-2">
-                FAST <span class="w-1 h-1 rounded-full bg-accent"></span> RELIABLE <span class="w-1 h-1 rounded-full bg-accent"></span> LOCAL
+            <div class="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm mb-4 sm:mb-6 flex items-center gap-2">
+                @Localizer["Fast"] <span class="w-1.5 h-1.5 rounded-full bg-accent"></span> @Localizer["Reliable"] <span class="w-1.5 h-1.5 rounded-full bg-accent"></span> @Localizer["Local"]
             </div>
-            <h1 class="text-white text-[52px] md:text-[60px] font-bold mb-6 leading-[1.1]">
-                Mobile &<br/>Electronics<br/>Repair in Lund
+            <h1 class="text-white text-3xl sm:text-5xl lg:text-6xl font-extrabold mb-5 sm:mb-7 leading-[1.15] tracking-tight drop-shadow-sm">
+                @Localizer["HeroTitle"]
             </h1>
-            <p class="text-white/80 text-lg md:text-xl mb-10 max-w-lg leading-relaxed">
-                30-minute repairs. Quality parts. Student discounts.<br/>We fix your device while you wait.
+            <p class="text-white/90 text-base sm:text-lg md:text-xl mb-8 sm:mb-12 max-w-xl leading-relaxed font-normal">
+                @Localizer["HeroSubtitle"]
             </p>
             <div class="flex flex-col sm:flex-row gap-4">
-                <a asp-controller="Product" asp-action="Index" class="bg-accent text-primary hover:bg-white px-8 py-3.5 rounded font-bold transition-all text-center">
-                    Book a Repair
+                <a asp-controller="Category" asp-action="Index" class="bg-accent text-[#063B70] hover:bg-white px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl font-bold transition-all text-center text-sm sm:text-base shadow-lg hover:shadow-xl hover:scale-105 transform">
+                    @Localizer["BookARepair"]
                 </a>
-                <a href="#services" class="bg-transparent border border-white text-white hover:bg-white hover:text-primary px-8 py-3.5 rounded font-bold transition-all text-center">
-                    Our Services
+                <a href="#services" class="bg-white/10 hover:bg-white hover:text-[#063B70] border-2 border-white/60 hover:border-white text-white px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl font-bold transition-all text-center text-sm sm:text-base backdrop-blur-sm">
+                    @Localizer["OurServices"]
                 </a>
             </div>
         </div>
     </div>
     
     <!-- Carousel Indicators -->
-    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex space-x-2.5 z-20">
-        <div class="w-2.5 h-2.5 rounded-full bg-white cursor-pointer"></div>
-        <div class="w-2.5 h-2.5 rounded-full bg-white/40 border border-transparent hover:bg-white transition-colors cursor-pointer"></div>
-        <div class="w-2.5 h-2.5 rounded-full bg-white/40 border border-transparent hover:bg-white transition-colors cursor-pointer"></div>
+    <div class="absolute bottom-6 sm:bottom-10 left-1/2 transform -translate-x-1/2 flex space-x-3 z-20">
+        <div class="w-3 h-3 rounded-full bg-accent shadow-sm cursor-pointer"></div>
+        <div class="w-3 h-3 rounded-full bg-white/40 hover:bg-white transition-colors cursor-pointer"></div>
+        <div class="w-3 h-3 rounded-full bg-white/40 hover:bg-white transition-colors cursor-pointer"></div>
     </div>
 </section>
 
-<!-- 2. Device Categories Strip -->
-<section class="bg-surface py-20 border-b border-border">
-    <div class="container-custom">
-        <h2 class="text-muted text-[11px] font-bold tracking-[0.2em] text-center mb-12 uppercase">WE REPAIR ALL TYPES OF DEVICES</h2>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 text-center max-w-5xl mx-auto">
-            <!-- Category Item 1 -->
-            <div class="group flex flex-col items-center cursor-pointer">
-                <div class="w-[84px] h-[84px] bg-white rounded-[20px] shadow-sm flex items-center justify-center mb-5 transition-all group-hover:shadow-md border border-transparent group-hover:border-accent">
-                    <svg class="w-9 h-9 transition-colors" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
-                        <rect x="6" y="2" width="12" height="20" rx="2" class="stroke-primary group-hover:stroke-accent transition-colors"/>
-                        <circle cx="12" cy="19" r="1" class="fill-primary group-hover:fill-accent transition-colors" stroke="none" />
-                        <path d="M11 5h2" class="stroke-primary group-hover:stroke-accent transition-colors" stroke-linecap="round"/>
-                    </svg>
-                </div>
-                <span class="text-[11px] font-bold text-primary tracking-wide uppercase">MOBILE PHONES</span>
-            </div>
-            <!-- Category Item 2 -->
-            <div class="group flex flex-col items-center cursor-pointer">
-                <div class="w-[84px] h-[84px] bg-white rounded-[20px] shadow-sm flex items-center justify-center mb-5 transition-all group-hover:shadow-md border border-transparent group-hover:border-accent">
-                    <svg class="w-10 h-10 transition-colors" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
-                        <rect x="4" y="6" width="16" height="10" rx="1" class="stroke-primary group-hover:stroke-accent transition-colors"/>
-                        <path d="M2 17h20v1a1 1 0 01-1 1H3a1 1 0 01-1-1v-1z" class="stroke-primary group-hover:stroke-accent transition-colors"/>
-                    </svg>
-                </div>
-                <span class="text-[11px] font-bold text-primary tracking-wide uppercase">MACBOOK</span>
-            </div>
-            <!-- Category Item 3 -->
-            <div class="group flex flex-col items-center cursor-pointer">
-                <div class="w-[84px] h-[84px] bg-white rounded-[20px] shadow-sm flex items-center justify-center mb-5 transition-all group-hover:shadow-md border border-transparent group-hover:border-accent">
-                    <svg class="w-10 h-10 transition-colors" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
-                        <rect x="3" y="3" width="18" height="12" rx="1" class="stroke-primary group-hover:stroke-accent transition-colors"/>
-                        <path d="M9 21h6m-3-6v6" class="stroke-primary group-hover:stroke-accent transition-colors" stroke-linecap="round"/>
-                    </svg>
-                </div>
-                <span class="text-[11px] font-bold text-primary tracking-wide uppercase">COMPUTERS</span>
-            </div>
-            <!-- Category Item 4 -->
-            <div class="group flex flex-col items-center cursor-pointer">
-                <div class="w-[84px] h-[84px] bg-white rounded-[20px] shadow-sm flex items-center justify-center mb-5 transition-all group-hover:shadow-md border border-transparent group-hover:border-accent">
-                    <svg class="w-9 h-9 transition-colors" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
-                        <rect x="4" y="2" width="16" height="20" rx="2" class="stroke-primary group-hover:stroke-accent transition-colors"/>
-                        <circle cx="12" cy="18" r="1.5" class="fill-primary group-hover:fill-accent transition-colors" stroke="none"/>
-                    </svg>
-                </div>
-                <span class="text-[11px] font-bold text-primary tracking-wide uppercase">TABLETS</span>
-            </div>
-            <!-- Category Item 5 -->
-            <div class="group flex flex-col items-center cursor-pointer">
-                <div class="w-[84px] h-[84px] bg-white rounded-[20px] shadow-sm flex items-center justify-center mb-5 transition-all group-hover:shadow-md border border-transparent group-hover:border-accent">
-                    <svg class="w-10 h-10 transition-colors" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
-                        <rect x="2" y="3" width="20" height="13" rx="1.5" class="stroke-primary group-hover:stroke-accent transition-colors"/>
-                        <path d="M9 22h6m-4-6l-1 6m3-6l1 6" class="stroke-primary group-hover:stroke-accent transition-colors" stroke-linecap="round"/>
-                    </svg>
-                </div>
-                <span class="text-[11px] font-bold text-primary tracking-wide uppercase">IMAC</span>
-            </div>
-            <!-- Category Item 6 -->
-            <div class="group flex flex-col items-center cursor-pointer">
-                <div class="w-[84px] h-[84px] bg-white rounded-[20px] shadow-sm flex items-center justify-center mb-5 transition-all group-hover:shadow-md border border-transparent group-hover:border-accent">
-                    <svg class="w-10 h-10 transition-colors" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
-                        <rect x="2" y="7" width="20" height="10" rx="5" class="stroke-primary group-hover:stroke-accent transition-colors"/>
-                        <path d="M7 10v4m-2-2h4" class="stroke-primary group-hover:stroke-accent transition-colors" stroke-linecap="round"/>
-                        <circle cx="16" cy="13" r="1" class="fill-primary group-hover:fill-accent transition-colors" stroke="none"/>
-                        <circle cx="18" cy="11" r="1" class="fill-primary group-hover:fill-accent transition-colors" stroke="none"/>
-                    </svg>
-                </div>
-                <span class="text-[11px] font-bold text-primary tracking-wide uppercase">GAME CONSOLES</span>
+<!-- 2. Device Categories Strip (Dynamic Layout Management) -->
+@if (Model?.WeRepairs != null && Model.WeRepairs.Any())
+{
+    var repairList = Model.WeRepairs.ToList();
+    var totalRepairs = repairList.Count;
+
+    // Smart responsive layout based on item count:
+    // - 2 or 3 items: Centered horizontally with balanced spacing
+    // - 4 items: 4-column balanced grid
+    // - 6 items: Exactly 2 rows of 3 items (3 per row)
+    // - Other counts: Flex centered wrapping
+    string layoutClass = totalRepairs switch
+    {
+        1 => "flex justify-center max-w-sm mx-auto",
+        2 => "flex flex-wrap justify-center gap-8 sm:gap-14 max-w-2xl mx-auto",
+        3 => "flex flex-wrap justify-center gap-6 sm:gap-10 md:gap-14 max-w-4xl mx-auto",
+        4 => "grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 max-w-4xl mx-auto justify-items-center",
+        6 => "grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-10 max-w-3xl sm:max-w-4xl mx-auto justify-items-center",
+        _ => "flex flex-wrap justify-center gap-6 sm:gap-8 max-w-5xl mx-auto"
+    };
+
+    <section class="bg-surface py-14 sm:py-16 md:py-20 border-b border-border">
+        <div class="container-custom">
+            <h2 class="text-muted text-xs sm:text-sm font-bold tracking-[0.2em] text-center mb-8 sm:mb-12 uppercase px-4">
+                @Localizer["WeRepairAllTypesOfDevices"]
+            </h2>
+
+            <div class="@layoutClass">
+                @foreach (var item in repairList)
+                {
+                    <a asp-controller="WeRepair" asp-action="Details" asp-route-slug="@item.Slug" class="group flex flex-col items-center cursor-pointer p-2 w-28 sm:w-36 md:w-40 transition-transform">
+                        <!-- Larger, high-contrast white rounded card -->
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36 bg-white rounded-2xl sm:rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] group-hover:shadow-lg flex items-center justify-center mb-3 sm:mb-4 transition-all group-hover:scale-105 border border-transparent group-hover:border-accent p-4 sm:p-6 overflow-hidden">
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl.ToImageUrl()" alt="@item.LocalizedTitle" class="w-14 h-14 sm:w-20 sm:h-20 md:w-24 md:h-24 object-contain group-hover:scale-110 transition-transform duration-300" />
+                            }
+                            else
+                            {
+                                <svg class="w-10 h-10 sm:w-14 sm:h-14 stroke-primary group-hover:stroke-accent transition-colors" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                                    <rect x="6" y="2" width="12" height="20" rx="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="19" r="1" fill="currentColor"/>
+                                </svg>
+                            }
+                        </div>
+                        <!-- Bold uppercase title with clear hover accent -->
+                        <span class="text-xs sm:text-sm font-bold text-primary tracking-wider uppercase text-center line-clamp-1 group-hover:text-accent transition-colors">
+                            @item.LocalizedTitle
+                        </span>
+                    </a>
+                }
             </div>
         </div>
-    </div>
-</section>
+    </section>
+}
 
 <!-- 3. Our Services Section -->
-<section id="services" class="bg-white section-pad">
+<section id="services" class="bg-white py-12 sm:py-16 md:py-20">
     <div class="container-custom">
-        <div class="flex flex-col sm:flex-row justify-between items-center mb-10">
-            <h2 class="mb-0">Our Services</h2>
-            <a href="#" class="text-primary font-semibold hover:text-accent flex items-center gap-2 mt-4 sm:mt-0 transition-colors text-sm tracking-wide">
-                See All Services
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-8 sm:mb-10">
+            <h2 class="text-2xl sm:text-3xl font-bold text-primary mb-0">@Localizer["OurServices"]</h2>
+            <a href="#" class="text-primary font-semibold hover:text-accent flex items-center gap-2 transition-colors text-xs sm:text-sm tracking-wide">
+                @Localizer["SeeAllServices"]
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                 </svg>
             </a>
         </div>
         
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <a href="#" class="service-card group">
-                <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80" alt="Mac and PC repair" class="service-card-img" />
-                <div class="service-card-overlay">
-                    <h3 class="text-white text-xl font-bold mb-0">Mac and PC repair</h3>
-                </div>
-            </a>
-            <a href="#" class="service-card group">
-                <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=600&q=80" alt="Game console repair" class="service-card-img" />
-                <div class="service-card-overlay">
-                    <h3 class="text-white text-xl font-bold mb-0">Game console repair</h3>
-                </div>
-            </a>
-            <a href="#" class="service-card group">
-                <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=600&q=80" alt="WiFi problem" class="service-card-img" />
-                <div class="service-card-overlay">
-                    <h3 class="text-white text-xl font-bold mb-0">WiFi problems</h3>
-                </div>
-            </a>
-            <a href="#" class="service-card group">
-                <img src="https://images.unsplash.com/photo-1590499690184-f2a8936ef11d?auto=format&fit=crop&w=600&q=80" alt="Water damage" class="service-card-img" />
-                <div class="service-card-overlay">
-                    <h3 class="text-white text-xl font-bold mb-0">Water damage</h3>
-                </div>
-            </a>
-            <a href="#" class="service-card group">
-                <img src="https://images.unsplash.com/photo-1526406915894-7bcd65f60845?auto=format&fit=crop&w=600&q=80" alt="Unlocking" class="service-card-img" />
-                <div class="service-card-overlay">
-                    <h3 class="text-white text-xl font-bold mb-0">Unlocking</h3>
-                </div>
-            </a>
-            <a href="#" class="service-card group">
-                <img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=600&q=80" alt="Screen repair" class="service-card-img" />
-                <div class="service-card-overlay">
-                    <h3 class="text-white text-xl font-bold mb-0">Screen repair</h3>
-                </div>
-            </a>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            @if (Model?.Services != null && Model.Services.Any())
+            {
+                foreach (var service in Model.Services)
+                {
+                    <a asp-controller="Services" asp-action="Details" asp-route-slug="@service.Slug" class="service-card group w-full block">
+                        <img src="@(!string.IsNullOrWhiteSpace(service.ImageUrl) ? service.ImageUrl.ToImageUrl() : "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80")" 
+                             alt="@service.LocalizedTitle" class="service-card-img w-full h-full object-cover" />
+                        <div class="service-card-overlay p-4 sm:p-6">
+                            <h3 class="text-white text-lg sm:text-xl font-bold mb-0">@service.LocalizedTitle</h3>
+                        </div>
+                    </a>
+                }
+            }
+            else
+            {
+                <a href="#" class="service-card group w-full">
+                    <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80" alt="Mac and PC repair" class="service-card-img w-full h-full object-cover" />
+                    <div class="service-card-overlay p-4 sm:p-6">
+                        <h3 class="text-white text-lg sm:text-xl font-bold mb-0">@Localizer["ServiceMacAndPcRepair"]</h3>
+                    </div>
+                </a>
+                <a href="#" class="service-card group w-full">
+                    <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=600&q=80" alt="Game console repair" class="service-card-img w-full h-full object-cover" />
+                    <div class="service-card-overlay p-4 sm:p-6">
+                        <h3 class="text-white text-lg sm:text-xl font-bold mb-0">@Localizer["ServiceGameConsoleRepair"]</h3>
+                    </div>
+                </a>
+                <a href="#" class="service-card group w-full">
+                    <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=600&q=80" alt="WiFi problem" class="service-card-img w-full h-full object-cover" />
+                    <div class="service-card-overlay p-4 sm:p-6">
+                        <h3 class="text-white text-lg sm:text-xl font-bold mb-0">@Localizer["ServiceWifiProblems"]</h3>
+                    </div>
+                </a>
+                <a href="#" class="service-card group w-full">
+                    <img src="https://images.unsplash.com/photo-1590499690184-f2a8936ef11d?auto=format&fit=crop&w=600&q=80" alt="Water damage" class="service-card-img w-full h-full object-cover" />
+                    <div class="service-card-overlay p-4 sm:p-6">
+                        <h3 class="text-white text-lg sm:text-xl font-bold mb-0">@Localizer["ServiceWaterDamage"]</h3>
+                    </div>
+                </a>
+                <a href="#" class="service-card group w-full">
+                    <img src="https://images.unsplash.com/photo-1526406915894-7bcd65f60845?auto=format&fit=crop&w=600&q=80" alt="Unlocking" class="service-card-img w-full h-full object-cover" />
+                    <div class="service-card-overlay p-4 sm:p-6">
+                        <h3 class="text-white text-lg sm:text-xl font-bold mb-0">@Localizer["ServiceUnlocking"]</h3>
+                    </div>
+                </a>
+                <a href="#" class="service-card group w-full">
+                    <img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=600&q=80" alt="Screen repair" class="service-card-img w-full h-full object-cover" />
+                    <div class="service-card-overlay p-4 sm:p-6">
+                        <h3 class="text-white text-lg sm:text-xl font-bold mb-0">@Localizer["ServiceScreenRepair"]</h3>
+                    </div>
+                </a>
+            }
         </div>
     </div>
 </section>
 
 <!-- 4. Why Choose Us Section -->
-<section class="bg-surface section-pad border-y border-border">
+<section class="bg-surface py-12 sm:py-16 md:py-20 border-y border-border">
     <div class="container-custom text-center">
-        <h2 class="mb-12 uppercase tracking-wide">WHY CHOOSE US?</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold text-primary mb-8 sm:mb-12 uppercase tracking-wide">@Localizer["WhyChooseUs"]</h2>
         
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="card-interactive flex flex-col items-start text-left p-8 border-none">
-                <svg class="w-10 h-10 mb-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <div class="card-interactive flex flex-col items-start text-left p-6 sm:p-8 border-none">
+                <svg class="w-8 h-8 sm:w-10 sm:h-10 mb-4 sm:mb-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
                     <circle cx="12" cy="9" r="6" class="stroke-primary" />
                     <path class="stroke-accent" stroke-linecap="round" stroke-linejoin="round" d="M8.5 14L7 22l5-3 5 3-1.5-8" />
                     <path class="fill-accent stroke-accent" stroke-linejoin="round" d="M12 6l1 2h2l-1.5 1.5.5 2-2-1-2 1 .5-2L9 8h2z" />
                 </svg>
-                <h3 class="text-[16px] uppercase tracking-wide mb-3">QUALITY GUARANTEE</h3>
-                <p class="text-muted text-sm leading-relaxed">
-                    We only use high-quality parts, giving you a peace of mind with a solid warranty on all our repairs.
+                <h3 class="text-sm sm:text-[16px] font-bold text-primary uppercase tracking-wide mb-2 sm:mb-3">@Localizer["QualityGuarantee"]</h3>
+                <p class="text-muted text-xs sm:text-sm leading-relaxed mb-0">
+                    @Localizer["QualityGuaranteeDesc"]
                 </p>
             </div>
             
-            <div class="card-interactive flex flex-col items-start text-left p-8 border-none">
-                <svg class="w-10 h-10 mb-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+            <div class="card-interactive flex flex-col items-start text-left p-6 sm:p-8 border-none">
+                <svg class="w-8 h-8 sm:w-10 sm:h-10 mb-4 sm:mb-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
                     <rect x="3" y="8" width="18" height="12" rx="2" class="stroke-primary" />
                     <path class="stroke-accent" stroke-linecap="round" stroke-linejoin="round" d="M8 8V5a2 2 0 012-2h4a2 2 0 012 2v3" />
                     <rect x="10" y="11" width="4" height="2" rx="1" class="fill-accent stroke-accent" />
                 </svg>
-                <h3 class="text-[16px] uppercase tracking-wide mb-3">EXPRESS SERVICE</h3>
-                <p class="text-muted text-sm leading-relaxed">
-                    Time is precious. The majority of our repairs are completed on the spot in under 30 minutes!
+                <h3 class="text-sm sm:text-[16px] font-bold text-primary uppercase tracking-wide mb-2 sm:mb-3">@Localizer["ExpressService"]</h3>
+                <p class="text-muted text-xs sm:text-sm leading-relaxed mb-0">
+                    @Localizer["ExpressServiceDesc"]
                 </p>
             </div>
             
-            <div class="card-interactive flex flex-col items-start text-left p-8 border-none">
-                <svg class="w-10 h-10 mb-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+            <div class="card-interactive flex flex-col items-start text-left p-6 sm:p-8 border-none">
+                <svg class="w-8 h-8 sm:w-10 sm:h-10 mb-4 sm:mb-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
                     <path class="stroke-primary" stroke-linecap="round" stroke-linejoin="round" d="M21 13a9 9 0 10-18 0" />
                     <rect x="2" y="12" width="3" height="6" rx="1.5" class="fill-accent stroke-accent" />
                     <rect x="19" y="12" width="3" height="6" rx="1.5" class="fill-accent stroke-accent" />
                     <path class="stroke-accent" stroke-linecap="round" stroke-linejoin="round" d="M19 16c0 1.5-1 3-3 3h-2" />
                     <circle cx="14" cy="19" r="1.5" class="fill-accent" />
                 </svg>
-                <h3 class="text-[16px] uppercase tracking-wide mb-3">CUSTOMER SERVICE</h3>
-                <p class="text-muted text-sm leading-relaxed">
-                    Friendly, professional, and here to help. Our team provides top-notch support before, during, and after repair.
+                <h3 class="text-sm sm:text-[16px] font-bold text-primary uppercase tracking-wide mb-2 sm:mb-3">@Localizer["CustomerService"]</h3>
+                <p class="text-muted text-xs sm:text-sm leading-relaxed mb-0">
+                    @Localizer["CustomerServiceDesc"]
                 </p>
             </div>
         </div>
@@ -213,122 +217,322 @@
 </section>
 
 <!-- 5. Repair Services & Tips Section -->
-<section class="bg-white section-pad">
+<section class="bg-white py-12 sm:py-16 md:py-20">
     <div class="container-custom">
-        <div class="flex flex-col sm:flex-row justify-between items-center mb-10">
-            <h2 class="mb-0">Repair Services &amp; Tips</h2>
-            <a href="#" class="text-primary font-semibold hover:text-accent flex items-center gap-2 mt-4 sm:mt-0 transition-colors text-sm tracking-wide">
-                SEE ALL TIPS
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-8 sm:mb-10">
+            <h2 class="text-2xl sm:text-3xl font-bold text-primary mb-0">@Localizer["RepairServicesAndTips"]</h2>
+            <a href="#" class="text-primary font-semibold hover:text-accent flex items-center gap-2 transition-colors text-xs sm:text-sm tracking-wide">
+                @Localizer["SeeAllTips"]
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                 </svg>
             </a>
         </div>
         
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <article class="flex flex-col h-full rounded-xl overflow-hidden border border-border shadow-sm hover:shadow-md transition-shadow">
-                <img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=600&q=80" alt="Tip 1" class="w-full aspect-[4/3] object-cover" />
-                <div class="p-6 flex flex-col flex-grow">
-                    <h3 class="text-[17px] leading-tight mb-3 hover:text-accent transition-colors"><a href="#">Easily Sell Your iPhone in 1 Minute - Fast Payment &amp; Free Shipping</a></h3>
-                    <p class="text-muted text-[13px] mb-4 line-clamp-3">Ready to upgrade? Learn how to safely clear your data and get the best value for your used device effortlessly.</p>
-                    <a href="#" class="mt-auto text-primary text-xs font-bold hover:text-accent flex items-center gap-1">
-                        READ MORE 
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
-                    </a>
+        <!-- Uniform 3-Column Grid on Tablet and Desktop -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Tip 1 -->
+            <article class="flex flex-col h-full bg-white rounded-2xl overflow-hidden border border-border shadow-sm hover:shadow-lg transition-all group">
+                <div class="w-full h-48 sm:h-52 overflow-hidden bg-surface relative flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=600&q=80" alt="Tip 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                </div>
+                <div class="p-6 flex flex-col flex-grow justify-between">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-primary leading-snug mb-2 group-hover:text-accent transition-colors line-clamp-2 min-h-[44px]">
+                            <a href="#">@Localizer["Tip1Title"]</a>
+                        </h3>
+                        <p class="text-muted text-xs sm:text-sm leading-relaxed mb-6 line-clamp-3 min-h-[60px]">
+                            @Localizer["Tip1Excerpt"]
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-100 mt-auto">
+                        <a href="#" class="text-primary text-xs sm:text-sm font-bold group-hover:text-accent flex items-center gap-1.5 transition-colors">
+                            <span>@Localizer["ReadMore"]</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                        </a>
+                    </div>
                 </div>
             </article>
             
-            <article class="flex flex-col h-full rounded-xl overflow-hidden border border-border shadow-sm hover:shadow-md transition-shadow">
-                <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=80" alt="Tip 2" class="w-full aspect-[4/3] object-cover" />
-                <div class="p-6 flex flex-col flex-grow">
-                    <h3 class="text-[17px] leading-tight mb-3 hover:text-accent transition-colors"><a href="#">Fixing iPhone Not Used: A Comprehensive Guide</a></h3>
-                    <p class="text-muted text-[13px] mb-4 line-clamp-3">Is your phone disabled or locked out? Follow these essential steps without losing your data and get it working again.</p>
-                    <a href="#" class="mt-auto text-primary text-xs font-bold hover:text-accent flex items-center gap-1">
-                        READ MORE 
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
-                    </a>
+            <!-- Tip 2 -->
+            <article class="flex flex-col h-full bg-white rounded-2xl overflow-hidden border border-border shadow-sm hover:shadow-lg transition-all group">
+                <div class="w-full h-48 sm:h-52 overflow-hidden bg-surface relative flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=80" alt="Tip 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                </div>
+                <div class="p-6 flex flex-col flex-grow justify-between">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-primary leading-snug mb-2 group-hover:text-accent transition-colors line-clamp-2 min-h-[44px]">
+                            <a href="#">@Localizer["Tip2Title"]</a>
+                        </h3>
+                        <p class="text-muted text-xs sm:text-sm leading-relaxed mb-6 line-clamp-3 min-h-[60px]">
+                            @Localizer["Tip2Excerpt"]
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-100 mt-auto">
+                        <a href="#" class="text-primary text-xs sm:text-sm font-bold group-hover:text-accent flex items-center gap-1.5 transition-colors">
+                            <span>@Localizer["ReadMore"]</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                        </a>
+                    </div>
                 </div>
             </article>
             
-            <article class="flex flex-col h-full rounded-xl overflow-hidden border border-border shadow-sm hover:shadow-md transition-shadow">
-                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" alt="Tip 3" class="w-full aspect-[4/3] object-cover" />
-                <div class="p-6 flex flex-col flex-grow">
-                    <h3 class="text-[17px] leading-tight mb-3 hover:text-accent transition-colors"><a href="#">How Long Will It Take to Repair Phone in Lund?</a></h3>
-                    <p class="text-muted text-[13px] mb-4 line-clamp-3">You shouldn't have to wait days for a simple screen fix. Find out our exact turn-around times for various common repairs.</p>
-                    <a href="#" class="mt-auto text-primary text-xs font-bold hover:text-accent flex items-center gap-1">
-                        READ MORE 
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
-                    </a>
+            <!-- Tip 3 -->
+            <article class="flex flex-col h-full bg-white rounded-2xl overflow-hidden border border-border shadow-sm hover:shadow-lg transition-all group">
+                <div class="w-full h-48 sm:h-52 overflow-hidden bg-surface relative flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" alt="Tip 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                </div>
+                <div class="p-6 flex flex-col flex-grow justify-between">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-primary leading-snug mb-2 group-hover:text-accent transition-colors line-clamp-2 min-h-[44px]">
+                            <a href="#">@Localizer["Tip3Title"]</a>
+                        </h3>
+                        <p class="text-muted text-xs sm:text-sm leading-relaxed mb-6 line-clamp-3 min-h-[60px]">
+                            @Localizer["Tip3Excerpt"]
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-100 mt-auto">
+                        <a href="#" class="text-primary text-xs sm:text-sm font-bold group-hover:text-accent flex items-center gap-1.5 transition-colors">
+                            <span>@Localizer["ReadMore"]</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                        </a>
+                    </div>
                 </div>
             </article>
         </div>
     </div>
 </section>
 
-<!-- 6. Looking For Reviews Section -->
-<section class="bg-surface section-pad border-y border-border">
-    <div class="container-custom text-center">
-        <h2 class="mb-6 uppercase tracking-wide">LOOKING FOR REVIEWS?</h2>
-        <a href="#" class="btn-primary mb-12 shadow-md">Leave a Review</a>
-        
-        <div class="bg-white rounded-xl shadow-card border border-border p-8 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-border text-center">
-            
-            <div class="py-4 md:py-0 flex flex-col items-center justify-center">
-                <div class="flex text-orange-400 mb-2">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                </div>
-                <div class="text-xs text-primary font-bold mb-0.5">Google Reviews</div>
-                <div class="text-xl font-bold text-primary">145</div>
+<!-- 6. Customer Testimonials & Reviews Section -->
+<section id="reviews" class="py-16 bg-slate-50 border-y border-border">
+    <div class="container-custom max-w-6xl mx-auto px-4 sm:px-6">
+
+        <!-- 1. Bold Section Heading -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-eyebrow">REVIEWS & TESTIMONIALS</span>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-primary tracking-tight mt-1">
+                Here is what our customers say
+            </h2>
+            <p class="text-muted text-sm sm:text-base mt-2">
+                Real feedback from real customers across Lund and Skåne who trusted us with their devices.
+            </p>
+        </div>
+
+        <!-- Restored Trustmary Reviews Carousel -->
+        <div class="w-full min-h-[150px] flex justify-center">
+            <script src="https://widget.trustmary.com/JlFNPa4fd"></script>
+            <script>
+            (function (w,d,s,o,r,js,fjs) {
+              w[r]=w[r]||function() {(w[r].q = w[r].q || []).push(arguments)}
+              w[r]('app', 'zQjfL2Cmi4');
+              if(d.getElementById(o)) return;
+              js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
+              js.id = o; js.src = 'https://embed.trustmary.com/embed.js';
+              js.async = 1; fjs.parentNode.insertBefore(js, fjs);
+            }(window, document, 'script', 'trustmary-embed', 'tmary'));
+            </script>
+        </div>
+
+        @* Local Reviews & Testimonials Feature (Preserved for future re-activation)
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="max-w-4xl mx-auto mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-3">
+                <svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>@TempData["SuccessMessage"]</span>
             </div>
-            
-            <div class="py-4 md:py-0 flex flex-col items-center justify-center">
-                <div class="flex text-orange-400 mb-2">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    <!-- Repeat for 4 more stars -->
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        }
+
+        <!-- 2. Summary Header Card -->
+        <div class="max-w-4xl mx-auto mb-10 p-6 sm:p-8 bg-white rounded-2xl shadow-sm border border-border flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- Left / Overall Rating Side -->
+            <div class="flex items-center gap-5">
+                <div class="flex items-baseline gap-1">
+                    <span class="text-4xl sm:text-5xl font-black text-primary tracking-tight">
+                        @((Model?.AverageRating ?? 5.0) > 0 ? (Model?.AverageRating ?? 5.0).ToString("0.0") : "5.0")
+                    </span>
+                    <span class="text-lg text-muted font-bold">/ 5</span>
                 </div>
-                <div class="text-xs text-primary font-bold mb-0.5">Trustpilot</div>
-                <div class="text-xl font-bold text-primary">4.3</div>
-            </div>
-            
-            <div class="py-4 md:py-0 flex flex-col items-center justify-center">
-                <div class="flex text-orange-400 mb-2">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    <!-- Repeat for 4 more stars -->
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <div>
+                    <!-- 5-Star Row -->
+                    <div class="flex items-center gap-1 text-amber-400 mb-1">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            if (i <= Math.Round(Model?.AverageRating ?? 5.0))
+                            {
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            }
+                            else
+                            {
+                                <svg class="w-5 h-5 text-slate-200 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            }
+                        }
+                    </div>
+                    <p class="text-xs sm:text-sm text-muted">
+                        Based on <strong class="text-primary font-bold">@(Model?.TotalReviewsCount ?? 0) verified reviews</strong>
+                    </p>
                 </div>
-                <div class="text-xs text-primary font-bold mb-0.5">Facebook</div>
-                <div class="text-xl font-bold text-primary">1.8k</div>
             </div>
 
-            <div class="py-4 md:py-0 flex flex-col items-center justify-center text-muted font-medium text-sm">
-                More...
+            <!-- Right / Write a Review CTA Button -->
+            <div class="flex items-center gap-3 w-full md:w-auto">
+                <a asp-controller="Review" asp-action="Write"
+                   class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                    <span>Write a review</span>
+                </a>
             </div>
-            
         </div>
+
+        <!-- 3. Responsive Testimonial Carousel -->
+        <div class="relative group/carousel">
+            <!-- Navigation Arrows -->
+            <button type="button" id="carouselPrevBtn" aria-label="Previous review"
+                    class="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-border shadow-md flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all duration-200 focus:outline-none disabled:opacity-30 disabled:pointer-events-none">
+                <svg class="w-5 h-5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+
+            <button type="button" id="carouselNextBtn" aria-label="Next review"
+                    class="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-border shadow-md flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all duration-200 focus:outline-none disabled:opacity-30 disabled:pointer-events-none">
+                <svg class="w-5 h-5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+
+            <style>
+                #carouselTrack {
+                    scrollbar-width: none;
+                    -ms-overflow-style: none;
+                }
+                #carouselTrack::-webkit-scrollbar {
+                    display: none;
+                }
+            </style>
+
+            <!-- Carousel Viewport & Track -->
+            <div id="carouselTrack" class="flex gap-6 overflow-x-auto scroll-smooth py-2 px-1 snap-x snap-mandatory">
+                @if (Model?.Reviews != null && Model.Reviews.Any())
+                {
+                    @foreach (var review in Model.Reviews)
+                    {
+                        <!-- Centered Testimonial Card (Desktop: 3 per view, Tablet: 2 per view, Mobile: 1 per view) -->
+                        <div class="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 snap-start bg-white rounded-2xl border border-border p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col items-center text-center justify-between">
+                            <div class="flex flex-col items-center w-full">
+                                <!-- a) Circular avatar or initials badge centered at the top -->
+                                @if (!string.IsNullOrWhiteSpace(review.AvatarUrl))
+                                {
+                                    <img src="@review.AvatarUrl.ToImageUrl()" alt="@review.CustomerName" class="w-14 h-14 rounded-full object-cover border-2 border-slate-100 shadow-xs mb-3" />
+                                }
+                                else
+                                {
+                                    <div class="w-14 h-14 rounded-full bg-primary/10 text-primary font-bold text-base flex items-center justify-center shrink-0 border border-primary/20 mb-3 shadow-xs">
+                                        @review.Initials
+                                    </div>
+                                }
+
+                                <!-- b) Reviewer name centered below in accent/slate-blue bold text, with optional City directly underneath -->
+                                <h4 class="font-bold text-slate-800 text-base sm:text-lg leading-tight">@review.CustomerName</h4>
+                                @if (!string.IsNullOrWhiteSpace(review.City))
+                                {
+                                    <span class="text-xs text-muted block mt-0.5 font-medium">@review.City</span>
+                                }
+
+                                <!-- c) 5-star icons + TimeAgo together on one centered horizontal row -->
+                                <div class="flex items-center justify-center gap-1.5 mt-2.5 mb-4">
+                                    <div class="flex items-center gap-0.5 text-amber-400">
+                                        @for (int s = 1; s <= 5; s++)
+                                        {
+                                            if (s <= review.Rating)
+                                            {
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                            }
+                                            else
+                                            {
+                                                <svg class="w-4 h-4 text-slate-200 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                            }
+                                        }
+                                    </div>
+                                    <span class="text-[11px] text-muted font-medium ml-1">@review.TimeAgo</span>
+                                </div>
+
+                                <!-- d) Review comment centered below with balanced height -->
+                                <p class="text-content text-sm sm:text-base leading-relaxed italic line-clamp-4 mb-4">
+                                    "@review.Comment"
+                                </p>
+                            </div>
+
+                            <!-- Verified Badge -->
+                            @if (review.IsVerified)
+                            {
+                                <div class="pt-3 border-t border-slate-100 w-full flex items-center justify-center gap-1.5 text-emerald-700 text-xs font-semibold">
+                                    <svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    <span>Verified Customer</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+        *@
     </div>
 </section>
+
+@* Local Vanilla JS Carousel Logic (Zero external dependencies)
+<!-- Vanilla JS Carousel Logic (Zero external dependencies) -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const track = document.getElementById('carouselTrack');
+        const prevBtn = document.getElementById('carouselPrevBtn');
+        const nextBtn = document.getElementById('carouselNextBtn');
+
+        if (!track || !prevBtn || !nextBtn) return;
+
+        function updateArrowStates() {
+            const scrollLeft = Math.ceil(track.scrollLeft);
+            const maxScroll = track.scrollWidth - track.clientWidth;
+            prevBtn.disabled = scrollLeft <= 5;
+            nextBtn.disabled = scrollLeft >= maxScroll - 5;
+        }
+
+        function getScrollStep() {
+            const firstCard = track.querySelector('div');
+            if (!firstCard) return 320;
+            return firstCard.offsetWidth + 24; // card width + 24px gap
+        }
+
+        prevBtn.addEventListener('click', function () {
+            track.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+        });
+
+        nextBtn.addEventListener('click', function () {
+            track.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+        });
+
+        track.addEventListener('scroll', updateArrowStates, { passive: true });
+        window.addEventListener('resize', updateArrowStates);
+        updateArrowStates();
+    });
+</script>
+*@
 
 <!-- 7. Popular Brands Section -->
-<section class="bg-white py-16 overflow-hidden">
+<section class="bg-white py-12 sm:py-16 overflow-hidden">
     <div class="container-custom relative">
-        <h2 class="text-sm font-bold tracking-widest uppercase text-primary mb-10 text-center">WE FIX ALL THE POPULAR BRANDS</h2>
+        <h2 class="text-xs sm:text-sm font-bold tracking-widest uppercase text-primary mb-8 sm:mb-10 text-center px-4">@Localizer["WeFixAllPopularBrands"]</h2>
         <div class="flex overflow-hidden relative w-full mask-image-fade">
             <div class="animate-marquee min-w-[200%] flex">
-                <div class="flex items-center justify-around w-1/2 shrink-0 gap-16 pr-16 text-muted font-bold text-xl uppercase tracking-wider opacity-60">
+                <div class="flex items-center justify-around w-1/2 shrink-0 gap-8 sm:gap-12 md:gap-16 pr-8 sm:pr-12 md:pr-16 text-muted font-bold text-base sm:text-lg md:text-xl uppercase tracking-wider opacity-60">
                     <span>SIEMENS</span><span>FUJITSU</span><span>SAMSUNG</span><span>DELL</span><span>PANASONIC</span><span>ASUS</span><span>LG</span><span>ACER</span>
                 </div>
-                <div class="flex items-center justify-around w-1/2 shrink-0 gap-16 pr-16 text-muted font-bold text-xl uppercase tracking-wider opacity-60">
+                <div class="flex items-center justify-around w-1/2 shrink-0 gap-8 sm:gap-12 md:gap-16 pr-8 sm:pr-12 md:pr-16 text-muted font-bold text-base sm:text-lg md:text-xl uppercase tracking-wider opacity-60">
                     <span>SIEMENS</span><span>FUJITSU</span><span>SAMSUNG</span><span>DELL</span><span>PANASONIC</span><span>ASUS</span><span>LG</span><span>ACER</span>
                 </div>
             </div>

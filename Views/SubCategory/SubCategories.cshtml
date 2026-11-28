@@ -1,0 +1,194 @@
+@model IEnumerable<SPEEDYPHONEFIX.v2.Application.DTOs.SubCategory.SubCategoryListDto>
+@using Microsoft.AspNetCore.Mvc.Localization
+@using SPEEDYPHONEFIX.v2
+@inject IHtmlLocalizer<SharedResource> Localizer
+
+@{
+    var categorySlug = (ViewBag.CategorySlug as string) ?? string.Empty;
+    var categoryName = !string.IsNullOrWhiteSpace(categorySlug) 
+        ? categorySlug.Replace("-", " ").ToUpperInvariant() 
+        : "DEVICE";
+    ViewData["Title"] = $"Repair {categoryName} - SpeedyPhoneFix";
+    ViewData["SeoSection"] = "tjanster";
+
+    // Extract series for filter tabs dynamically
+    var allModels = Model?.ToList() ?? new List<SPEEDYPHONEFIX.v2.Application.DTOs.SubCategory.SubCategoryListDto>();
+    var filterSeries = new List<string>();
+
+    if (categoryName.Contains("ipad", StringComparison.OrdinalIgnoreCase))
+    {
+        filterSeries.AddRange(new[] { "iPad Pro", "iPad Air", "iPad Mini" });
+    }
+    else if (categoryName.Contains("iphone", StringComparison.OrdinalIgnoreCase))
+    {
+        filterSeries.AddRange(new[] { "Pro Max", "Pro", "Plus", "Mini" });
+    }
+    else if (categoryName.Contains("samsung", StringComparison.OrdinalIgnoreCase))
+    {
+        filterSeries.AddRange(new[] { "Galaxy S", "Galaxy Note", "Galaxy Z", "Galaxy A" });
+    }
+    else
+    {
+        // Dynamically find common 2-word or keyword prefixes
+        foreach (var item in allModels)
+        {
+            var parts = item.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length >= 2)
+            {
+                var candidate = $"{parts[0]} {parts[1]}";
+                if (!filterSeries.Contains(candidate, StringComparer.OrdinalIgnoreCase) && allModels.Count(m => m.Name.Contains(candidate, StringComparison.OrdinalIgnoreCase)) >= 2)
+                {
+                    filterSeries.Add(candidate);
+                }
+            }
+        }
+    }
+}
+
+<section class="bg-[#f8fafc] min-h-[80vh] py-10 sm:py-14">
+    <div class="container-custom">
+        <!-- Repair Stepper (Step 2) -->
+        @await Html.PartialAsync("_RepairStepper", 2)
+
+        <!-- Section Title (Screenshot 2: REPAIR [CATEGORY NAME]) -->
+        <div class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-[#0f2d52] tracking-tight uppercase mb-2">
+                REPAIR @categoryName
+            </h1>
+        </div>
+
+        @if (allModels.Any())
+        {
+            <!-- Controls Row: Filter Tabs on Left, Search on Right -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
+                <!-- Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-2 max-w-full w-full md:w-auto" id="filterTabs">
+                    <button type="button" data-filter="all" class="filter-tab active bg-[#0f2d52] text-white rounded-xl px-5 py-2 text-sm font-semibold transition-all shadow-sm flex-shrink-0">
+                        All
+                    </button>
+                    @foreach (var series in filterSeries)
+                    {
+                        <button type="button" data-filter="@series.ToLowerInvariant()" class="filter-tab bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 rounded-xl px-5 py-2 text-sm font-medium transition-all flex-shrink-0">
+                            @series
+                        </button>
+                    }
+                </div>
+
+                <!-- Search Input with Magnifier -->
+                <div class="relative w-full sm:w-72">
+                    <input type="text"
+                           id="modelSearchInput"
+                           placeholder="Search models..."
+                           class="w-full bg-white border border-gray-200 rounded-full px-5 py-2.5 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#0f2d52] pr-10 shadow-sm" />
+                    <svg class="w-4 h-4 text-gray-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Models Grid (6 per row on large screens - Screenshot 2) -->
+            <div id="modelsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+                @foreach (var subCategory in allModels)
+                {
+                    <a asp-controller="Model"
+                       asp-action="Repairs"
+                       asp-route-subCategorySlug="@subCategory.Slug"
+                       data-model-name="@subCategory.Name.ToLowerInvariant()"
+                       class="model-card bg-white rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-lg transition-all p-5 flex flex-col items-center justify-between text-center group cursor-pointer border border-transparent hover:border-gray-100 h-64">
+                        <div class="h-36 w-full flex items-center justify-center p-2">
+                            @if (!string.IsNullOrEmpty(subCategory.IconUrl))
+                            {
+                                <img src="@subCategory.IconUrl.ToImageUrl()" alt="@subCategory.Name" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" />
+                            }
+                            else
+                            {
+                                <div class="w-20 h-28 bg-[#f8fafc] rounded-xl border border-gray-100 flex items-center justify-center text-[#0f2d52] group-hover:scale-105 transition-transform">
+                                    <svg class="w-10 h-10 text-[#0f2d52]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+                                    </svg>
+                                </div>
+                            }
+                        </div>
+
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#0f2d52] group-hover:text-[#00b4d8] transition-colors mt-3 text-center">
+                            @subCategory.Name
+                        </span>
+                    </a>
+                }
+            </div>
+
+            <!-- No Results Message -->
+            <div id="noResultsMsg" class="hidden py-16 text-center bg-white rounded-2xl border border-gray-100 shadow-sm max-w-md mx-auto my-6">
+                <p class="text-gray-500 font-medium text-sm">No models found matching your search.</p>
+            </div>
+        }
+        else
+        {
+            <div class="p-12 text-center bg-white rounded-2xl border border-border shadow-sm max-w-lg mx-auto">
+                <p class="text-gray-500 mb-4">@Localizer["NoSubCategoriesFound"]</p>
+                <a asp-controller="Category" asp-action="Index" class="btn-primary">@Localizer["ReturnToCategories"]</a>
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.getElementById('modelSearchInput');
+            const filterTabs = document.querySelectorAll('.filter-tab');
+            const cards = document.querySelectorAll('.model-card');
+            const noResultsMsg = document.getElementById('noResultsMsg');
+
+            let currentFilter = 'all';
+            let searchQuery = '';
+
+            function updateFiltering() {
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const modelName = card.getAttribute('data-model-name') || '';
+                    const matchesFilter = (currentFilter === 'all') || modelName.includes(currentFilter);
+                    const matchesSearch = !searchQuery || modelName.includes(searchQuery);
+
+                    if (matchesFilter && matchesSearch) {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (noResultsMsg) {
+                    if (visibleCount === 0) {
+                        noResultsMsg.classList.remove('hidden');
+                    } else {
+                        noResultsMsg.classList.add('hidden');
+                    }
+                }
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', function (e) {
+                    searchQuery = e.target.value.trim().toLowerCase();
+                    updateFiltering();
+                });
+            }
+
+            filterTabs.forEach(tab => {
+                tab.addEventListener('click', function () {
+                    filterTabs.forEach(t => {
+                        t.classList.remove('active', 'bg-[#0f2d52]', 'text-white', 'shadow-sm');
+                        t.classList.add('bg-white', 'border', 'border-gray-200', 'text-gray-700');
+                    });
+
+                    this.classList.remove('bg-white', 'border', 'border-gray-200', 'text-gray-700');
+                    this.classList.add('active', 'bg-[#0f2d52]', 'text-white', 'shadow-sm');
+
+                    currentFilter = this.getAttribute('data-filter') || 'all';
+                    updateFiltering();
+                });
+            });
+        });
+    </script>
+}

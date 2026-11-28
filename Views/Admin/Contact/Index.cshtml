@@ -1,0 +1,298 @@
+@using SPEEDYPHONEFIX.v2.Domain.Entities
+@model SPEEDYPHONEFIX.v2.Application.Common.PagedResult<SPEEDYPHONEFIX.v2.Application.DTOs.Contact.ContactMessageListDto>
+
+@{
+    ViewData["Title"] = "Admin - Customer Messages (Inbox)";
+    var counts = ViewBag.Counts as (int Total, int NewCount, int InProgressCount, int CompletedCount)? 
+                 ?? (0, 0, 0, 0);
+    string currentStatus = ViewBag.CurrentStatus as string ?? "All";
+    string currentSearch = ViewBag.CurrentSearch as string ?? "";
+}
+
+<div class="container-custom py-8">
+    <!-- Top Action Bar -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div>
+            <div class="flex items-center gap-2 text-xs text-muted mb-1">
+                <a href="/admin/dashboard" class="hover:text-primary transition-colors">Admin Dashboard</a>
+                <span>/</span>
+                <span class="text-primary font-semibold">Inbox Messages</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">Customer Messages Inbox</h1>
+            <p class="text-xs sm:text-sm text-muted">Manage, track, and update status of incoming inquiries and repair bookings</p>
+        </div>
+    </div>
+
+    <!-- Alert Notifications -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>@TempData["SuccessMessage"]</span>
+            </div>
+            <button type="button" onclick="this.parentElement.remove()" class="text-emerald-500 hover:text-emerald-700">&times;</button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-rose-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <span>@TempData["ErrorMessage"]</span>
+            </div>
+            <button type="button" onclick="this.parentElement.remove()" class="text-rose-500 hover:text-rose-700">&times;</button>
+        </div>
+    }
+
+    <!-- Quick Status Cards (Filter Buttons) -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+        <a href="/admin/contacts?status=All@(string.IsNullOrWhiteSpace(currentSearch) ? "" : $"&search={currentSearch}")" 
+           class="p-4 rounded-2xl border transition-all duration-200 @(currentStatus == "All" ? "bg-primary text-white border-primary shadow-md" : "bg-white text-content border-border hover:border-primary/50 hover:shadow-sm")">
+            <div class="text-xs uppercase font-bold tracking-wider @(currentStatus == "All" ? "text-white/80" : "text-muted") mb-1">All Messages</div>
+            <div class="text-2xl font-extrabold">@counts.Total</div>
+        </a>
+
+        <a href="/admin/contacts?status=@ContactMessageStatus.New@(string.IsNullOrWhiteSpace(currentSearch) ? "" : $"&search={currentSearch}")" 
+           class="p-4 rounded-2xl border transition-all duration-200 @(currentStatus == ContactMessageStatus.New ? "bg-red-600 text-white border-red-600 shadow-md" : "bg-white text-content border-border hover:border-red-400 hover:shadow-sm")">
+            <div class="flex items-center justify-between mb-1">
+                <span class="text-xs uppercase font-bold tracking-wider @(currentStatus == ContactMessageStatus.New ? "text-white/90" : "text-red-600")">New</span>
+                <span class="w-2 h-2 rounded-full @(currentStatus == ContactMessageStatus.New ? "bg-white" : "bg-red-600 animate-pulse")"></span>
+            </div>
+            <div class="text-2xl font-extrabold @(currentStatus == ContactMessageStatus.New ? "text-white" : "text-red-600")">@counts.NewCount</div>
+        </a>
+
+        <a href="/admin/contacts?status=@ContactMessageStatus.InProgress@(string.IsNullOrWhiteSpace(currentSearch) ? "" : $"&search={currentSearch}")" 
+           class="p-4 rounded-2xl border transition-all duration-200 @(currentStatus == ContactMessageStatus.InProgress ? "bg-amber-500 text-white border-amber-500 shadow-md" : "bg-white text-content border-border hover:border-amber-400 hover:shadow-sm")">
+            <div class="text-xs uppercase font-bold tracking-wider @(currentStatus == ContactMessageStatus.InProgress ? "text-white/90" : "text-amber-700") mb-1">In Progress</div>
+            <div class="text-2xl font-extrabold @(currentStatus == ContactMessageStatus.InProgress ? "text-white" : "text-amber-700")">@counts.InProgressCount</div>
+        </a>
+
+        <a href="/admin/contacts?status=@ContactMessageStatus.Completed@(string.IsNullOrWhiteSpace(currentSearch) ? "" : $"&search={currentSearch}")" 
+           class="p-4 rounded-2xl border transition-all duration-200 @(currentStatus == ContactMessageStatus.Completed ? "bg-emerald-600 text-white border-emerald-600 shadow-md" : "bg-white text-content border-border hover:border-emerald-400 hover:shadow-sm")">
+            <div class="text-xs uppercase font-bold tracking-wider @(currentStatus == ContactMessageStatus.Completed ? "text-white/90" : "text-emerald-700") mb-1">Completed</div>
+            <div class="text-2xl font-extrabold @(currentStatus == ContactMessageStatus.Completed ? "text-white" : "text-emerald-700")">@counts.CompletedCount</div>
+        </a>
+    </div>
+
+    <!-- Filter & Search Card -->
+    <div class="bg-white rounded-2xl border border-border p-4 mb-6 shadow-sm">
+        <form method="get" action="/admin/contacts" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <input type="hidden" name="status" value="@currentStatus" />
+
+            <div class="flex-1 relative">
+                <input type="text" name="search" value="@currentSearch" placeholder="Search by sender name, email, phone, or subject..." 
+                       class="w-full bg-surface border border-border rounded-xl pl-10 pr-4 py-2.5 text-xs text-primary focus:outline-none focus:border-accent focus:bg-white transition-all" />
+                <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 transform -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+
+            <button type="submit" class="btn-accent text-xs py-2.5 px-5 rounded-xl font-bold flex items-center justify-center gap-2">
+                <span>Filter</span>
+            </button>
+
+            @if (!string.IsNullOrWhiteSpace(currentSearch) || currentStatus != "All")
+            {
+                <a href="/admin/contacts" class="btn-secondary text-xs py-2.5 px-4 rounded-xl text-center">
+                    Reset
+                </a>
+            }
+        </form>
+    </div>
+
+    <!-- Messages Table Card -->
+    <div class="bg-white rounded-2xl border border-border shadow-sm overflow-hidden">
+        @if (Model != null && Model.Items.Any())
+        {
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-surface border-b border-border text-[11px] font-bold text-muted uppercase tracking-wider">
+                            <th class="py-3.5 px-4">Date</th>
+                            <th class="py-3.5 px-4">Sender</th>
+                            <th class="py-3.5 px-4">Subject & Preview</th>
+                            <th class="py-3.5 px-4">Status</th>
+                            <th class="py-3.5 px-4 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-border text-xs">
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr class="hover:bg-surface/50 transition-colors @(item.Status == ContactMessageStatus.New ? "bg-red-50/20" : "")">
+                                <!-- Date Column -->
+                                <td class="py-3.5 px-4 whitespace-nowrap text-muted font-mono text-[11px]">
+                                    <span class="font-semibold text-primary block">@item.CreationDate.ToString("yyyy-MM-dd")</span>
+                                    <span>@item.CreationDate.ToString("HH:mm")</span>
+                                </td>
+
+                                <!-- Sender Column -->
+                                <td class="py-3.5 px-4">
+                                    <div class="font-bold text-primary text-sm">@item.Name</div>
+                                    <div class="text-[11px] text-muted space-x-2 mt-0.5">
+                                        @if (!string.IsNullOrWhiteSpace(item.Email) && item.Email != "N/A")
+                                        {
+                                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=@item.Email" target="_blank" rel="noopener noreferrer" class="hover:text-accent underline font-mono">@item.Email</a>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(item.Phone) && item.Phone != "N/A")
+                                        {
+                                            <span>&bull;</span>
+                                            <a href="tel:@item.Phone" class="hover:text-accent font-mono">@item.Phone</a>
+                                        }
+                                    </div>
+                                </td>
+
+                                <!-- Subject & Preview Column -->
+                                <td class="py-3.5 px-4 max-w-md">
+                                    <div class="font-bold text-primary truncate">@item.Subject</div>
+                                    @if (!string.IsNullOrWhiteSpace(item.MessageSnippet))
+                                    {
+                                        <p class="text-muted text-[11px] line-clamp-1 mt-0.5 mb-0">@item.MessageSnippet</p>
+                                    }
+                                </td>
+
+                                <!-- Status Badge Column -->
+                                <td class="py-3.5 px-4 whitespace-nowrap">
+                                    @if (item.Status == ContactMessageStatus.New)
+                                    {
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-red-100 text-red-700 border border-red-300">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                                            @ContactMessageStatus.New
+                                        </span>
+                                    }
+                                    else if (item.Status == ContactMessageStatus.InProgress)
+                                    {
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                                            @ContactMessageStatus.InProgress
+                                        </span>
+                                    }
+                                    else if (item.Status == ContactMessageStatus.Completed)
+                                    {
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                                            @ContactMessageStatus.Completed
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700">
+                                            @item.Status
+                                        </span>
+                                    }
+                                </td>
+
+                                <!-- Actions Column -->
+                                <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                                    <div class="inline-flex items-center gap-2">
+                                        <!-- Quick Status Change Form -->
+                                        <form action="/admin/contacts/update-status" method="post" class="inline-block">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+                                            <select name="newStatus" onchange="this.form.submit()" 
+                                                    class="text-[11px] bg-surface border border-border rounded-lg px-2 py-1 font-semibold text-primary focus:outline-none focus:border-accent cursor-pointer shadow-sm">
+                                                <!option value="@ContactMessageStatus.New" @(item.Status == ContactMessageStatus.New ? "selected" : "")>Mark New</!option>
+                                                <!option value="@ContactMessageStatus.InProgress" @(item.Status == ContactMessageStatus.InProgress ? "selected" : "")>In Progress</!option>
+                                                <!option value="@ContactMessageStatus.Completed" @(item.Status == ContactMessageStatus.Completed ? "selected" : "")>Completed</!option>
+                                            </select>
+                                        </form>
+
+                                        <!-- Details Button -->
+                                        <a href="/admin/contacts/@item.Id" 
+                                           class="btn-accent text-[11px] py-1 px-3 rounded-lg font-bold flex items-center gap-1">
+                                            <span>View</span>
+                                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination Bar -->
+            @if (Model.TotalPages > 1)
+            {
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-3 p-4 border-t border-border bg-surface/30 text-xs">
+                    <span class="text-muted">
+                        Showing page <span class="font-bold text-primary">@Model.PageNumber</span> of <span class="font-bold text-primary">@Model.TotalPages</span> (@Model.TotalItems total messages)
+                    </span>
+                    <div class="flex items-center gap-1">
+                        @if (Model.HasPreviousPage)
+                        {
+                            <a href="/admin/contacts?page=@(Model.PageNumber - 1)&pageSize=@Model.PageSize&status=@currentStatus@(string.IsNullOrWhiteSpace(currentSearch) ? "" : $"&search={currentSearch}")" 
+                               class="btn-secondary text-xs py-1.5 px-3 rounded-lg font-semibold">
+                                &laquo; Previous
+                            </a>
+                        }
+
+                        <span class="px-3 py-1.5 bg-primary text-white font-bold rounded-lg text-xs">
+                            @Model.PageNumber
+                        </span>
+
+                        @if (Model.HasNextPage)
+                        {
+                            <a href="/admin/contacts?page=@(Model.PageNumber + 1)&pageSize=@Model.PageSize&status=@currentStatus@(string.IsNullOrWhiteSpace(currentSearch) ? "" : $"&search={currentSearch}")" 
+                               class="btn-secondary text-xs py-1.5 px-3 rounded-lg font-semibold">
+                                Next &raquo;
+                            </a>
+                        }
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="p-12 text-center">
+                <div class="w-14 h-14 bg-surface rounded-2xl flex items-center justify-center mx-auto mb-3 text-muted border border-border">
+                    <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <h3 class="text-base font-bold text-primary mb-1">No Messages Found</h3>
+                <p class="text-xs text-muted max-w-sm mx-auto mb-4">
+                    @(string.IsNullOrWhiteSpace(currentSearch) && currentStatus == "All" 
+                        ? "There are currently no customer inquiries or bookings in the inbox." 
+                        : "No messages match your current filter criteria.")
+                </p>
+                @if (!string.IsNullOrWhiteSpace(currentSearch) || currentStatus != "All")
+                {
+                    <a href="/admin/contacts" class="btn-secondary text-xs py-2 px-4 rounded-xl">Clear Filter</a>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                var message = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["ErrorMessage"]?.ToString() ?? ""));
+                if (message) {
+                    if (typeof Swal !== "undefined") {
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: message,
+                            confirmButtonColor: "#ef4444",
+                            confirmButtonText: "OK"
+                        });
+                    } else {
+                        alert(message);
+                    }
+                }
+            });
+        </script>
+    }
+}

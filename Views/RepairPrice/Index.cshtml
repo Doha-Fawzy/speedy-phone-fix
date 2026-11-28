@@ -1,0 +1,73 @@
+@model IEnumerable<SPEEDYPHONEFIX.v2.Application.DTOs.RepairPrice.RepairPriceListDto>
+@using Microsoft.AspNetCore.Mvc.Localization
+@using SPEEDYPHONEFIX.v2
+@inject IHtmlLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = "Repair Prices - SpeedyPhoneFix";
+    ViewData["SeoSection"] = "tjanster";
+}
+
+<section class="bg-surface section-pad">
+    <div class="container-custom">
+        <!-- Section Header -->
+        <div class="text-center mb-12">
+            <span class="text-eyebrow">@Localizer["TransparentPricing"]</span>
+            <h1>@Localizer["DeviceRepairPrices"]</h1>
+            <p class="text-muted max-w-2xl mx-auto">@Localizer["DeviceRepairPricesDesc"]</p>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <!-- Pricing Table Card -->
+            <div class="bg-white rounded-xl shadow-card border border-border overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-surface border-b border-border text-primary text-small uppercase">
+                                <th class="py-4 px-6">@Localizer["RepairServiceTitle"]</th>
+                                <th class="py-4 px-6">@Localizer["DeviceProductCol"]</th>
+                                <th class="py-4 px-6">@Localizer["Price"]</th>
+                                <th class="py-4 px-6">@Localizer["StatusCol"]</th>
+                                <th class="py-4 px-6 text-right">@Localizer["ActionCol"]</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-border">
+                            @foreach (var item in Model)
+                            {
+                                <tr class="hover:bg-surface/50 transition-colors">
+                                    <td class="py-4 px-6 font-semibold text-content">@item.Title</td>
+                                    <td class="py-4 px-6 text-muted">@item.ProductName</td>
+                                    <td class="py-4 px-6 font-bold text-primary">@item.Price.ToString("C")</td>
+                                    <td class="py-4 px-6">
+                                        @if (item.OutOfStock)
+                                        {
+                                            <span class="px-3 py-1 text-xs font-semibold bg-red-100 text-red-600 rounded-full">@Localizer["OutOfStock"]</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="px-3 py-1 text-xs font-semibold bg-green-100 text-green-600 rounded-full">@Localizer["Available"]</span>
+                                        }
+                                    </td>
+                                    <td class="py-4 px-6 text-right">
+                                        @if (!string.IsNullOrEmpty(item.ProductSlug))
+                                        {
+                                            <a asp-controller="Product" asp-action="Details" asp-route-slug="@item.ProductSlug" class="text-accent hover:underline font-semibold text-sm">@Localizer["ViewProduct"]</a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="p-12 text-center bg-white rounded-xl border border-border shadow-card max-w-lg mx-auto">
+                <p class="text-muted mb-4">@Localizer["NoRepairPricingInfo"]</p>
+                <a asp-controller="Home" asp-action="Index" class="btn-primary">@Localizer["ReturnToHome"]</a>
+            </div>
+        }
+    </div>
+</section>

@@ -22,6 +22,177 @@ namespace SPEEDYPHONEFIX.v2.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("SPEEDYPHONEFIX.v2.Domain.Entities.AdminUser", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AdminUsers");
+                });
+
+            modelBuilder.Entity("SPEEDYPHONEFIX.v2.Domain.Entities.BlogCategory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("name_en");
+
+                    b.Property<string>("NameSv")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("name_sv");
+
+                    b.Property<string>("SlugEn")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)")
+                        .HasColumnName("slug_en");
+
+                    b.Property<string>("SlugSv")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)")
+                        .HasColumnName("slug_sv");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SlugEn")
+                        .HasDatabaseName("IX_BlogCategory_SlugEn");
+
+                    b.HasIndex("SlugSv")
+                        .HasDatabaseName("IX_BlogCategory_SlugSv");
+
+                    b.ToTable("blog_category_tbl");
+                });
+
+            modelBuilder.Entity("SPEEDYPHONEFIX.v2.Domain.Entities.BlogPost", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int")
+                        .HasColumnName("category_id");
+
+                    b.Property<string>("ContentEn")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("content_en");
+
+                    b.Property<string>("ContentSv")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("content_sv");
+
+                    b.Property<DateTime>("CreationDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("creation_date");
+
+                    b.Property<string>("ExcerptEn")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("excerpt_en");
+
+                    b.Property<string>("ExcerptSv")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("excerpt_sv");
+
+                    b.Property<string>("FeaturedImageUrl")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("featured_image_url");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_published");
+
+                    b.Property<string>("MetaDescriptionEn")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)")
+                        .HasColumnName("meta_description_en");
+
+                    b.Property<string>("MetaDescriptionSv")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)")
+                        .HasColumnName("meta_description_sv");
+
+                    b.Property<string>("MetaTitleEn")
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)")
+                        .HasColumnName("meta_title_en");
+
+                    b.Property<string>("MetaTitleSv")
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)")
+                        .HasColumnName("meta_title_sv");
+
+                    b.Property<string>("SlugEn")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)")
+                        .HasColumnName("slug_en");
+
+                    b.Property<string>("SlugSv")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)")
+                        .HasColumnName("slug_sv");
+
+                    b.Property<string>("TitleEn")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("title_en");
+
+                    b.Property<string>("TitleSv")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("title_sv");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("SlugEn")
+                        .HasDatabaseName("IX_BlogPost_SlugEn");
+
+                    b.HasIndex("SlugSv")
+                        .HasDatabaseName("IX_BlogPost_SlugSv");
+
+                    b.HasIndex("IsPublished", "CreationDate")
+                        .HasDatabaseName("IX_BlogPost_IsPublished_CreationDate");
+
+                    b.ToTable("blog_post_tbl");
+                });
+
             modelBuilder.Entity("SPEEDYPHONEFIX.v2.Domain.Entities.Category", b =>
                 {
                     b.Property<int>("Id")
@@ -92,6 +263,11 @@ namespace SPEEDYPHONEFIX.v2.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<string>("CategoryName")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)")
+                        .HasColumnName("con_category_name");
+
                     b.Property<DateTime>("CreationDate")
                         .HasColumnType("datetime2")
                         .HasColumnName("con_creation_date");
@@ -100,6 +276,10 @@ namespace SPEEDYPHONEFIX.v2.Migrations
                         .HasMaxLength(512)
                         .HasColumnType("nvarchar(512)")
                         .HasColumnName("con_email");
+
+                    b.Property<decimal?>("EstimatedPrice")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("con_estimated_price");
 
                     b.Property<string>("Message")
                         .HasColumnType("nvarchar(max)")
@@ -114,6 +294,27 @@ namespace SPEEDYPHONEFIX.v2.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("con_phone");
+
+                    b.Property<string>("ProductName")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)")
+                        .HasColumnName("con_product_name");
+
+                    b.Property<string>("RepairServiceTitle")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)")
+                        .HasColumnName("con_repair_service_title");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("con_status");
+
+                    b.Property<string>("SubCategoryName")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)")
+                        .HasColumnName("con_subcategory_name");
 
                     b.Property<string>("Subject")
                         .HasMaxLength(50)
@@ -265,6 +466,214 @@ namespace SPEEDYPHONEFIX.v2.Migrations
                     b.ToTable("repair_price_tbl");
                 });
 
+            modelBuilder.Entity("SPEEDYPHONEFIX.v2.Domain.Entities.Review", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AvatarUrl")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)")
+                        .HasColumnName("avatar_url");
+
+                    b.Property<string>("City")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("city");
+
+                    b.Property<string>("Comment")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)")
+                        .HasColumnName("comment");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("CustomerName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("customer_name");
+
+                    b.Property<bool>("IsApproved")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_approved");
+
+                    b.Property<bool>("IsVerified")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_verified");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int")
+                        .HasColumnName("rating");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IsApproved", "CreatedAt")
+                        .HasDatabaseName("IX_Reviews_IsApproved_CreatedAt");
+
+                    b.ToTable("reviews_tbl", (string)null);
+                });
+
+            modelBuilder.Entity("SPEEDYPHONEFIX.v2.Domain.Entities.SeoRecord", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("DescriptionEn")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("desc_en");
+
+                    b.Property<string>("DescriptionSv")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("desc_sv");
+
+                    b.Property<string>("KeywordsEn")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("keywords_en");
+
+                    b.Property<string>("KeywordsSv")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("keywords_sv");
+
+                    b.Property<string>("SectionName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("section_name");
+
+                    b.Property<string>("TitleEn")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("title_en");
+
+                    b.Property<string>("TitleSv")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("title_sv");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SectionName")
+                        .IsUnique()
+                        .HasDatabaseName("IX_SeoRecord_SectionName");
+
+                    b.ToTable("seo_records_tbl");
+                });
+
+            modelBuilder.Entity("SPEEDYPHONEFIX.v2.Domain.Entities.Service", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("ser_id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreationDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("ser_date");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("ser_desc");
+
+                    b.Property<string>("DescriptionEn")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("ser_desc_en");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("ser_image");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit")
+                        .HasColumnName("ser_is_active");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("int")
+                        .HasColumnName("ser_order");
+
+                    b.Property<string>("SeoDescription")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("ser_seo_desc");
+
+                    b.Property<string>("SeoKeywords")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("ser_seo_keywords");
+
+                    b.Property<string>("Title")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("ser_title");
+
+                    b.Property<string>("TitleEn")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("ser_title_en");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("service_tbl");
+                });
+
+            modelBuilder.Entity("SPEEDYPHONEFIX.v2.Domain.Entities.StudentRabatt", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("s_id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ContentEn")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("content_en");
+
+                    b.Property<string>("ContentSv")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("content_sv");
+
+                    b.Property<DateTime>("CreationDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("creation_date");
+
+                    b.Property<string>("Image")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("image");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_active");
+
+                    b.Property<int>("RabattOrder")
+                        .HasColumnType("int")
+                        .HasColumnName("rabatt_order");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("student_rabatt_tbl");
+                });
+
             modelBuilder.Entity("SPEEDYPHONEFIX.v2.Domain.Entities.SubCategory", b =>
                 {
                     b.Property<int>("Id")
@@ -341,6 +750,10 @@ namespace SPEEDYPHONEFIX.v2.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("rep_desc");
 
+                    b.Property<string>("DescriptionEn")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("rep_desc_en");
+
                     b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("rep_image");
@@ -366,16 +779,33 @@ namespace SPEEDYPHONEFIX.v2.Migrations
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("rep_title");
 
+                    b.Property<string>("TitleEn")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("rep_title_en");
+
                     b.HasKey("Id");
 
                     b.ToTable("we_repair_tbl");
+                });
+
+            modelBuilder.Entity("SPEEDYPHONEFIX.v2.Domain.Entities.BlogPost", b =>
+                {
+                    b.HasOne("SPEEDYPHONEFIX.v2.Domain.Entities.BlogCategory", "Category")
+                        .WithMany("BlogPosts")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Category");
                 });
 
             modelBuilder.Entity("SPEEDYPHONEFIX.v2.Domain.Entities.Product", b =>
                 {
                     b.HasOne("SPEEDYPHONEFIX.v2.Domain.Entities.Category", "Category")
                         .WithMany("Products")
-                        .HasForeignKey("CategoryId");
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("SPEEDYPHONEFIX.v2.Domain.Entities.SubCategory", "SubCategory")
                         .WithMany("Products")
@@ -405,6 +835,11 @@ namespace SPEEDYPHONEFIX.v2.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("SPEEDYPHONEFIX.v2.Domain.Entities.BlogCategory", b =>
+                {
+                    b.Navigation("BlogPosts");
                 });
 
             modelBuilder.Entity("SPEEDYPHONEFIX.v2.Domain.Entities.Category", b =>

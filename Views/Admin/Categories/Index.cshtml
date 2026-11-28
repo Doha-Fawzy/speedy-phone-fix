@@ -1,0 +1,149 @@
+@model IEnumerable<SPEEDYPHONEFIX.v2.Application.DTOs.Catalog.Category.CategoryAdminListDto>
+
+@{
+    ViewData["Title"] = "Admin - Categories";
+}
+
+<div class="container-custom py-8">
+    <!-- Top Action Bar -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div>
+            <div class="flex items-center gap-2 text-xs text-muted mb-1">
+                <a href="/admin/dashboard" class="hover:text-primary transition-colors">Admin Dashboard</a>
+                <span>/</span>
+                <span class="text-primary font-semibold">Categories</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">Categories Management</h1>
+            <p class="text-xs sm:text-sm text-muted">Manage main device categories (e.g., iPhone, Samsung, iPad, Computer)</p>
+        </div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+            <a href="/admin/categories/create" class="btn-accent text-xs py-2.5 px-4 rounded-xl flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Add Category</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Alert Notifications -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>@TempData["SuccessMessage"]</span>
+            </div>
+            <button type="button" onclick="this.parentElement.remove()" class="text-emerald-500 hover:text-emerald-700">&times;</button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <span>@TempData["ErrorMessage"]</span>
+            </div>
+            <button type="button" onclick="this.parentElement.remove()" class="text-rose-500 hover:text-rose-700">&times;</button>
+        </div>
+    }
+
+    <!-- Modern Data Table Card -->
+    <div class="bg-white rounded-2xl border border-border shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-content">
+                <thead class="bg-surface text-xs font-bold uppercase tracking-wider text-muted border-b border-border">
+                    <tr>
+                        <th class="py-3.5 px-4 sm:px-6">Image</th>
+                        <th class="py-3.5 px-4 sm:px-6">Name</th>
+                        <th class="py-3.5 px-4 sm:px-6">Slug</th>
+                        <th class="py-3.5 px-4 sm:px-6 text-center">Subcategories</th>
+                        <th class="py-3.5 px-4 sm:px-6 text-center">Products</th>
+                        <th class="py-3.5 px-4 sm:px-6 text-center">Order</th>
+                        <th class="py-3.5 px-4 sm:px-6 text-center">Status</th>
+                        <th class="py-3.5 px-4 sm:px-6 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var cat in Model)
+                        {
+                            <tr class="hover:bg-gray-50/80 transition-colors">
+                                <td class="py-3.5 px-4 sm:px-6">
+                                    @if (!string.IsNullOrWhiteSpace(cat.ImageUrl))
+                                    {
+                                        <img src="@cat.ImageUrl.ToImageUrl()" alt="@cat.Name" class="w-12 h-12 object-contain rounded-lg border border-border bg-surface p-1" />
+                                    }
+                                    else
+                                    {
+                                        <div class="w-12 h-12 rounded-lg bg-surface border border-border flex items-center justify-center text-muted text-xs">
+                                            No Img
+                                        </div>
+                                    }
+                                </td>
+                                <td class="py-3.5 px-4 sm:px-6 font-bold text-primary">
+                                    @cat.Name
+                                </td>
+                                <td class="py-3.5 px-4 sm:px-6 text-xs text-muted font-mono">
+                                    /@cat.Slug
+                                </td>
+                                <td class="py-3.5 px-4 sm:px-6 text-center">
+                                    <a href="/admin/subcategories?categoryId=@cat.Id" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-accent/10 text-accent hover:bg-accent/20 transition-colors">
+                                        @cat.SubCategoriesCount Subcategories
+                                    </a>
+                                </td>
+                                <td class="py-3.5 px-4 sm:px-6 text-center">
+                                    <a href="/admin/products?categoryId=@cat.Id" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-surface border border-border text-primary hover:bg-primary hover:text-white transition-colors">
+                                        @cat.ProductsCount Products
+                                    </a>
+                                </td>
+                                <td class="py-3.5 px-4 sm:px-6 text-center text-xs font-mono">
+                                    @cat.Order
+                                </td>
+                                <td class="py-3.5 px-4 sm:px-6 text-center">
+                                    @if (cat.IsActive)
+                                    {
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                                            Active
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600">
+                                            Inactive
+                                        </span>
+                                    }
+                                </td>
+                                <td class="py-3.5 px-4 sm:px-6 text-right space-x-2 whitespace-nowrap">
+                                    <a href="/admin/categories/edit/@cat.Id" class="inline-flex items-center text-xs font-semibold text-primary hover:text-accent transition-colors">
+                                        Edit
+                                    </a>
+                                    <span class="text-border">|</span>
+                                    <form action="/admin/categories/delete/@cat.Id" method="post" class="inline-block" onsubmit="return confirm('Are you sure you want to delete category \'@cat.Name\'?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="text-xs font-semibold text-rose-600 hover:text-rose-800 transition-colors cursor-pointer">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="py-8 text-center text-muted">
+                                No categories found. Click "Add Category" to create your first category.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

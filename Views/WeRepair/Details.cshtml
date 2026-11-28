@@ -1,0 +1,233 @@
+@model SPEEDYPHONEFIX.v2.Application.DTOs.WeRepair.WeRepairDetailsViewModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@using SPEEDYPHONEFIX.v2
+@inject IHtmlLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = !string.IsNullOrWhiteSpace(Model.LocalizedTitle)
+        ? $"{Model.LocalizedTitle} - SpeedyPhoneFix"
+        : "We Repair - SpeedyPhoneFix";
+    ViewData["SeoSection"] = "tjanster";
+}
+
+@section head {
+    @if (!string.IsNullOrWhiteSpace(Model.SeoDescription))
+    {
+        <meta name="description" content="@Model.SeoDescription" />
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.SeoKeywords))
+    {
+        <meta name="keywords" content="@Model.SeoKeywords" />
+    }
+}
+
+<style>
+    /* Hero Banner */
+    .werepair-hero {
+        background: linear-gradient(135deg, #063B70 0%, #0a5099 60%, #08BFE8 100%);
+        position: relative;
+        overflow: hidden;
+    }
+    .werepair-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Call-To-Action Device Card */
+    .werepair-cta-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        border: 2px solid #E2E8F0;
+        border-radius: 1.5rem;
+        padding: 2rem 2.5rem;
+        box-shadow: 0 10px 30px rgba(6, 59, 112, 0.08);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        text-decoration: none;
+    }
+    .werepair-cta-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 40px rgba(6, 59, 112, 0.14);
+        border-color: #08BFE8;
+    }
+
+    /* Rich HTML Typography Styles for SEO Content */
+    .werepair-rich-content h1,
+    .werepair-rich-content h2,
+    .werepair-rich-content h3,
+    .werepair-rich-content h4 {
+        color: #063B70;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.3;
+        margin-top: 1.75rem;
+        margin-bottom: 0.75rem;
+    }
+    .werepair-rich-content h1 { font-size: 1.875rem; }
+    .werepair-rich-content h2 { font-size: 1.5rem; }
+    .werepair-rich-content h3 { font-size: 1.25rem; }
+    .werepair-rich-content h4 { font-size: 1.125rem; }
+    .werepair-rich-content h1:first-child,
+    .werepair-rich-content h2:first-child,
+    .werepair-rich-content h3:first-child,
+    .werepair-rich-content p:first-child {
+        margin-top: 0;
+    }
+    .werepair-rich-content p {
+        color: #334155;
+        font-size: 1.05rem;
+        line-height: 1.85;
+        margin-bottom: 1.15rem;
+    }
+    .werepair-rich-content ul {
+        list-style-type: disc;
+        padding-left: 1.75rem;
+        margin-top: 0.75rem;
+        margin-bottom: 1.25rem;
+        color: #334155;
+    }
+    .werepair-rich-content ol {
+        list-style-type: decimal;
+        padding-left: 1.75rem;
+        margin-top: 0.75rem;
+        margin-bottom: 1.25rem;
+        color: #334155;
+    }
+    .werepair-rich-content li {
+        margin-top: 0.45rem;
+        margin-bottom: 0.45rem;
+        line-height: 1.75;
+        color: #334155;
+    }
+    .werepair-rich-content strong,
+    .werepair-rich-content b {
+        font-weight: 700;
+        color: #063B70;
+    }
+    .werepair-rich-content a {
+        color: #08BFE8;
+        font-weight: 600;
+        text-decoration: underline;
+    }
+    .werepair-rich-content a:hover {
+        color: #063B70;
+    }
+    .werepair-rich-content blockquote {
+        border-left: 4px solid #08BFE8;
+        background: #F5F8FA;
+        padding: 1rem 1.25rem;
+        border-radius: 0 0.75rem 0.75rem 0;
+        font-style: italic;
+        color: #475569;
+        margin: 1.5rem 0;
+    }
+    .werepair-rich-content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 0.75rem;
+        margin: 1.25rem auto;
+    }
+    .werepair-rich-content hr {
+        border-color: #E2E8F0;
+        margin: 2rem 0;
+    }
+</style>
+
+<!-- 1. Hero Section with Title & Breadcrumbs -->
+<section class="werepair-hero py-14 sm:py-16 md:py-20 text-white">
+    <div class="container-custom relative z-10 text-center">
+        <!-- Breadcrumbs -->
+        <nav aria-label="Breadcrumb" class="flex items-center justify-center flex-wrap gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white/80 mb-4">
+            <a asp-controller="Home" asp-action="Index" class="hover:text-white transition-colors">
+                @Localizer["Home"]
+            </a>
+            <span class="text-white/40">/</span>
+            <a asp-controller="Category" asp-action="Index" class="hover:text-white transition-colors">
+                We Repair
+            </a>
+            <span class="text-white/40">/</span>
+            <span class="text-accent font-bold">@Model.LocalizedTitle</span>
+        </nav>
+
+        <!-- Page Title -->
+        <h1 class="text-white text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-0">
+            @Model.LocalizedTitle
+        </h1>
+    </div>
+</section>
+
+<!-- 2. Main Content Section -->
+<section class="bg-surface py-12 sm:py-16 md:py-20 min-h-[60vh]">
+    <div class="container-custom">
+
+        <!-- Top Center Call-to-Action Graphical Card (Links directly to Subcategory page) -->
+        <div class="flex justify-center mb-10 sm:mb-12">
+            <a href="@Model.SubCategoryUrl"
+               class="werepair-cta-card group w-full max-w-xs sm:max-w-sm text-center"
+               title="@Model.LocalizedTitle">
+                <div class="w-28 h-28 sm:w-36 sm:h-36 bg-surface rounded-2xl flex items-center justify-center p-4 mb-5 border border-border group-hover:border-accent/40 transition-colors overflow-hidden">
+                    @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl.ToImageUrl()"
+                             alt="@Model.LocalizedTitle"
+                             class="max-h-full max-w-full object-contain group-hover:scale-110 transition-transform duration-300"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <div style="display:none;" class="items-center justify-center text-primary">
+                            <svg class="w-14 h-14 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                                <rect x="6" y="2" width="12" height="20" rx="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <circle cx="12" cy="19" r="1" fill="currentColor" />
+                            </svg>
+                        </div>
+                    }
+                    else
+                    {
+                        <svg class="w-14 h-14 text-primary group-hover:text-accent transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <rect x="6" y="2" width="12" height="20" rx="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <circle cx="12" cy="19" r="1" fill="currentColor" />
+                        </svg>
+                    }
+                </div>
+
+                <h2 class="text-lg sm:text-xl font-extrabold text-primary uppercase tracking-wider mb-3 group-hover:text-accent transition-colors">
+                    @Model.LocalizedTitle
+                </h2>
+
+                <span class="inline-flex items-center gap-2 bg-primary group-hover:bg-accent text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-2.5 rounded-xl transition-colors shadow-sm">
+                    @Localizer["BookARepair"]
+                    <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </span>
+            </a>
+        </div>
+
+        <!-- 3. Rich Text SEO Content Container -->
+        @if (!string.IsNullOrWhiteSpace(Model.LocalizedDescription))
+        {
+            <article class="max-w-4xl mx-auto bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-border p-6 sm:p-10 md:p-12">
+                <div class="werepair-rich-content">
+                    @Html.Raw(Model.LocalizedDescription)
+                </div>
+
+                <!-- Bottom Action Bar -->
+                <div class="mt-10 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <a asp-controller="Category" asp-action="Index" class="text-sm font-semibold text-muted hover:text-primary transition-colors inline-flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                        @Localizer["WeRepairAllTypesOfDevices"]
+                    </a>
+
+                    <a href="@Model.SubCategoryUrl" class="btn-primary text-sm text-center">
+                        @Localizer["BookARepair"] — @Model.LocalizedTitle
+                    </a>
+                </div>
+            </article>
+        }
+    </div>
+</section>
+
